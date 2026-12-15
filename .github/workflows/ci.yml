@@ -1,0 +1,53 @@
+# Pemeriksaan otomatis untuk setiap push dan pull request.
+# Deploy tidak dilakukan di sini: Vercel men-deploy sendiri dari GitHub
+# (production dari main, preview dari branch lain). Lihat docs/pic3/deploy-vercel.md.
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  periksa:
+    name: Typecheck, lint, data, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Cegah berkas rahasia ikut ter-commit
+        run: |
+          if git ls-files | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$'; then
+            echo "Berkas .env ter-commit. Hapus dari repo dan ganti API key-nya." >&2
+            exit 1
+          fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Validasi data hukum
+        run: npm run verify:data
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"

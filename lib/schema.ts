@@ -80,6 +80,10 @@ export const simulatorHasilDataSchema = z.object({
   catatan: z.string().min(1),
 });
 
+export const tanggalIsoSchema = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, "Format tanggal wajib YYYY-MM-DD");
+
 export const sumberHukumItemSchema = z.object({
   uu: z.string().min(1),
   url: z.string().url(),
@@ -98,6 +102,8 @@ export const kasusDetailSchema = z
     timeline: z.array(tahapTimelineSchema),
     simulatorHasil: simulatorHasilDataSchema,
     sumberHukum: z.array(sumberHukumItemSchema).optional(),
+    terakhirDitinjau: tanggalIsoSchema.optional(),
+    ditinjauOleh: z.string().min(1).optional(),
     _bootstrapByPIC2: z.boolean().optional(),
   })
   .superRefine((kasus, ctx) => {
@@ -164,9 +170,120 @@ export const personaContohSchema = z.object({
 
 export const samplePersonasFileSchema = z.array(personaContohSchema).min(1);
 
+// ---------------------------------------------------------------------------
+// data/darurat.json — 3 situasi Mode Darurat (AGENTS.md 2.2)
+// ---------------------------------------------------------------------------
+
+export const situasiDaruratIdEnum = z.enum([
+  "ditangkap-polisi",
+  "kecelakaan-jalan",
+  "kehilangan-dokumen",
+]);
+
+export const situasiDaruratSchema = z.object({
+  id: situasiDaruratIdEnum,
+  judul: z.string().min(1),
+  subjudul: z.string().min(1),
+  batasWaktuBaca: z.string().min(1),
+  langkahCepat: z
+    .array(z.object({ judul: z.string().min(1), detail: z.string().min(1) }))
+    .min(3)
+    .max(7),
+  hakHukumSingkat: z.string().min(1),
+  kontakDarurat: z
+    .array(
+      z.object({
+        nama: z.string().min(1),
+        // Nomor dipakai langsung di tautan tel:, jadi hanya angka dan "+" di depan.
+        nomor: z.string().regex(/^\+?\d{3,15}$/, "Nomor hanya angka, boleh diawali +"),
+        keterangan: z.string().min(1),
+      })
+    )
+    .min(1),
+});
+
+export const daruratFileSchema = z
+  .object({
+    terakhirDitinjau: tanggalIsoSchema,
+    ditinjauOleh: z.string().min(1),
+    sumberHukum: z.array(sumberHukumItemSchema).min(1),
+    situasi: z.array(situasiDaruratSchema).length(3),
+  })
+  .superRefine((file, ctx) => {
+    const ids = new Set(file.situasi.map((s) => s.id));
+    if (ids.size !== file.situasi.length) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["situasi"],
+        message: "Setiap situasi darurat wajib muncul tepat satu kali",
+      });
+    }
+  });
+
+// ---------------------------------------------------------------------------
+// data/preseden-sipp.json — sampel putusan kurasi manual (PRD 7.4)
+// Setiap entri wajib menunjuk putusan asli di direktori putusan MA atau SIPP,
+// supaya angka Simulator Hasil bisa ditelusuri ulang oleh juri.
+// ---------------------------------------------------------------------------
+
+export const hasilPresedenEnum = z.enum([
+  "dikabulkan",
+  "dikabulkan-sebagian",
+  "ditolak",
+  "tidak-dapat-diterima",
+  "damai",
+]);
+
+export const presedenItemSchema = z.object({
+  nomorPerkara: z
+    .string()
+    .regex(
+      /^\d+\/Pdt\.(G\.S|G|Sus-PHI|Sus-BPSK)\/\d{4}\/PN\.? [A-Za-z][A-Za-z. ]*$/,
+      "Contoh format: 12/Pdt.G.S/2023/PN Smg"
+    ),
+  pengadilan: z.string().min(1),
+  tahun: z.number().int().min(2015).max(2030),
+  kasusId: kasusSlugEnum,
+  jenisPerkara: z.string().min(1),
+  hasil: hasilPresedenEnum,
+  durasiHari: z.number().int().positive(),
+  urlSumber: z
+    .string()
+    .url()
+    .refine((u) => /^https:\/\/[a-z0-9.-]*mahkamahagung\.go\.id\//.test(u), {
+      message: "urlSumber wajib dari domain mahkamahagung.go.id",
+    }),
+  ringkasan: z.string().min(1).max(300),
+  dikurasiOleh: z.string().min(1),
+  tanggalKurasi: tanggalIsoSchema,
+});
+
+export const presedenFileSchema = z
+  .object({
+    catatan: z.string().min(1),
+    minimalPerKasus: z.number().int().positive(),
+    preseden: z.array(presedenItemSchema),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.preseden.forEach((p, idx) => {
+      if (seen.has(p.nomorPerkara)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["preseden", idx, "nomorPerkara"],
+          message: `Nomor perkara "${p.nomorPerkara}" tercatat dua kali`,
+        });
+      }
+      seen.add(p.nomorPerkara);
+    });
+  });
+
 export type KasusDetailData = z.infer<typeof kasusDetailSchema>;
 export type SuratTemplateData = z.infer<typeof suratTemplateConfigSchema>;
 export type DiagnoseRequest = z.infer<typeof diagnoseRequestSchema>;
 export type DiagnoseResponse = z.infer<typeof diagnoseResponseSchema>;
 export type SuratGenerateRequest = z.infer<typeof suratGenerateRequestSchema>;
 export type PersonaContohData = z.infer<typeof personaContohSchema>;
+export type DaruratFileData = z.infer<typeof daruratFileSchema>;
+export type PresedenItemData = z.infer<typeof presedenItemSchema>;
+export type PresedenFileData = z.infer<typeof presedenFileSchema>;

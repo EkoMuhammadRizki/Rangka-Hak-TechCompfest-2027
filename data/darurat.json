@@ -1,0 +1,158 @@
+{
+  "terakhirDitinjau": "2026-12-16",
+  "ditinjauOleh": "PIC 3 (Ihya)",
+  "sumberHukum": [
+    {
+      "uu": "UU No. 20 Tahun 2025 tentang Kitab Undang-Undang Hukum Acara Pidana",
+      "url": "https://peraturan.go.id/id/uu-no-20-tahun-2025"
+    },
+    {
+      "uu": "UU No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan",
+      "url": "https://peraturan.go.id/id/uu-no-22-tahun-2009"
+    },
+    {
+      "uu": "UU No. 24 Tahun 2013 tentang Perubahan atas UU No. 23 Tahun 2006 tentang Administrasi Kependudukan",
+      "url": "https://peraturan.go.id/id/uu-no-24-tahun-2013"
+    }
+  ],
+  "situasi": [
+    {
+      "id": "ditangkap-polisi",
+      "judul": "Ditangkap atau Diperiksa Polisi",
+      "subjudul": "Hak prosedural menurut KUHAP baru dalam 60 detik pertama",
+      "batasWaktuBaca": "Baca dalam 45 detik",
+      "langkahCepat": [
+        {
+          "judul": "Tetap tenang, jangan melawan fisik, dan tanyakan statusmu",
+          "detail": "Tanyakan dengan sopan apakah kamu diperiksa sebagai saksi atau tersangka, dan dalam perkara apa. Kamu berhak diberi tahu dengan jelas apa yang disangkakan, dalam bahasa yang kamu pahami (Pasal 142 huruf c KUHAP 2025)."
+        },
+        {
+          "judul": "Minta lihat surat tugas dan surat perintah penangkapan",
+          "detail": "Kecuali tertangkap tangan, penyidik wajib memperlihatkan surat tugas dan memberikan surat perintah penangkapan yang memuat identitasmu, alasan penangkapan, uraian singkat perkara, dan tempat pemeriksaan (Pasal 95 ayat (1) dan (2) KUHAP 2025)."
+        },
+        {
+          "judul": "Catat nama petugas dan kabari keluarga",
+          "detail": "Catat nama, pangkat, satuan petugas, dan kantor polisi tujuan, lalu kabari satu orang yang kamu percaya. Tembusan surat perintah penangkapan wajib diberikan kepada keluargamu, orang yang kamu tunjuk, atau ketua RT/RW paling lama 1 hari sejak penangkapan (Pasal 95 ayat (3) KUHAP 2025)."
+        },
+        {
+          "judul": "Minta didampingi advokat atau LBH sebelum diperiksa",
+          "detail": "Kamu berhak memilih, menghubungi, dan didampingi advokat di setiap pemeriksaan, dan boleh menolak memberi keterangan atas sangkaan (Pasal 142 huruf b dan e KUHAP 2025). Jangan menandatangani berita acara pemeriksaan (BAP) yang belum kamu baca atau isinya tidak sesuai ucapanmu."
+        },
+        {
+          "judul": "Ingat batas penangkapan 1 × 24 jam",
+          "detail": "Penangkapan paling lama 1 × 24 jam (Pasal 96 KUHAP 2025). Setelah itu kamu harus dilepas, atau polisi wajib mengeluarkan surat perintah penahanan tersendiri."
+        }
+      ],
+      "hakHukumSingkat": "UU No. 20 Tahun 2025 tentang KUHAP, berlaku sejak 2 Januari 2026. Pasal 95 dan 96 mengatur surat perintah penangkapan, tembusan untuk keluarga, dan batas 1 × 24 jam. Pasal 142 menjamin hak didampingi advokat, menghubungi keluarga, dan menolak memberi keterangan.",
+      "kontakDarurat": [
+        {
+          "nama": "LBH Jakarta",
+          "nomor": "+62213145518",
+          "keterangan": "Konsultasi bantuan hukum dan rujukan ke kantor LBH di daerahmu"
+        },
+        {
+          "nama": "LBH Semarang",
+          "nomor": "+622486453054",
+          "keterangan": "Bantuan hukum wilayah Jawa Tengah"
+        },
+        {
+          "nama": "Polisi",
+          "nomor": "110",
+          "keterangan": "Panggilan darurat kepolisian, bebas pulsa"
+        }
+      ]
+    },
+    {
+      "id": "kecelakaan-jalan",
+      "judul": "Kecelakaan di Jalan Raya",
+      "subjudul": "Urutan keselamatan, bukti di lokasi, dan klaim Jasa Raharja",
+      "batasWaktuBaca": "Baca dalam 50 detik",
+      "langkahCepat": [
+        {
+          "judul": "Amankan diri & tolong korban luka terlebih dahulu",
+          "detail": "Nyalakan lampu hazard, menepi ke titik aman, dan dahulukan pertolongan medis bagi korban. Pengemudi yang terlibat kecelakaan wajib berhenti, menolong korban, dan melapor ke polisi (Pasal 231 ayat (1) UU LLAJ)."
+        },
+        {
+          "judul": "Foto posisi akhir kendaraan sebelum dipindahkan",
+          "detail": "Ambil 3–4 foto cepat yang memperlihatkan pelat nomor semua kendaraan, bekas pengereman, kerusakan, dan marka jalan sebagai bukti posisi kejadian."
+        },
+        {
+          "judul": "Hindari amukan massa & jangan serahkan KTP/STNK asli ke pihak lawan",
+          "detail": "Kalau situasi memanas dan kamu tidak bisa menolong di tempat, segera melapor ke kantor polisi terdekat (Pasal 231 ayat (2) UU LLAJ). Tunjukkan foto identitas saja kepada pihak lawan; dokumen asli hanya diperlihatkan ke petugas."
+        },
+        {
+          "judul": "Catat identitas saksi & minta laporan polisi kecelakaan",
+          "detail": "Laporan polisi dari Unit Kecelakaan Lalu Lintas dibutuhkan untuk mencairkan santunan biaya rumah sakit Jasa Raharja maupun klaim asuransi kendaraan."
+        },
+        {
+          "judul": "Jangan menandatangani surat ganti rugi di bawah tekanan",
+          "detail": "Kalau sepakat damai untuk kerusakan ringan tanpa korban luka, pastikan surat perdamaian mencantumkan nominal yang wajar dan pernyataan kedua pihak tidak saling menuntut lagi."
+        }
+      ],
+      "hakHukumSingkat": "UU No. 22 Tahun 2009 tentang Lalu Lintas dan Angkutan Jalan (Pasal 229–240) mengatur kewajiban menolong korban, kewajiban melapor, dan hak korban atas santunan kecelakaan.",
+      "kontakDarurat": [
+        {
+          "nama": "Ambulans gawat darurat",
+          "nomor": "119",
+          "keterangan": "Layanan darurat medis nasional, bebas pulsa"
+        },
+        {
+          "nama": "Darurat terpadu",
+          "nomor": "112",
+          "keterangan": "Satu nomor untuk ambulans, polisi, dan pemadam kebakaran"
+        },
+        {
+          "nama": "Polisi",
+          "nomor": "110",
+          "keterangan": "Laporkan kecelakaan ke unit lalu lintas terdekat"
+        }
+      ]
+    },
+    {
+      "id": "kehilangan-dokumen",
+      "judul": "Kehilangan Dokumen Penting & Dompet",
+      "subjudul": "Cegah penyalahgunaan KTP untuk pinjol dan amankan rekening",
+      "batasWaktuBaca": "Baca dalam 45 detik",
+      "langkahCepat": [
+        {
+          "judul": "Blokir kartu ATM, kartu kredit, dan m-banking dalam 5 menit pertama",
+          "detail": "Hubungi call center resmi bank atau bekukan kartu lewat aplikasi bank dari ponsel teman atau keluarga sebelum mengurus dokumen fisik."
+        },
+        {
+          "judul": "Catat dokumen yang hilang beserta lokasi & jam terakhir",
+          "detail": "Pastikan apakah KTP, SIM, STNK, paspor, ATM, atau ijazah ikut hilang. Siapkan NIK, nomor rekening, atau nomor polisi kendaraan dari arsip foto di ponsel."
+        },
+        {
+          "judul": "Buat Surat Keterangan Tanda Lapor Kehilangan (SKTLK) di Polsek/Polres",
+          "detail": "Pembuatan SKTLK di kantor polisi tidak dipungut biaya. Pastikan setiap dokumen yang hilang ditulis satu per satu di surat tersebut."
+        },
+        {
+          "judul": "Waspadai KTP hilang dipakai untuk pinjaman online",
+          "detail": "Simpan SKTLK sebagai bukti tanggal resmi KTP hilang. Seminggu kemudian, cek SLIK OJK lewat idebku.ojk.go.id untuk memastikan tidak ada pinjaman baru atas namamu."
+        },
+        {
+          "judul": "Kalau terjadi di luar negeri: hubungi KBRI/KJRI untuk SPLP",
+          "detail": "Bila paspor hilang di luar negeri, minta laporan polisi setempat lalu datangi KBRI/KJRI atau tekan tombol darurat di aplikasi Safe Travel Kemlu untuk mengurus Surat Perjalanan Laksana Paspor (SPLP)."
+        }
+      ],
+      "hakHukumSingkat": "SKTLK dari kepolisian menjadi dasar penerbitan ulang KTP di Dukcapil, yang tidak dipungut biaya (Pasal 79A UU No. 24 Tahun 2013 tentang Administrasi Kependudukan), sekaligus bukti untuk menyanggah pinjaman yang tidak kamu ajukan.",
+      "kontakDarurat": [
+        {
+          "nama": "Kontak OJK",
+          "nomor": "157",
+          "keterangan": "Aduan konsumen jasa keuangan dan informasi SLIK"
+        },
+        {
+          "nama": "Hotline Pelindungan WNI Kemlu",
+          "nomor": "+6281290070027",
+          "keterangan": "Darurat paspor hilang atau masalah hukum WNI di luar negeri, juga lewat WhatsApp"
+        },
+        {
+          "nama": "Polisi",
+          "nomor": "110",
+          "keterangan": "Informasi Polsek terdekat untuk SKTLK"
+        }
+      ]
+    }
+  ]
+}

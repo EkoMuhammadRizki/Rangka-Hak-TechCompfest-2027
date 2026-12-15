@@ -114,13 +114,13 @@ Selama PIC 2 menggarap API dan PIC 3 meriset 5 JSON kasus, **PIC 1 (Eko)** dapat
 - [x] Tulis & verifikasi konten hukum 2 kasus ketenagakerjaan: `data/kasus/phk-sepihak.json` dan `data/kasus/kerja-tak-dibayar.json` (field `sumberHukum[]` terisi; 3 kasus Ihya cukup di-bootstrap + flag `_bootstrapByPIC2: true`).
 
 ### 4.2 Checklist Tugas PIC 3 — Ihya (Legal Data, Fullstack Support, DevOps & Video Demo)
-- [ ] Setup repositori GitHub, `.gitignore` ketat (blokir `.env.local`), dan integrasi auto-deploy **Vercel**.
-- [ ] Buat & sebar survei Google Form (7 pertanyaan ke minimal 30 responden), lalu setor 3 angka statistik hasil survei ke PIC 1 untuk dipasang di Landing Page.
-- [ ] Tulis & verifikasi konten hukum dari `peraturan.go.id` untuk 3 kasus: `data/kasus/kos-gusur.json`, `data/kasus/order-online.json`, dan `data/kasus/hutang-teman.json` beserta JSON template surat terkait.
-- [ ] Kurasi manual 30–50 sampel putusan ke `data/preseden-sipp.json` dan susun `data/darurat.json` (3 situasi Mode Darurat).
-- [ ] Bangun konten & halaman `/darurat` (`app/darurat/page.tsx`), `/tentang` (`app/tentang/page.tsx`), dan teks resmi komponen `<Disclaimer />` bekerja sama dengan design tokens dari PIC 1.
-- [ ] QA lintas browser (Chrome, Edge, Safari) & mode incognito.
-- [ ] Tulis naskah ber-timestamp, rekam OBS 1080p + voiceover persona "Bayu", edit video demo 3:00–3:30 menit, upload ke Google Drive (Viewer publik), dan lakukan submit resmi Techcomfest sebelum deadline internal (Jumat 12.00 WIB).
+- [~] Setup repositori GitHub, `.gitignore` ketat (blokir `.env.local`), dan integrasi auto-deploy **Vercel**. *(16 Des 2026: CI GitHub Actions `.github/workflows/ci.yml` + cek `.env` ter-commit sudah ada. Menghubungkan Vercel harus dilakukan manusia, langkahnya di `docs/pic3/deploy-vercel.md`.)*
+- [~] Buat & sebar survei Google Form (7 pertanyaan ke minimal 30 responden), lalu setor 3 angka statistik hasil survei ke PIC 1 untuk dipasang di Landing Page. *(Pertanyaan & tabel rekap siap di `docs/pic3/survei.md`; form belum disebar.)*
+- [x] Tulis & verifikasi konten hukum dari `peraturan.go.id` untuk 3 kasus: `data/kasus/kos-gusur.json`, `data/kasus/order-online.json`, dan `data/kasus/hutang-teman.json` beserta JSON template surat terkait. *(16 Des 2026; template surat dicek, tidak perlu diubah.)*
+- [~] Kurasi manual 30–50 sampel putusan ke `data/preseden-sipp.json` dan susun `data/darurat.json` (3 situasi Mode Darurat). *(`darurat.json` selesai mengikuti KUHAP baru UU 20/2025. Struktur, schema, dan perhitungan preseden selesai, tetapi isinya masih kosong: situs putusan MA memblokir akses otomatis dan scraping dilarang, jadi kurasi dilakukan manual lewat browser sesuai `docs/pic3/kurasi-preseden.md`.)*
+- [x] Bangun konten & halaman `/darurat` (`app/darurat/page.tsx`), `/tentang` (`app/tentang/page.tsx`), dan teks resmi komponen `<Disclaimer />` bekerja sama dengan design tokens dari PIC 1.
+- [~] QA lintas browser (Chrome, Edge, Safari) & mode incognito. *(Chrome desktop + 375px sudah dicek lokal; Edge, Safari, dan HP fisik belum.)*
+- [~] Tulis naskah ber-timestamp, rekam OBS 1080p + voiceover persona "Bayu", edit video demo 3:00–3:30 menit, upload ke Google Drive (Viewer publik), dan lakukan submit resmi Techcomfest sebelum deadline internal (Jumat 12.00 WIB). *(Naskah di `docs/pic3/naskah-video.md`, checklist di `docs/pic3/checklist-submit.md`; rekaman dan submit belum.)*
 
 ---
 

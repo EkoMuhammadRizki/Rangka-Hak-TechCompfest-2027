@@ -105,7 +105,7 @@ rangka-hak/
 
 ## 4. Panduan Menjalankan Proyek secara Lokal
 
-Frontend sudah berjalan dengan data contoh. API belum dibuat; lihat [PANDUAN-PIC-2.md](PANDUAN-PIC-2.md).
+Frontend, API (`/api/diagnose`, `/api/kasus/[id]`, `/api/surat/[id]/generate`), dan data hukum sudah tersambung. Tanpa `GEMINI_API_KEY`, `/api/diagnose` tetap menjawab dari fallback deterministik.
 
 ```powershell
 # 1. Install seluruh dependencies
@@ -119,6 +119,23 @@ npm run dev
 ```
 
 Buka `http://localhost:3000` di browser untuk melihat aplikasi.
+
+### Pemeriksaan sebelum push
+
+```powershell
+npm run typecheck    # tsc --noEmit
+npm run lint         # next lint
+npm run verify:data  # validasi seluruh data/*.json dengan schema Zod di lib/schema.ts
+npm run build
+```
+
+Keempatnya juga dijalankan otomatis oleh GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) di setiap push dan pull request, ditambah cek bahwa tidak ada file `.env` yang ter-commit.
+
+### Data hukum
+
+- Halaman aplikasi membaca langsung dari `data/kasus/*.json` dan `data/darurat.json`, jadi perubahan konten cukup dilakukan di file JSON.
+- Simulator Hasil memakai `data/preseden-sipp.json`. Selama sebuah kasus punya kurang dari 10 putusan kurasi, angkanya ditampilkan sebagai **ilustrasi**. Cara mengisinya ada di [docs/pic3/kurasi-preseden.md](docs/pic3/kurasi-preseden.md).
+- Deploy Vercel: [docs/pic3/deploy-vercel.md](docs/pic3/deploy-vercel.md). Survei, naskah video, dan checklist submit juga ada di [docs/pic3/](docs/pic3/).
 
 ---
 

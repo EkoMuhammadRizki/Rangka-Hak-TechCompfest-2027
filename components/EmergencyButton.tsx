@@ -20,6 +20,12 @@ function PanduanSituasi({ situasi }: { situasi: SituasiDarurat }) {
   return (
     <div className="grid gap-10 lg:grid-cols-[1fr_280px] lg:gap-14">
       <div>
+        <p className="max-w-[62ch] pb-2 font-sans text-base leading-relaxed text-ink-secondary">
+          {situasi.subjudul}.{" "}
+          <span className="font-medium text-ink-primary">
+            {situasi.batasWaktuBaca}.
+          </span>
+        </p>
         <ol>
           {situasi.langkahCepat.map((langkah, i) => {
             const sudah = selesai.includes(i);

@@ -1,8 +1,10 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import type { SimulatorHasilData } from "@/lib/types";
+import type { SumberSimulasi } from "@/lib/preseden";
 import { cn } from "@/lib/utils";
 
 type Hasil = "menang" | "mediasi" | "kalah";
@@ -14,8 +16,19 @@ const GAYA: Record<Hasil, { label: string; warna: string }> = {
 };
 
 /** Satu titik sama dengan satu perkara, supaya persentase terasa nyata. */
-export function SimulatorHasilCard({ data }: { data: SimulatorHasilData }) {
+export function SimulatorHasilCard({
+  data,
+  sumber,
+  jumlahKurasi,
+  minimalPerKasus,
+}: {
+  data: SimulatorHasilData;
+  sumber: SumberSimulasi;
+  jumlahKurasi: number;
+  minimalPerKasus: number;
+}) {
   const [sorot, setSorot] = React.useState<Hasil | null>(null);
+  const ilustrasi = sumber === "ilustrasi";
 
   const kelompok: Array<{ id: Hasil; jumlah: number }> = [
     { id: "menang", jumlah: data.menang },
@@ -30,16 +43,32 @@ export function SimulatorHasilCard({ data }: { data: SimulatorHasilData }) {
     <section className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       <div>
         <h2 className="max-w-[18ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-[40px]">
+          {ilustrasi ? "Ilustrasi: " : ""}
           {data.menang + data.mediasiBerhasil} dari {data.totalPreseden} perkara
           serupa berakhir baik
         </h2>
         <p className="mt-5 max-w-[46ch] font-sans text-base leading-relaxed text-ink-secondary">
           Biasanya selesai dalam {data.estimasiWaktu}. {data.catatan}
         </p>
-        <p className="mt-3 max-w-[46ch] font-sans text-sm leading-relaxed text-ink-muted">
-          Data preseden adalah sampel kurasi tim dari arsip SIPP MA, bukan
-          penarikan data real-time. Hasil perkaramu bisa berbeda.
-        </p>
+        {ilustrasi ? (
+          <p className="mt-3 max-w-[46ch] font-sans text-sm leading-relaxed text-ink-muted">
+            Angka ini masih ilustrasi tim. Kurasi sampel putusan dari arsip
+            SIPP MA untuk kasus ini baru {jumlahKurasi} dari minimal{" "}
+            {minimalPerKasus} perkara, dan data kami tidak pernah ditarik
+            real-time. Jangan jadikan patokan.
+          </p>
+        ) : (
+          <p className="mt-3 max-w-[46ch] font-sans text-sm leading-relaxed text-ink-muted">
+            Data preseden adalah sampel kurasi tim dari arsip SIPP MA, bukan
+            penarikan data real-time. Hasil perkaramu bisa berbeda.{" "}
+            <Link
+              href="/tentang#preseden"
+              className="text-ink-primary underline decoration-accent underline-offset-4 hover:text-accent"
+            >
+              Lihat daftar putusannya
+            </Link>
+          </p>
+        )}
       </div>
 
       <div onMouseLeave={() => setSorot(null)}>

@@ -1,0 +1,5 @@
+{
+  "catatan": "Sampel putusan yang dikurasi manual oleh tim dari direktori putusan Mahkamah Agung (putusan3.mahkamahagung.go.id) dan SIPP pengadilan negeri. Bukan penarikan data real-time. Setiap entri wajib bisa dibuka ulang lewat urlSumber. Simulator Hasil memakai data ini begitu satu kasus punya entri sebanyak minimalPerKasus; sebelum itu simulator menampilkan angka ilustrasi berlabel jelas. Panduan pengisian ada di docs/pic3/kurasi-preseden.md.",
+  "minimalPerKasus": 10,
+  "preseden": []
+}

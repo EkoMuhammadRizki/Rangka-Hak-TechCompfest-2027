@@ -31,11 +31,11 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 - [x] **Langkah 1 — Pasang `DESIGN.md` (`PIC 1`):** Selesai dipasang & dikustomisasi di `DESIGN.md`.
 - [x] **Langkah 2 — Scaffold Next.js 14 & Seluruh Halaman UI (`PIC 1`):** Selesai (`next@14.2.35`, Tailwind tokens, React Flow `PetaHak`, `NodeDetail`, `FormSurat` Live Preview A4, `EmergencyButton`, `Disclaimer`, lulus `21st check` + `unslop` + `next build`).
-- [ ] **Langkah 3 — Backend AI, RAG & PDF Server Engine (`PIC 2 — Aldilah`):**
+- [x] **Langkah 3 — Backend AI, RAG & PDF Server Engine (`PIC 2 — Aldilah`):** Selesai di branch `PIC-2` (16 Des 2026).
   - Instal `@google/generative-ai`, `zod`, dan `@react-pdf/renderer` (atau `pdf-lib`).
   - Bangun `lib/schema.ts`, `lib/ai.ts`, `lib/rag.ts`, `lib/decision-tree.ts`, dan `lib/pdf.ts`.
   - Bangun 3 API Routes sesuai kontrak di `Jobdesk.md` Bagian 3: `POST /api/diagnose`, `GET /api/kasus/[id]`, dan `POST /api/surat/[id]/generate` (binary `application/pdf`), ditambah middleware rate-limit `10 req/menit/IP`.
-- [ ] **Langkah 4 — File JSON Hukum Statis, Seed SIPP MA & DevOps (`PIC 3 — Ihya` & `PIC 2`):**
+- [~] **Langkah 4 — File JSON Hukum Statis, Seed SIPP MA & DevOps (`PIC 3 — Ihya` & `PIC 2`):** Sebagian selesai di branch `PIC-3` (16 Des 2026): 3 kasus PIC 3, `darurat.json`, struktur preseden, CI. Sisa: isi preseden, Vercel, survei, video. Lihat entri log 16 Des 02:24.
   - Ekstrak & perkaya data kurasi ke folder `data/kasus/*.json` (5 kasus), `data/surat/*.json` (5 surat), `data/preseden-sipp.json` (30–50 putusan SIPP MA), `data/darurat.json`, dan `data/sample-personas.json`.
   - Git dan GitHub sudah siap. Sisanya: hubungkan Vercel auto-deploy, rekap hasil survei 30 responden, dan produksi video demo 3.5 menit.
 
@@ -62,6 +62,50 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 ---
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
+
+### [Rabu, 16 Desember 2026 — 02:24 WIB] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
+**Judul Sesi:** Konten hukum 3 kasus PIC 3, Mode Darurat ikut KUHAP baru, preseden SIPP jujur (kosong + label ilustrasi), satu sumber data JSON, CI GitHub Actions, dokumen kerja PIC 3
+
+1. **Konteks & Permintaan User:**
+   - Ihya (PIC 3) meminta seluruh tugas PIC 3 dilanjutkan dari hasil PIC 1 dan PIC 2, dikerjakan di branch baru `PIC-3` (bukan `main`), lalu di-push ke GitHub.
+   - Branch `PIC-3` dibuat dari `origin/PIC-2` (commit `45c5fc8`), karena backend PIC 2 belum di-merge ke `main`. Upstream dilepas agar push tidak menimpa `PIC-2`.
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - `data/kasus/kos-gusur.json` — ditulis ulang. Dasar hukum: KUHPerdata 1548, 1550, 1338 ayat (1)–(2), 1576 (jual-beli tidak memutus sewa), 1571 (sewa lisan), 1238/1243 (somasi), 1267, 1851/1858; UU 1/2011 Pasal 129 huruf a (sebelumnya salah ditulis Pasal 54); UU 30/1999 Pasal 6 ayat (1) untuk mediasi di luar pengadilan (menggantikan Perma 1/2016 yang hanya berlaku di pengadilan); Perma 2/2015 jo 4/2019 untuk gugatan sederhana (25 hari sejak sidang pertama). Flag `_bootstrapByPIC2` dihapus; ditambah `sumberHukum`, `terakhirDitinjau`, `ditinjauOleh`.
+   - `data/kasus/order-online.json` — ditulis ulang: UU 8/1999 Pasal 4 huruf h, 19, 23, 45, 52, 54 ayat (3), 55; PP 80/2019 Pasal 27 dan 69; UU ITE Pasal 28 ayat (1) (UU 1/2024); KUHP baru UU 1/2023 Pasal 492 untuk penipuan (menggantikan rujukan salah "UU No. 27 Tahun 2022"). Node lapor rekening sekarang mengarah ke IASC OJK + polisi.
+   - `data/kasus/hutang-teman.json` — ditulis ulang: KUHPerdata 1754, 1238, 1760, 1851, 1381; UU 39/1999 Pasal 19 ayat (2) (tidak dipenjara karena utang); UU PDP Pasal 65 ayat (2) & 67 ayat (2) dan UU ITE Pasal 27A (jangan sebar data/aib peminjam); Perma 4/2019.
+   - `data/kasus/kerja-tak-dibayar.json` (milik PIC 2) — hanya URL sumber: Perma 4/2019 dari `peraturan.go.id` (404) ke JDIH BPK, KUHPerdata ke JDIH MA. Isi hukum tidak diubah.
+   - `data/darurat.json` (baru) — 3 situasi. "Ditangkap polisi" memakai KUHAP baru UU 20/2025 (berlaku 2 Jan 2026): Pasal 95, 96, 142 huruf b, c, e, l. Nomor LBH Jakarta (021) 3145518 dan LBH Semarang (024) 86453054; nomor YLBHI dan "Propam 110" yang tidak terverifikasi dihapus. Kecelakaan: UU 22/2009 Pasal 231. Kehilangan dokumen: UU 24/2013 Pasal 79A, OJK 157, hotline Kemlu.
+   - `data/preseden-sipp.json` (baru) — struktur + `minimalPerKasus: 10`, daftar `preseden` sengaja **kosong**. `putusan3.mahkamahagung.go.id` menolak akses otomatis (403) dan scraping dilarang AGENTS.md, jadi tidak ada nomor perkara yang dikarang.
+   - `lib/schema.ts` (milik PIC 2) — ditambah `terakhirDitinjau`/`ditinjauOleh` opsional di kasus, `daruratFileSchema`, `presedenItemSchema` (format nomor perkara PN dan URL wajib domain `mahkamahagung.go.id`), `presedenFileSchema`.
+   - `lib/preseden.ts` (baru) — `ringkasPreseden(kasusId, ilustrasi)`: menghitung persentase dan rentang durasi (p25–p75) dari putusan kurasi bila ≥ 10, selain itu memakai angka di JSON kasus dengan label `ilustrasi`.
+   - `components/SimulatorHasilCard.tsx` (milik PIC 1) — menerima `sumber`; mode ilustrasi menampilkan judul "Ilustrasi: …" dan peringatan "Jangan jadikan patokan". Kalimat wajib soal data SIPP tetap ada.
+   - `app/kasus/[id]/page.tsx` — memanggil `ringkasPreseden`.
+   - `lib/frontend-data.ts` (milik PIC 1) — `KASUS_DATA` dan `DARURAT_DATA` inline (~1.150 baris) diganti import dari `data/*.json`, jadi UI dan API memakai sumber yang sama. Sebelumnya dicek bahwa data PHK & kerja-tak-dibayar identik.
+   - `app/tentang/page.tsx` — ditulis ulang: cara kerja AI, tanggal tinjau per kasus, daftar peraturan (otomatis dari `sumberHukum` semua kasus + darurat), status preseden per kasus, rujukan LBH, tim, disclaimer.
+   - `components/EmergencyButton.tsx` — menampilkan subjudul + batas waktu baca (bingkai 60 detik).
+   - `components/landing/AngkaRiset.tsx` — klaim "60–70% dalam sampel perkara kami" diubah jadi "perkiraan awal kami" karena sampelnya belum ada.
+   - `scripts/verify-data.mjs` — memakai `typescript.transpileModule` (tidak perlu esbuild), memvalidasi kasus, surat, persona, darurat, preseden. `package.json`: script `verify:data`.
+   - `.github/workflows/ci.yml` (baru) — typecheck, lint, verify:data, build, dan gagal bila ada `.env` ter-commit.
+   - `docs/pic3/` (baru) — `kurasi-preseden.md`, `deploy-vercel.md`, `survei.md`, `naskah-video.md`, `checklist-submit.md`.
+   - `README.md`, `Jobdesk.md` 4.2 — diperbarui.
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - Mode Darurat memakai KUHAP baru (UU 20/2025), bukan KUHAP 1981. Penipuan memakai KUHP baru (UU 1/2023 Pasal 492).
+   - Tidak ada angka preseden yang dikarang. Simulator jujur menandai angka sebagai ilustrasi sampai ada ≥ 10 putusan kurasi per kasus.
+   - `data/*.json` jadi satu-satunya sumber konten hukum untuk UI dan API.
+   - Tidak memasang dependency baru.
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck`, `npm run lint`, `npm run verify:data`, `npm run build` lulus.
+   - Smoke test `next start` lokal: semua route 200; `/api/diagnose` tanpa key → fallback; `/api/surat/somasi/generate` → PDF valid. Tampilan 1440px dan 375px dicek.
+   - Semua URL `peraturan.go.id` di `sumberHukum` dicek mengembalikan 200.
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - **Ihya:** hubungkan Vercel + isi `GEMINI_API_KEY` (`docs/pic3/deploy-vercel.md`); sebar survei dan setor angka ke Eko; kurasi ≥ 10 putusan per kasus lewat browser (`docs/pic3/kurasi-preseden.md`); QA Edge/Safari/HP; rekam video; submit.
+   - **Perlu dicek manusia:** nomor LBH Semarang (sumber pihak ketiga), statistik 80% BPHN dan 60–70% di landing, Permenaker 6/2020 Pasal 13 dan nama model Gemini (PIC 2).
+   - **Aldilah:** konten `phk-sepihak` dan `kerja-tak-dibayar` belum ditinjau ulang PIC 3; tambahkan `terakhirDitinjau` setelah dicek. Template `teguran.json` masih merujuk UU 13/2003 jo PP 35/2021 tanpa menyebut perubahan UU 6/2023.
+   - **Tim:** merge `PIC-2` lalu `PIC-3` ke `main` lewat pull request setelah direview.
 
 ### [Rabu, 16 Desember 2026 — 00:43 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
 **Judul Sesi:** Backend lengkap — Zod schema, bootstrap JSON kasus/surat/personas, 3 API route, Gemini wrapper, PDF A4 generator, middleware rate-limit, verifikasi dasar hukum 2 kasus PIC 2

@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { KASUS_DATA, KASUS_LIST, SURAT_TEMPLATES } from "@/lib/frontend-data";
 import { jalurMenuju } from "@/lib/rute";
+import { ringkasPreseden } from "@/lib/preseden";
 import { loadSession } from "@/lib/session";
 import type {
   DasarHukumItem,
@@ -184,6 +185,7 @@ export default function KasusDetailPage() {
     )
   );
   const jawaban = sesiUser ? Object.values(sesiUser.jawabanKlarifikasi) : [];
+  const simulasi = ringkasPreseden(activeSlug, kasus.simulatorHasil);
 
   const rincian = (
     <NodeDetail
@@ -333,7 +335,7 @@ export default function KasusDetailPage() {
           </ul>
         </section>
 
-        <SimulatorHasilCard key={activeSlug} data={kasus.simulatorHasil} />
+        <SimulatorHasilCard key={activeSlug} {...simulasi} />
 
         <section>
           <h2 className="font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-[40px]">
