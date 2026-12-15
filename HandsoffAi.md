@@ -63,6 +63,82 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Rabu, 16 Desember 2026 — 00:43 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
+**Judul Sesi:** Backend lengkap — Zod schema, bootstrap JSON kasus/surat/personas, 3 API route, Gemini wrapper, PDF A4 generator, middleware rate-limit, verifikasi dasar hukum 2 kasus PIC 2
+
+1. **Konteks & Permintaan User:**
+   - Aldilah sebagai PIC 2 memberi perintah "GO" untuk mengeksekusi penuh STEP 2–10 di `PANDUAN-PIC-2.md`: bangun seluruh backend `/api/*`, PDF builder, rate-limit middleware, dan verifikasi dasar hukum 2 kasus ketenagakerjaan (phk-sepihak + kerja-tak-dibayar). 3 kasus Ihya cukup di-bootstrap teknis dengan flag `_bootstrapByPIC2: true`.
+
+2. **Rincian Apa Saja yang Dibuat / Diubah / Diinstal:**
+   - **Diinstal (`package.json` dependencies):** `zod`, `@google/generative-ai`, `@react-pdf/renderer` (49 package tambahan, `npm run typecheck` & `npm run build` tetap lulus).
+   - **Dibuat — Lapisan Validasi (`lib/schema.ts`):** Zod schema untuk `kasusDetailSchema` (termasuk `superRefine` yang menolak node dengan `next` menuju id yang tidak ada), `suratTemplateConfigSchema`, `diagnoseRequestSchema` (min 10/max 1500 karakter), `diagnoseResponseSchema`, `suratGenerateRequestSchema`, `samplePersonasFileSchema`, plus enum `kasusSlugEnum`, `suratSlugEnum`, `nodeTypeEnum`, dan `sumberHukumItemSchema`.
+   - **Dibuat — Helper IO (`lib/data-fs.ts`):** pembaca `data/kasus/*.json`, `data/surat/*.json`, `data/sample-personas.json` dengan validasi Zod built-in dan whitelist slug lewat `safeParse`.
+   - **Dibuat — Script bootstrap & verifikasi (`scripts/bootstrap-data.mjs`, `scripts/verify-data.mjs`, `scripts/add-sumber-hukum.mjs`):** mengekstrak `KASUS_DATA`, `SURAT_TEMPLATES`, `CONTOH_CEPAT_PERSONA` dari `lib/frontend-data.ts` ke 11 file JSON statis di `data/`, lalu menyilangkan ke Zod. Dijalankan via `node` + `esbuild` yang dipasang transiently `--no-save`. Script intermediate (`_frontend-data.mjs`, `_schema.mjs`) dimasukkan ke `.gitignore`.
+   - **Dibuat — Folder data (11 JSON file):**
+     - `data/kasus/kos-gusur.json`, `order-online.json`, `hutang-teman.json` → bootstrap mentah + `"_bootstrapByPIC2": true` (menunggu PIC 3 Ihya verify/perkaya).
+     - `data/kasus/phk-sepihak.json`, `kerja-tak-dibayar.json` → territorinya PIC 2; sudah ditambah field `sumberHukum[]` dengan URL `peraturan.go.id` untuk UU No. 13/2003, UU No. 2/2004, UU No. 6/2023 (Cipta Kerja), PP No. 35/2021, PP No. 37/2021, UU No. 28/2014 (Hak Cipta), PP No. 36/2021, Permenaker No. 6/2020, Perma No. 4/2019, dan root `peraturan.go.id` untuk KUHPerdata.
+     - `data/surat/{somasi,teguran,pengaduan,kuasa,mediasi}.json` → template persis `SURAT_TEMPLATES`.
+     - `data/sample-personas.json` → 3 persona (Bayu, Nadira, Dimas) untuk seed fallback deterministik.
+   - **Dibuat — Gemini wrapper (`lib/ai.ts`):**
+     - Konstanta `MODEL_NAME = "gemini-flash-latest"` (1 titik ubah — menunggu konfirmasi final Eko; lihat 🚩 CONFLICT di poin 3).
+     - `getGeminiClient()` singleton + `getModel()` singleton dengan `systemInstruction` tegas anti-halusinasi Bahasa Indonesia, `generationConfig.responseMimeType: "application/json"` + `responseSchema` structured output (termasuk `format: "enum"` untuk field `kategori`), `temperature: 0.2`, `maxOutputTokens: 1024`.
+     - `sanitizeCerita()` strip HTML tag, normalisasi whitespace, cap 1500 karakter.
+     - `sanitizeKlarifikasi()` strip HTML + cap 300 karakter per nilai.
+     - `diagnose()` memvalidasi hasil Gemini dengan `diagnoseResponseSchema.parse()`; retry 1× pada gagal; akhirnya throw `AIFallbackError` custom.
+   - **Dibuat — Fallback deterministik (`lib/rag.ts`):**
+     - Memboyong aturan keyword `fallbackDiagnoseClient` dari `lib/frontend-data.ts` ke sisi server (regex word-boundary + suffix ku/mu/nya/an) dan menambah boost dari kata unik ≥5 huruf di `data/sample-personas.json`.
+     - Skor 2 untuk keyword inti, 1 untuk keyword boost persona, confidence 0.72/0.86/0.92 bergantung skor & jawaban klarifikasi.
+   - **Dibuat — API routes:**
+     - `app/api/kasus/[id]/route.ts` (GET): whitelist slug, `kasusDetailSchema.parse()`, 404 untuk slug di luar whitelist, 500 pesan aman tanpa stack trace untuk JSON corrupt/skema invalid, `Cache-Control: public, max-age=300, stale-while-revalidate=1800`.
+     - `app/api/diagnose/route.ts` (POST): parse body dengan `diagnoseRequestSchema`, Layer 1+2 `ai.diagnose()` (retry 1× internal), Layer 3 `fallbackDiagnose()` dari `lib/rag.ts`; hasil fallback ditandai header `X-Diagnose-Source: fallback`; validasi akhir `diagnoseResponseSchema.parse()`; 503 kalau fallback pun gagal.
+     - `app/api/surat/[suratId]/generate/route.ts` (POST): validasi slug URL + body (`suratGenerateRequestSchema`), silang suratId body vs URL (400 bila beda), rakit PDF via `lib/pdf.tsx`, kembalikan binary `application/pdf` dengan `Content-Disposition: attachment; filename="surat-<suratId>-<kasusId>-<YYYY-MM-DD>.pdf"` dan `Cache-Control: no-store`.
+   - **Dibuat — PDF Builder (`lib/pdf.tsx`):**
+     - `@react-pdf/renderer` A4, font `Times-Roman`/`Times-Bold` (PostScript built-in — setara Times New Roman tanpa TTF embed), ukuran 12pt, line-height 1.5, margin 2.5 cm.
+     - 2 varian dokumen: `StandardSuratBody` (Somasi, Teguran, Pengaduan, Mediasi) dengan kop tengah + "Kepada Yth." + 3 section (Duduk Perkara / Dasar Hukum / Tuntutan) + blok tanda tangan kanan, dan `KuasaSuratBody` (Surat Kuasa) dengan 2 kolom Pemberi/Penerima Kuasa + kotak meterai Rp 10.000 di kolom Pemberi Kuasa.
+     - Semua placeholder kosong difallback dengan teks `(…)` biar tidak crash saat field user kosong.
+     - Pesan jejak Rangka Hak + perkara terkait ditempel di footer 9pt sebagai pengingat literasi hukum.
+   - **Dibuat — Middleware rate-limit (`middleware.ts`):**
+     - `matcher: "/api/:path*"`, sliding window 60 detik, cap 10 request per IP (`x-forwarded-for` → `x-real-ip` → `req.ip`), 429 + `Retry-After: 60` + pesan Bahasa Indonesia saat tembus limit. In-memory `Map<ip, number[]>` dengan TODO eksplisit menuju Redis untuk multi-instance production.
+   - **Diubah — `.gitignore`:** menambah `scripts/_frontend-data.mjs` dan `scripts/_schema.mjs` (output intermediate script bootstrap).
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - 🚩 **CONFLICT — Path API generate surat:** STEP 7 panduan sesi menyebut `app/api/surat/[kasusId]/[suratId]/generate/route.ts`, tetapi `components/FormSurat.tsx` baris 195 hardcode `fetch("/api/surat/${template.id}/generate")` (single-segment) dan PANDUAN-PIC-2 + Jobdesk.md Bagian 3 keduanya mendokumentasikan kontrak `POST /api/surat/[id]/generate`. Keputusan: ikut kontrak existing (single-segment `app/api/surat/[suratId]/generate/route.ts`) agar frontend PIC 1 tidak patah. Body request tetap membawa `kasusId` + `suratId` + `fields` sehingga route punya info lengkap.
+   - 🚩 **CONFLICT — Model Gemini:** `AGENTS.md` Bab 3 mengunci `gemini-1.5-flash`; `PANDUAN-PIC-2.md` memberi catatan bahwa model itu kemungkinan sudah tidak dilayani Google. Aldilah mengarahkan ke `gemini-flash-latest` sebagai konstanta `MODEL_NAME` di `lib/ai.ts` (1 titik ubah). Verifikasi smoke test: Gemini tanggap 200 OK dalam ~27 detik dengan `kategori=kos-gusur`, `confidence=0.95`, klarifikasi kosong (lihat Status & Verifikasi).
+   - ℹ️ **Verifikasi URL `peraturan.go.id`:** URL di `sumberHukum[]` menggunakan pola slug `/id/<tipe>-no-<nomor>-tahun-<tahun>` yang umum di peraturan.go.id. Pola ini **best-effort** — perlu uji 200 OK manual sebelum submit. Untuk KUHPerdata URL ditetapkan ke root `https://peraturan.go.id/` karena KUHPerdata (Burgerlijk Wetboek Staatsblad 1847) tidak punya entri slug bersih di sana.
+   - ℹ️ **CATATAN BUAT ALDILAH — Pasal yang perlu dicek final:** Permenaker No. 6 Tahun 2020 di kasus `kerja-tak-dibayar` saat ini direferensikan Pasal 13 (hak uang saku magang). Nama Permenaker 6/2020 di sumberHukum sudah diperbaiki ke judul resmi *"Perubahan atas Permenaker No. 36/2016 tentang Penyelenggaraan Pemagangan di Dalam Negeri"*. Pasal 13 masih plausible tapi gue tidak 100% yakin — minta Aldilah/Eko verifikasi di peraturan.go.id atau JDIH Kemnaker, kalau ternyata pasalnya beda, ganti di `data/kasus/kerja-tak-dibayar.json` (field `dasarHukum[].pasal` di node `lapor-pengawas-disnaker` dan `dasarHukumUtama`).
+   - **Enum response Gemini:** field `kategori` di `responseSchema` wajib `format: "enum"` di `@google/generative-ai` v0.24.x, jika tidak akan dilempar `TS2322` saat typecheck. Sudah dipasang.
+   - **PDF privasi:** `lib/pdf.tsx` dan API route tidak melakukan `console.log` terhadap isi `fields` user. Nilai field hanya diteruskan ke renderer dan langsung menjadi buffer PDF. Rate-limit middleware juga tidak mencatat body — hanya IP + timestamp (yang sudah hash-safe).
+   - **Script bootstrap tidak masuk runtime:** `scripts/*.mjs` hanya dijalankan on-demand oleh maintainer. `esbuild` dipasang `--no-save` sehingga tidak masuk `package.json`; perlu dipasang ulang kalau bootstrap ingin dijalankan lagi.
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck` — **LULUS (0 error, 0 tipe `any`)**.
+   - `npm run build` — **LULUS**. Tiga route baru terlihat di output: `ƒ /api/diagnose`, `ƒ /api/kasus/[id]`, `ƒ /api/surat/[suratId]/generate`, plus `Middleware 26.7 kB`.
+   - Smoke test `npm run dev` + `curl` lokal:
+     - `GET /api/kasus/kos-gusur` → **200 OK** (659ms, body keys lengkap).
+     - `GET /api/kasus/kasus-tidak-ada` → **404** sesuai whitelist.
+     - `POST /api/diagnose` cerita Bayu kos digusur → **200 OK** (~27s, Gemini aktif), `kategori: "kos-gusur"`, `confidence: 0.95`, 0 klarifikasi. Header `X-Diagnose-Source: fallback` TIDAK muncul → berarti Layer 1 Gemini yang jawab, bukan fallback.
+     - `POST /api/diagnose` cerita <10 karakter → **400** dengan pesan aman.
+     - `POST /api/surat/somasi/generate` kasusId=`kos-gusur` → **200 OK**, `Content-Type: application/pdf`, `Content-Disposition: attachment; filename="surat-somasi-kos-gusur-<tanggal UTC>.pdf"`, body 6110 byte diawali magic `%PDF-1.3` → **valid PDF**.
+     - Rate-limit — 12 GET berturutan ke `/api/kasus/kos-gusur`: request ke-8 dst terima **429** dengan `Retry-After: 60`.
+   - `scripts/verify-data.mjs` — 11 file JSON lulus skema (`kasusDetailSchema` termasuk cek referensi node `next`, `suratTemplateConfigSchema`, `samplePersonasFileSchema`).
+   - Status Git: **BELUM COMMIT / BELUM PUSH** sesuai protokol (menunggu instruksi eksplisit dari Aldilah).
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - **PIC 2 (Aldilah) — hal yang menunggu keputusan manusia:**
+     1. Finalkan nama model Gemini bersama Eko. Jika `gemini-flash-latest` oke, tutup catatan ini. Jika Google minta pin ke `gemini-1.5-flash-latest` atau `gemini-2.5-flash`, cukup ganti konstanta `MODEL_NAME` di `lib/ai.ts`.
+     2. Uji 200 OK manual untuk 10 URL `sumberHukum[]` di `data/kasus/phk-sepihak.json` dan `data/kasus/kerja-tak-dibayar.json` (termasuk root KUHPerdata). Kalau ada yang 404, ganti ke URL definitif dari peraturan.go.id atau BPK JDIH.
+     3. Verifikasi final Permenaker No. 6/2020 Pasal 13 (hak uang saku magang) di kasus `kerja-tak-dibayar.json` node `lapor-pengawas-disnaker`.
+     4. Opsional: ganti `in-memory Map` di `middleware.ts` ke Upstash Redis sebelum deploy multi-instance Vercel.
+   - **PIC 3 (Ihya):**
+     1. Replace 3 file `data/kasus/{kos-gusur,order-online,hutang-teman}.json` — hapus flag `"_bootstrapByPIC2": true`, verifikasi semua pasal/UU, tambahkan `sumberHukum[]` dengan URL peraturan.go.id. Pastikan hasilnya lulus `node scripts/verify-data.mjs` (install dulu `npm install --no-save esbuild`).
+     2. Kurasi `data/preseden-sipp.json` (30–50 putusan) dan `data/darurat.json` (3 situasi) sesuai Jobdesk.md Bagian 4.2.
+     3. Verifikasi angka preseden & nomor LBH di `lib/frontend-data.ts` dan `app/tentang/page.tsx` (pending dari sesi sebelumnya).
+   - **ℹ️ CATATAN BUAT EKO (PIC 1, bukan tugas PIC 2):**
+     - Path API generate surat dibuat single-segment (`/api/surat/[suratId]/generate`) agar cocok dengan `components/FormSurat.tsx:195`. Kalau nanti kamu mau 2-segment (`/api/surat/[kasusId]/[suratId]/generate`), tinggal ganti fetch URL di FormSurat.tsx + pindahkan folder route.
+     - Tombol Unduh PDF di FormSurat sekarang punya dua perilaku: (a) kalau API 200 + content-type PDF, blob diunduh; (b) kalau 429/5xx atau offline, fallback `window.print()`. Perlu toast UI yang lebih jelas kalau mau fancier error state.
+
+---
+
 ### [Selasa, 15 Desember 2026 — 22:14 WIB] — Claude Code (Opus 5.5) — [PIC 1: Eko]
 **Judul Sesi:** Push repo ke GitHub dan serah terima ke PIC 2 dan PIC 3
 

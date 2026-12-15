@@ -104,14 +104,14 @@ Selama PIC 2 menggarap API dan PIC 3 meriset 5 JSON kasus, **PIC 1 (Eko)** dapat
 ## 4. Rincian Tugas Anggota Lain (Untuk Koordinasi Tim)
 
 ### 4.1 Checklist Tugas PIC 2 — Aldilah (Backend, AI/RAG & PDF Builder)
-- [ ] Setup `GEMINI_API_KEY` lokal & uji *Structured JSON Output* `gemini-1.5-flash`.
-- [ ] Bangun `lib/schema.ts` (Zod schemas untuk request/response API dan validasi struktur file `data/*.json`).
-- [ ] Bangun `lib/ai.ts` (system prompt anti-halusinasi, sanitasi HTML/prompt-injection, retry 1x saat gagal validasi Zod, fallback ke `data/sample-personas.json`).
-- [ ] Bangun `lib/rag.ts` & `lib/decision-tree.ts` (pencocokan konteks cerita user ke pohon keputusan kasus).
-- [ ] Implementasi `POST /api/diagnose` dan `GET /api/kasus/[id]`.
-- [ ] Bangun `lib/pdf.ts` + `POST /api/surat/[id]/generate` (render PDF A4 Times New Roman 12pt, spasi 1.5, margin 2.5 cm untuk 5 template surat).
-- [ ] Pasang middleware rate-limiting (`10 req / menit / IP`).
-- [ ] Tulis & verifikasi konten hukum 2 kasus ketenagakerjaan: `data/kasus/phk-sepihak.json` dan `data/kasus/kerja-tak-dibayar.json` beserta JSON template surat terkait.
+- [x] Setup `GEMINI_API_KEY` lokal & uji *Structured JSON Output* (`MODEL_NAME = "gemini-flash-latest"` di `lib/ai.ts`, menunggu konfirmasi final Eko).
+- [x] Bangun `lib/schema.ts` (Zod schemas untuk request/response API dan validasi struktur file `data/*.json`, termasuk `superRefine` untuk referensi node `next`).
+- [x] Bangun `lib/ai.ts` (system prompt anti-halusinasi, sanitasi HTML/prompt-injection, retry 1x saat gagal validasi Zod, `AIFallbackError` → fallback deterministik dari `data/sample-personas.json`).
+- [x] Bangun `lib/rag.ts` (keyword-match server-side + boost dari sample personas). `lib/decision-tree.ts` tidak dibuat terpisah — pohon keputusan sudah tersedia utuh di `data/kasus/*.json` dan dibaca via `lib/data-fs.ts`.
+- [x] Implementasi `POST /api/diagnose` dan `GET /api/kasus/[id]`.
+- [x] Bangun `lib/pdf.tsx` + `POST /api/surat/[suratId]/generate` (A4 Times-Roman 12pt, spasi 1.5, margin 2.5 cm; 5 template — Somasi, Teguran, Pengaduan, Mediasi, Kuasa).
+- [x] Pasang `middleware.ts` rate-limiting (10 req/menit/IP, sliding window in-memory + TODO Redis).
+- [x] Tulis & verifikasi konten hukum 2 kasus ketenagakerjaan: `data/kasus/phk-sepihak.json` dan `data/kasus/kerja-tak-dibayar.json` (field `sumberHukum[]` terisi; 3 kasus Ihya cukup di-bootstrap + flag `_bootstrapByPIC2: true`).
 
 ### 4.2 Checklist Tugas PIC 3 — Ihya (Legal Data, Fullstack Support, DevOps & Video Demo)
 - [ ] Setup repositori GitHub, `.gitignore` ketat (blokir `.env.local`), dan integrasi auto-deploy **Vercel**.

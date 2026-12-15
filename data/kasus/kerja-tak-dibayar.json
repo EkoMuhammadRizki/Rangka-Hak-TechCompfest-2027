@@ -1,0 +1,268 @@
+{
+  "id": "kerja-tak-dibayar",
+  "nama": "Pekerjaan, Magang, atau Freelance Tidak Dibayar",
+  "kategoriLabel": "Kontrak Jasa & Upah",
+  "contohSingkat": "Proyek freelance, kerja lepas, atau uang saku magang yang disepakati tidak dibayarkan setelah pekerjaan diserahkan.",
+  "ringkasanDefault": "Hasil pekerjaan atau masa tugas telah diselesaikan dan diserahkan kepada pemberi kerja/klien, namun pembayaran fee atau upah ditahan melewati tenggat.",
+  "dasarHukumUtama": [
+    {
+      "uu": "KUHPerdata",
+      "pasal": "Pasal 1601 & Pasal 1243",
+      "inti": "Dalam perjanjian pemborongan pekerjaan atau jasa lepas, pengguna jasa wajib membayar imbalan sesuai kesepakatan setelah pekerjaan diserahkan."
+    },
+    {
+      "uu": "UU No. 28 Tahun 2014 tentang Hak Cipta",
+      "pasal": "Pasal 9 & Pasal 36",
+      "inti": "Sebelum pelunasan penuh sesuai kesepakatan, pencipta karya desain/kode/tulisan tetap memegang hak ekonomi dan klien tidak berhak mengomersialkan karya tanpa izin."
+    },
+    {
+      "uu": "PP No. 36 Tahun 2021 tentang Pengupahan",
+      "pasal": "Pasal 53 & Pasal 61",
+      "inti": "Pengusaha yang terlambat membayar upah pekerja sesuai jadwal yang disepakati dikenakan kewajiban pelunasan beserta denda keterlambatan."
+    }
+  ],
+  "klarifikasi": [
+    {
+      "id": "jenisHubungan",
+      "pertanyaan": "Apa bentuk hubungan kerjamu dengan pihak yang belum membayar?",
+      "opsi": [
+        "Freelance atau vendor proyek perorangan (desain, coding, foto, penulisan)",
+        "Magang dengan janji tertulis uang saku/honor",
+        "Pekerja harian/lepas di perusahaan atau UMKM"
+      ]
+    },
+    {
+      "id": "buktiSerahTerima",
+      "pertanyaan": "Apakah ada bukti bahwa hasil kerjamu sudah diterima atau dipakai klien?",
+      "opsi": [
+        "Karya sudah ditayangkan/dipakai klien + ada chat persetujuan",
+        "File sudah dikirim lewat email/link Drive namun klien diam",
+        "Pekerjaan hadir fisik setiap hari dengan bukti absensi/foto"
+      ]
+    },
+    {
+      "id": "dokumenAwal",
+      "pertanyaan": "Dokumen kesepakatan harga apa yang tersedia?",
+      "opsi": [
+        "Kontrak kerja/SPK atau quotation/invoice yang disetujui",
+        "Kesepakatan nominal fee di chat WhatsApp/email",
+        "Poster pengumuman rekrutmen/magang yang mencantumkan nominal"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Dokumentasikan bukti karya telah dipakai klien",
+      "type": "start",
+      "ringkas": "Rekam jejak publikasi karya & kunci akses file sumber",
+      "alasan": "Segera ambil tangkapan layar (lengkap dengan URL dan tanggal) apabila klien sudah mempublikasikan desain, video, tulisan, atau kode buatanmu. Matikan akses edit pada link Google Drive/Figma file mentah sampai pembayaran dilunasi.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 28 Tahun 2014 tentang Hak Cipta",
+          "pasal": "Pasal 9 ayat (3)",
+          "inti": "Setiap orang dilarang melakukan penggandaan atau penggunaan secara komersial ciptaan tanpa izin pencipta/sebelum syarat pembayaran dipenuhi."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Tangkapan layar karya yang sudah tayang di akun/website klien",
+        "Brief awal, chat kesepakatan harga, dan bukti pengiriman file"
+      ],
+      "estimasiTahap": "Hari ke-1",
+      "deliverable": null,
+      "next": [
+        "invoice-teguran"
+      ]
+    },
+    {
+      "id": "invoice-teguran",
+      "label": "Kirim Surat Teguran Tagihan & Hak Cipta",
+      "type": "surat",
+      "ringkas": "Tagihan resmi dengan batas waktu pelunasan 5–7 hari",
+      "alasan": "Kirim Surat Teguran resmi terlampir invoice jatuh tempo. Untuk proyek kreatif/IT, cantumkan pemberitahuan pencabutan lisensi pemakaian karya apabila invoice belum dilunasi pada tanggal batas.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1601b & Pasal 1238",
+          "inti": "Pemberi tugas wajib melunasi harga pekerjaan yang telah diterima; surat teguran menetapkan status kelalaian bayar."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Invoice resmi bernomor, nominal tagihan, dan nomor rekening"
+      ],
+      "estimasiTahap": "Hari ke-1 s.d. ke-3",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "teguran",
+        "labelTombol": "Buat Surat Teguran Pelunasan Fee"
+      },
+      "next": [
+        "somasi-keras"
+      ]
+    },
+    {
+      "id": "somasi-keras",
+      "label": "Kirim Surat Somasi Terakhir",
+      "type": "surat",
+      "ringkas": "Peringatan hukum sebelum pengaduan instansi/gugatan",
+      "alasan": "Jika surat teguran pertama diabaikan, kirimkan Surat Somasi formal yang ditujukan langsung kepada pimpinan/pemilik usaha klien dengan tembusan bagian legal/keuangan mereka.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1243",
+          "inti": "Penggantian biaya dan kerugian mulai diwajibkan sejak pihak berutang tetap lalai setelah dinyatakan dengan somasi."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Salinan Surat Teguran pertama yang belum dibayar"
+      ],
+      "estimasiTahap": "Minggu ke-1 s.d. ke-2",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "somasi",
+        "labelTombol": "Buat Surat Somasi Penagihan Jasa"
+      },
+      "next": [
+        "cabang-jalur-kerja"
+      ]
+    },
+    {
+      "id": "cabang-jalur-kerja",
+      "label": "Pilih jalur eskalasi sesuai status hubungan kerja",
+      "type": "keputusan",
+      "ringkas": "Pekerja/Magang ke Disnaker · Freelance/Vendor ke PN/Takedown",
+      "alasan": "Hubungan kerja/magang di bawah perintah perusahaan masuk ranah Pengawas Ketenagakerjaan (Disnaker). Sedangkan kontrak proyek lepas (freelance B2B) masuk ranah wanprestasi perdata & takedown Hak Cipta.",
+      "dasarHukum": [
+        {
+          "uu": "Permenaker No. 6 Tahun 2020 tentang Pemagangan",
+          "pasal": "Pasal 13",
+          "inti": "Peserta pemagangan berhak memperoleh uang saku sesuai perjanjian pemagangan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Bukti identitas badan usaha atau penanggung jawab klien"
+      ],
+      "estimasiTahap": "Minggu ke-2",
+      "deliverable": null,
+      "next": [
+        "lapor-pengawas-disnaker",
+        "gugatan-wanprestasi-jasa"
+      ]
+    },
+    {
+      "id": "lapor-pengawas-disnaker",
+      "label": "Pengaduan Pengawas Ketenagakerjaan Disnaker",
+      "type": "surat",
+      "ringkas": "Khusus upah pekerja lepas atau uang saku magang ditahan",
+      "alasan": "Bidang Pengawasan Ketenagakerjaan Disnaker berwenang memeriksa perusahaan yang menahan upah atau melanggar perjanjian magang.",
+      "dasarHukum": [
+        {
+          "uu": "PP No. 36 Tahun 2021",
+          "pasal": "Pasal 61",
+          "inti": "Keterlambatan pembayaran upah oleh pengusaha dikenai sanksi denda sesuai ketentuan pengupahan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Perjanjian magang/kerja, daftar hadir, dan bukti somasi"
+      ],
+      "estimasiTahap": "Minggu ke-3 s.d. ke-5",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "pengaduan",
+        "labelTombol": "Buat Surat Pengaduan Upah Disnaker"
+      },
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "gugatan-wanprestasi-jasa",
+      "label": "DMCA/Copyright Takedown & Gugatan Sederhana PN",
+      "type": "aksi",
+      "ringkas": "Tarik karya komersial belum lunas & gugat tagihan",
+      "alasan": "Ajukan laporan pelanggaran Hak Cipta di platform tempat klien memajang karyamu (Instagram/TikTok/hosting) karena lisensi komersial belum beralih sebelum lunas, atau ajukan Gugatan Sederhana wanprestasi invoice ke Pengadilan Negeri.",
+      "dasarHukum": [
+        {
+          "uu": "Perma No. 4 Tahun 2019",
+          "pasal": "Pasal 3",
+          "inti": "Tagihan kontrak jasa di bawah Rp 500 juta diselesaikan melalui Gugatan Sederhana maksimal 25 hari kerja."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "File asli ber-timestamp penciptaan, invoice, dan bukti somasi"
+      ],
+      "estimasiTahap": "Bulan ke-1 s.d. ke-2",
+      "deliverable": null,
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "selesai",
+      "label": "Pelunasan invoice & serah terima hak pakai karya",
+      "type": "hasil",
+      "ringkas": "Pembayaran diterima penuh sebelum hak komersial diberikan",
+      "alasan": "Serahkan file sumber/lisensi penuh hanya setelah dana benar-benar masuk ke rekening dan terbitkan bukti lunas.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1381",
+          "inti": "Kewajiban pembayaran berakhir secara sah setelah pelunasan diterima penuh."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Kuitansi pelunasan resmi"
+      ],
+      "estimasiTahap": "Penutupan kasus",
+      "deliverable": null,
+      "next": []
+    }
+  ],
+  "timeline": [
+    {
+      "periode": "Hari 1–5",
+      "judul": "Penguncian file sumber & Surat Teguran Tagihan",
+      "keterangan": "Mengingatkan jatuh tempo invoice dan perlindungan hak cipta karya belum lunas."
+    },
+    {
+      "periode": "Minggu 2",
+      "judul": "Pengiriman Surat Somasi ke pimpinan klien",
+      "keterangan": "Memberikan tenggat akhir sebelum eskalasi hukum atau penarikan karya."
+    },
+    {
+      "periode": "Minggu 3–6",
+      "judul": "Pengaduan Pengawas Disnaker atau Gugatan Sederhana",
+      "keterangan": "Tindak lanjut instansi resmi sesuai bentuk hubungan kerja."
+    }
+  ],
+  "simulatorHasil": {
+    "totalPreseden": 34,
+    "menang": 23,
+    "kalah": 4,
+    "mediasiBerhasil": 7,
+    "estimasiWaktu": "2 minggu – 3 bulan",
+    "catatan": "Sampel perkara wanprestasi pembayaran jasa & upah kerja di arsip SIPP MA 2020–2025."
+  },
+  "sumberHukum": [
+    {
+      "uu": "Kitab Undang-Undang Hukum Perdata (KUHPerdata / Burgerlijk Wetboek)",
+      "url": "https://peraturan.go.id/"
+    },
+    {
+      "uu": "UU No. 28 Tahun 2014 tentang Hak Cipta",
+      "url": "https://peraturan.go.id/id/uu-no-28-tahun-2014"
+    },
+    {
+      "uu": "PP No. 36 Tahun 2021 tentang Pengupahan",
+      "url": "https://peraturan.go.id/id/pp-no-36-tahun-2021"
+    },
+    {
+      "uu": "Permenaker No. 6 Tahun 2020 tentang Perubahan atas Permenaker No. 36 Tahun 2016 tentang Penyelenggaraan Pemagangan di Dalam Negeri",
+      "url": "https://peraturan.go.id/id/permenaker-no-6-tahun-2020"
+    },
+    {
+      "uu": "Perma No. 4 Tahun 2019 tentang Perubahan atas Perma No. 2 Tahun 2015 tentang Tata Cara Penyelesaian Gugatan Sederhana",
+      "url": "https://peraturan.go.id/id/perma-no-4-tahun-2019"
+    }
+  ]
+}

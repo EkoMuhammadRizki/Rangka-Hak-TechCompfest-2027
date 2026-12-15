@@ -1,0 +1,244 @@
+{
+  "id": "hutang-teman",
+  "nama": "Hutang Pribadi Tidak Dibayar",
+  "kategoriLabel": "Utang-Piutang Perdata",
+  "contohSingkat": "Teman, kerabat, atau rekan meminjam uang lalu terus menghindar atau memblokir kontak saat jatuh tempo.",
+  "ringkasanDefault": "Peminjam uang pribadi melewati tanggal jatuh tempo pengembalian dan tidak menunjukkan itikad pelunasan meski telah ditagih secara kekeluargaan.",
+  "dasarHukumUtama": [
+    {
+      "uu": "KUHPerdata",
+      "pasal": "Pasal 1754 & Pasal 1763",
+      "inti": "Pihak yang menerima pinjaman uang wajib mengembalikan dalam jumlah yang sama pada waktu yang telah ditentukan."
+    },
+    {
+      "uu": "KUHPerdata",
+      "pasal": "Pasal 1238 & Pasal 1243",
+      "inti": "Debitur yang tidak membayar setelah lewat jatuh tempo dan telah ditegur melalui somasi wajib melunasi pokok utang beserta kerugian."
+    },
+    {
+      "uu": "Perma No. 4 Tahun 2019 tentang Gugatan Sederhana",
+      "pasal": "Pasal 3",
+      "inti": "Sengketa utang-piutang di bawah Rp 500 juta dapat digugat sendiri di Pengadilan Negeri lokasi peminjam dalam 25 hari kerja."
+    }
+  ],
+  "klarifikasi": [
+    {
+      "id": "buktiPinjam",
+      "pertanyaan": "Bukti apa yang menunjukkan uang tersebut adalah pinjaman?",
+      "opsi": [
+        "Surat pengakuan utang tertulis",
+        "Chat permintaan pinjam + bukti transfer bank/e-wallet",
+        "Uang tunai tanpa chat, tetapi ada saksi yang mengetahui"
+      ]
+    },
+    {
+      "id": "jatuhTempo",
+      "pertanyaan": "Apakah waktu pengembalian pernah disebutkan?",
+      "opsi": [
+        "Ada tanggal jatuh tempo jelas dan sudah lewat",
+        "Janji 'bulan depan / habis gajian' berulang kali",
+        "Belum pernah disepakati tanggal pastinya"
+      ]
+    },
+    {
+      "id": "alamatDebitur",
+      "pertanyaan": "Apakah kamu mengetahui alamat tempat tinggal atau kantor peminjam?",
+      "opsi": [
+        "Tahu alamat rumah/kos atau kantornya secara pasti",
+        "Hanya tahu kota domisili atau kontak keluarganya",
+        "Sudah pindah dan tidak diketahui alamatnya"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Hindari mempermalukan di media sosial",
+      "type": "start",
+      "ringkas": "Jangan menyebar KTP atau menagih dengan ancaman/hinaan",
+      "alasan": "Menyebarkan foto KTP atau mempermalukan peminjam di media sosial justru dapat membuatmu dilaporkan balik atas pelanggaran UU ITE atau UU Pelindungan Data Pribadi. Fokus pada penagihan hukum formal.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi",
+          "pasal": "Pasal 65 & Pasal 67",
+          "inti": "Menyebarkan data pribadi orang lain seperti foto KTP tanpa hak dilarang meskipun terkait penagihan utang."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Riwayat chat awal saat teman meminta pinjaman"
+      ],
+      "estimasiTahap": "Hari ke-1",
+      "deliverable": null,
+      "next": [
+        "kunci-pengakuan-utang"
+      ]
+    },
+    {
+      "id": "kunci-pengakuan-utang",
+      "label": "Susun kronologi & kunci bukti pengakuan utang",
+      "type": "aksi",
+      "ringkas": "Gabungkan mutasi transfer dengan chat janji bayar",
+      "alasan": "Jika belum ada surat utang, kirim satu pesan sopan yang menyebut nominal pasti dan tanggal pinjam (mis. 'Terkait pinjaman Rp 3.000.000 tanggal 10 Mei lalu, kapan rencana pelunasannya?'). Balasan 'Iya maaf belum ada uang' sudah menjadi bukti pengakuan utang elektronik.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1754",
+          "inti": "Pinjam-meminjam terbukti dari penyerahan uang dan kesepakatan untuk mengembalikannya."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Bukti transfer bank/e-wallet",
+        "Ekspor chat WhatsApp (tanpa pesan yang dihapus) berisi nominal & janji bayar"
+      ],
+      "estimasiTahap": "Hari ke-1 s.d. ke-3",
+      "deliverable": null,
+      "next": [
+        "somasi-pertama"
+      ]
+    },
+    {
+      "id": "somasi-pertama",
+      "label": "Kirim Surat Somasi Penagihan Resmi",
+      "type": "surat",
+      "ringkas": "Tetapkan batas pelunasan tegas 7 hari kalender",
+      "alasan": "Menurut Pasal 1238 KUHPerdata, terutama jika sebelumnya belum ada tanggal jatuh tempo tertulis yang kaku, Surat Somasi berfungsi menetapkan secara resmi kapan peminjam dinyatakan cedera janji (wanprestasi).",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1238 & Pasal 1760",
+          "inti": "Teguran tertulis (somasi) menetapkan batas waktu resmi pelunasan sebelum perkara dibawa ke pengadilan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Alamat penerima surat (fisik tercatat pos/kurir + PDF)"
+      ],
+      "estimasiTahap": "Minggu ke-1",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "somasi",
+        "labelTombol": "Buat Surat Somasi Utang"
+      },
+      "next": [
+        "respon-debitur"
+      ]
+    },
+    {
+      "id": "respon-debitur",
+      "label": "Evaluasi respon peminjam dalam 7 hari",
+      "type": "keputusan",
+      "ringkas": "Minta cicilan tertulis atau tetap mengabaikan?",
+      "alasan": "Jika peminjam merespon dan meminta mencicil, jangan biarkan hanya janji lisan—ikat lewat mediasi dan surat kesepakatan jadwal cicilan. Jika diabaikan total, lanjutkan ke Gugatan Sederhana.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1338",
+          "inti": "Jadwal restrukturisasi/cicilan yang ditandatangani menjadi bukti utang mutlak jika ia macet lagi."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Resi pengiriman kurir/pos bahwa somasi telah tiba di alamat"
+      ],
+      "estimasiTahap": "Minggu ke-2",
+      "deliverable": null,
+      "next": [
+        "mediasi-cicilan",
+        "gugatan-pn-utang"
+      ]
+    },
+    {
+      "id": "mediasi-cicilan",
+      "label": "Mediasi & Surat Kesepakatan Jadwal Pelunasan",
+      "type": "surat",
+      "ringkas": "Ikat jadwal pembayaran bertahap di depan saksi",
+      "alasan": "Mengundang peminjam ke forum mediasi resmi untuk menandatangani Pengakuan Utang & Jadwal Pelunasan membuat posisimu sangat kuat tanpa biaya pengadilan.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1851",
+          "inti": "Kesepakatan perdamaian tertulis mengikat kedua pihak layaknya putusan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Draf rincian tanggal dan nominal tiap tahap cicilan"
+      ],
+      "estimasiTahap": "Minggu ke-2 s.d. ke-3",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "mediasi",
+        "labelTombol": "Buat Undangan Mediasi Pelunasan"
+      },
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "gugatan-pn-utang",
+      "label": "Daftarkan Gugatan Sederhana di Pengadilan Negeri",
+      "type": "aksi",
+      "ringkas": "Prosedur ringkas 25 hari kerja di PN domisili peminjam",
+      "alasan": "Utang pribadi adalah ranah perdata (wanprestasi), bukan laporan polisi biasa kecuali ada bukti tipu muslihat sejak awal. Gugatan Sederhana di PN domisili peminjam adalah jalur paling tepat dan tidak wajib memakai pengacara.",
+      "dasarHukum": [
+        {
+          "uu": "Perma No. 4 Tahun 2019",
+          "pasal": "Pasal 4 ayat (3a) & Pasal 5",
+          "inti": "Penggugat dan tergugat dalam Gugatan Sederhana diperiksa hakim tunggal dengan proses maksimal 25 hari kerja sejak sidang pertama."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "KTP Penggugat & alamat jelas Tergugat dalam satu wilayah hukum PN (atau tunjuk kuasa insidentil)",
+        "Bukti cetak transfer, chat pengakuan utang, dan Somasi"
+      ],
+      "estimasiTahap": "Bulan ke-1 s.d. ke-2",
+      "deliverable": null,
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "selesai",
+      "label": "Pelunasan utang atau eksekusi putusan hakim",
+      "type": "hasil",
+      "ringkas": "Pembayaran penuh/bertahap atau aanmaning pengadilan",
+      "alasan": "Setelah lunas, berikan tanda bukti lunas tertulis untuk menutup kewajiban hukum kedua belah pihak.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1381",
+          "inti": "Perikatan utang berakhir dengan adanya pembayaran yang sah."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Bukti transfer pelunasan"
+      ],
+      "estimasiTahap": "Penutupan kasus",
+      "deliverable": null,
+      "next": []
+    }
+  ],
+  "timeline": [
+    {
+      "periode": "Minggu 1",
+      "judul": "Rekap bukti elektronik & pengiriman Surat Somasi",
+      "keterangan": "Menetapkan tanggal wanprestasi resmi dengan tenggat waktu 7 hari."
+    },
+    {
+      "periode": "Minggu 2–3",
+      "judul": "Negosiasi jadwal pelunasan tertulis (mediasi)",
+      "keterangan": "Mengubah utang lisan/chat menjadi surat pengakuan utang berjadwal."
+    },
+    {
+      "periode": "Bulan 1–2",
+      "judul": "Sidang Gugatan Sederhana di Pengadilan Negeri (25 hari kerja)",
+      "keterangan": "Putusan hakim atas kewajiban pembayaran utang pokok."
+    }
+  ],
+  "simulatorHasil": {
+    "totalPreseden": 45,
+    "menang": 31,
+    "kalah": 8,
+    "mediasiBerhasil": 6,
+    "estimasiWaktu": "1 – 3 bulan",
+    "catatan": "Sampel Gugatan Sederhana wanprestasi utang-piutang perorangan di arsip SIPP MA 2020–2025."
+  },
+  "_bootstrapByPIC2": true
+}

@@ -1,0 +1,276 @@
+{
+  "id": "phk-sepihak",
+  "nama": "PHK Sepihak atau Pemutusan Kontrak Mendadak",
+  "kategoriLabel": "Ketenagakerjaan",
+  "contohSingkat": "Diminta berhenti bekerja mendadak tanpa surat pemberitahuan resmi atau tanpa hak pesangon/sisa kontrak.",
+  "ringkasanDefault": "Pekerja diberhentikan secara mendadak tanpa prosedur pemberitahuan tertulis yang sah dan tanpa kejelasan pesangon atau ganti rugi sisa PKWT.",
+  "dasarHukumUtama": [
+    {
+      "uu": "PP No. 35 Tahun 2021 (Turunan UU Cipta Kerja Ketenagakerjaan)",
+      "pasal": "Pasal 37 & Pasal 39",
+      "inti": "Pemberitahuan PHK wajib disampaikan secara tertulis paling lambat 14 hari kerja sebelum tanggal PHK beserta alasannya."
+    },
+    {
+      "uu": "UU No. 13 Tahun 2003 tentang Ketenagakerjaan",
+      "pasal": "Pasal 62",
+      "inti": "Jika pengusaha mengakhiri kontrak PKWT sebelum waktunya berakhir bukan karena kesalahan berat pekerja, pengusaha wajib membayar ganti rugi sebesar upah sampai batas waktu kontrak berakhir."
+    },
+    {
+      "uu": "UU No. 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial",
+      "pasal": "Pasal 3 & Pasal 8",
+      "inti": "Perselisihan PHK wajib melalui perundingan Bipartit terlebih dahulu, lalu mediasi Tripartit di Disnaker."
+    }
+  ],
+  "klarifikasi": [
+    {
+      "id": "statusKerja",
+      "pertanyaan": "Apa status hubungan kerjamu saat ini?",
+      "opsi": [
+        "Karyawan kontrak waktu tertentu (PKWT)",
+        "Karyawan tetap (PKWTT)",
+        "Masa percobaan (probation) atau tanpa kontrak tertulis"
+      ]
+    },
+    {
+      "id": "suratPhk",
+      "pertanyaan": "Apakah perusahaan memberikan surat pemberitahuan PHK resmi?",
+      "opsi": [
+        "Hanya disampaikan lisan atau lewat chat",
+        "Ada surat mendadak kurang dari 14 hari kerja",
+        "Diminta menandatangani surat pengunduran diri (resign)"
+      ]
+    },
+    {
+      "id": "kompensasi",
+      "pertanyaan": "Bagaimana tawaran kompensasi atau pesangon dari perusahaan?",
+      "opsi": [
+        "Tidak diberi kompensasi sama sekali",
+        "Ditawarkan jauh di bawah sisa kontrak atau aturan pesangon",
+        "Gaji bulan berjalan pun masih ditahan"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Jangan tanda tangani surat resign paksa",
+      "type": "start",
+      "ringkas": "Jaga posisi hukum sebagai pihak yang di-PHK",
+      "alasan": "Banyak perusahaan meminta pekerja menulis surat resign agar terbebas dari kewajiban pesangon atau ganti rugi sisa kontrak PKWT. Menandatangani surat resign menggugurkan hak kompensasi PHK.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 13 Tahun 2003",
+          "pasal": "Pasal 62",
+          "inti": "Hak ganti rugi sisa masa kontrak hanya berlaku bila pemutusan dilakukan pihak pemberi kerja, bukan pengunduran diri sukarela."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Kontrak kerja PKWT/PKWTT dan slip gaji terakhir"
+      ],
+      "estimasiTahap": "Hari ke-1",
+      "deliverable": null,
+      "next": [
+        "arsip-bukti-kerja"
+      ]
+    },
+    {
+      "id": "arsip-bukti-kerja",
+      "label": "Amankan kontrak, slip gaji & bukti kehadiran",
+      "type": "aksi",
+      "ringkas": "Simpan salinan pribadi sebelum akses akun kantor ditutup",
+      "alasan": "Begitu akses email kantor dinonaktifkan, pekerja sering kesulitan membuktikan masa kerja dan besaran upah di hadapan mediator Disnaker.",
+      "dasarHukum": [
+        {
+          "uu": "PP No. 35 Tahun 2021",
+          "pasal": "Pasal 37",
+          "inti": "Pekerja tetap berhak menerima upah penuh selama perselisihan PHK belum mencapai kesepakatan atau putusan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Salinan kontrak kerja & surat pengangkatan",
+        "Slip gaji atau mutasi rekening 3 bulan terakhir",
+        "Rekaman tertulis/chat penyampaian PHK dari HRD/atasan"
+      ],
+      "estimasiTahap": "Hari ke-1 s.d. ke-2",
+      "deliverable": null,
+      "next": [
+        "surat-bipartit"
+      ]
+    },
+    {
+      "id": "surat-bipartit",
+      "label": "Kirim Surat Tanggapan & Ajakan Bipartit",
+      "type": "surat",
+      "ringkas": "Tolak PHK lisan & ajukan perundingan resmi",
+      "alasan": "Hukum ketenagakerjaan mewajibkan pekerja menyampaikan tanggapan tertulis dan mengajak perundingan Bipartit (pekerja dengan manajemen) dalam jangka waktu maksimal 30 hari kerja.",
+      "dasarHukum": [
+        {
+          "uu": "PP No. 35 Tahun 2021",
+          "pasal": "Pasal 39",
+          "inti": "Penolakan PHK wajib disampaikan secara tertulis oleh pekerja paling lambat 7 hari kerja setelah menerima surat pemberitahuan."
+        },
+        {
+          "uu": "UU No. 2 Tahun 2004",
+          "pasal": "Pasal 3 ayat (1)",
+          "inti": "Perundingan Bipartit wajib ditempuh secara musyawarah paling lama 30 hari kerja."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Perhitungan hak sisa kontrak atau uang kompensasi/pesangon"
+      ],
+      "estimasiTahap": "Minggu ke-1",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "teguran",
+        "labelTombol": "Buat Surat Penolakan & Bipartit"
+      },
+      "next": [
+        "hasil-bipartit"
+      ]
+    },
+    {
+      "id": "hasil-bipartit",
+      "label": "Evaluasi hasil perundingan Bipartit",
+      "type": "keputusan",
+      "ringkas": "Apakah perusahaan bersedia membayar hak sesuai aturan?",
+      "alasan": "Jika tercapai sepakat, buat Perjanjian Bersama. Jika perusahaan menolak berunding atau tidak sepakat dalam 30 hari, simpan risalah/bukti undangan untuk dibawa ke Disnaker.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 2 Tahun 2004",
+          "pasal": "Pasal 7",
+          "inti": "Perjanjian Bersama yang ditandatangani kedua pihak mengikat secara hukum dan dapat didaftarkan ke PHI."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Risalah perundingan Bipartit atau bukti surat tidak dibalas"
+      ],
+      "estimasiTahap": "Minggu ke-2 s.d. ke-4",
+      "deliverable": null,
+      "next": [
+        "pengaduan-disnaker",
+        "selesai"
+      ]
+    },
+    {
+      "id": "pengaduan-disnaker",
+      "label": "Catatkan Pengaduan Tripartit ke Disnaker",
+      "type": "surat",
+      "ringkas": "Mediasi resmi difasilitasi mediator pemerintah",
+      "alasan": "Mediator Dinas Tenaga Kerja Kabupaten/Kota akan memanggil perusahaan secara resmi dan mengeluarkan Anjuran tertulis mengenai besaran hak pesangon atau ganti rugi yang wajib dibayar.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 2 Tahun 2004",
+          "pasal": "Pasal 8 & Pasal 13",
+          "inti": "Mediator Disnaker wajib menyelesaikan tugas mediasi dan menerbitkan anjuran tertulis paling lama 30 hari kerja."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Surat Pencatatan Perselisihan Hubungan Industrial",
+        "Bukti telah mengajak Bipartit namun gagal",
+        "Kontrak kerja dan bukti gaji"
+      ],
+      "estimasiTahap": "Bulan ke-2",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "pengaduan",
+        "labelTombol": "Buat Surat Pengaduan Disnaker"
+      },
+      "next": [
+        "pendampingan-phi"
+      ]
+    },
+    {
+      "id": "pendampingan-phi",
+      "label": "Pendampingan LBH atau Gugatan PHI",
+      "type": "surat",
+      "ringkas": "Bebas biaya perkara untuk nilai tuntutan di bawah Rp 150 juta",
+      "alasan": "Jika perusahaan mengabaikan Anjuran Disnaker, gugatan ke Pengadilan Hubungan Industrial (PHI) tidak dikenakan biaya perkara untuk nilai gugatan di bawah Rp 150 juta. Kamu juga bisa memberi Surat Kuasa ke serikat pekerja atau LBH.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 2 Tahun 2004",
+          "pasal": "Pasal 58",
+          "inti": "Proses beracara di Pengadilan Hubungan Industrial bebas biaya bagi perkara bernilai di bawah Rp 150.000.000."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Anjuran tertulis dari Mediator Disnaker"
+      ],
+      "estimasiTahap": "Bulan ke-3 s.d. ke-4",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "kuasa",
+        "labelTombol": "Buat Draf Surat Kuasa Pendampingan"
+      },
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "selesai",
+      "label": "Pencairan hak pesangon atau kompensasi kontrak",
+      "type": "hasil",
+      "ringkas": "Perjanjian Bersama + surat pengalaman kerja (paklaring)",
+      "alasan": "Selain pencairan dana kompensasi, pastikan perusahaan menerbitkan surat keterangan kerja (paklaring) dan menonaktifkan kepesertaan BPJS Ketenagakerjaan dengan status PHK agar JHT/JKP bisa dicairkan.",
+      "dasarHukum": [
+        {
+          "uu": "PP No. 37 Tahun 2021 tentang JKP",
+          "pasal": "Pasal 19",
+          "inti": "Pekerja yang mengalami PHK berhak atas manfaat Jaminan Kehilangan Pekerjaan dengan bukti PHK resmi."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Perjanjian Bersama, bukti transfer, dan surat paklaring"
+      ],
+      "estimasiTahap": "Penutupan kasus",
+      "deliverable": null,
+      "next": []
+    }
+  ],
+  "timeline": [
+    {
+      "periode": "Minggu 1–3",
+      "judul": "Surat keberatan tertulis & perundingan Bipartit",
+      "keterangan": "Menolak resign paksa dan menuntut perhitungan hak resmi secara internal."
+    },
+    {
+      "periode": "Bulan 1–2",
+      "judul": "Mediasi Tripartit di Dinas Tenaga Kerja (Disnaker)",
+      "keterangan": "Pemeriksaan bukti kontrak oleh mediator negara hingga keluar Anjuran tertulis."
+    },
+    {
+      "periode": "Bulan 3–4",
+      "judul": "Eksekusi Perjanjian Bersama atau Gugatan PHI",
+      "keterangan": "Bebas biaya pengadilan untuk nilai sengketa di bawah Rp 150 juta."
+    }
+  ],
+  "simulatorHasil": {
+    "totalPreseden": 42,
+    "menang": 27,
+    "kalah": 6,
+    "mediasiBerhasil": 9,
+    "estimasiWaktu": "1 – 4 bulan",
+    "catatan": "Sampel perkara perselisihan PHK & sisa kontrak PKWT di arsip SIPP PHI 2021–2025."
+  },
+  "sumberHukum": [
+    {
+      "uu": "UU No. 13 Tahun 2003 tentang Ketenagakerjaan",
+      "url": "https://peraturan.go.id/id/uu-no-13-tahun-2003"
+    },
+    {
+      "uu": "UU No. 2 Tahun 2004 tentang Penyelesaian Perselisihan Hubungan Industrial",
+      "url": "https://peraturan.go.id/id/uu-no-2-tahun-2004"
+    },
+    {
+      "uu": "UU No. 6 Tahun 2023 tentang Cipta Kerja",
+      "url": "https://peraturan.go.id/id/uu-no-6-tahun-2023"
+    },
+    {
+      "uu": "PP No. 35 Tahun 2021 tentang PKWT, Alih Daya, Waktu Kerja dan PHK",
+      "url": "https://peraturan.go.id/id/pp-no-35-tahun-2021"
+    },
+    {
+      "uu": "PP No. 37 Tahun 2021 tentang Jaminan Kehilangan Pekerjaan",
+      "url": "https://peraturan.go.id/id/pp-no-37-tahun-2021"
+    }
+  ]
+}

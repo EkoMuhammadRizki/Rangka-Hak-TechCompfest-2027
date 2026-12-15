@@ -1,0 +1,253 @@
+{
+  "id": "kos-gusur",
+  "nama": "Kos atau Kontrakan Digusur Paksa",
+  "kategoriLabel": "Sewa & Tempat Tinggal",
+  "contohSingkat": "Pemilik kos mendadak meminta pindah sebelum masa sewa yang sudah dibayar berakhir.",
+  "ringkasanDefault": "Penghuni diminta mengosongkan kos atau kontrakan secara sepihak sebelum masa sewa berakhir tanpa kesepakatan pengembalian hak.",
+  "dasarHukumUtama": [
+    {
+      "uu": "KUHPerdata (Kitab Undang-Undang Hukum Perdata)",
+      "pasal": "Pasal 1548 & Pasal 1570",
+      "inti": "Sewa-menyewa mengikat kedua pihak selama masa yang disepakati; pemilik tidak boleh mengakhiri sewa secara sepihak sebelum waktunya habis."
+    },
+    {
+      "uu": "KUHPerdata",
+      "pasal": "Pasal 1338",
+      "inti": "Semua kesepakatan sewa yang dibuat secara sah (tertulis maupun bukti chat/transfer) berlaku sebagai undang-undang bagi pembuatnya."
+    },
+    {
+      "uu": "UU No. 1 Tahun 2011 tentang Perumahan dan Kawasan Permukiman",
+      "pasal": "Pasal 54",
+      "inti": "Setiap penghuni berhak atas kepastian dan keamanan bermukim sesuai kesepakatan sewa."
+    }
+  ],
+  "klarifikasi": [
+    {
+      "id": "kontrak",
+      "pertanyaan": "Apakah kamu memiliki bukti kesepakatan sewa?",
+      "opsi": [
+        "Ada perjanjian tertulis bermeterai",
+        "Ada bukti kuitansi atau chat WhatsApp & bukti transfer",
+        "Hanya kesepakatan lisan tanpa catatan"
+      ]
+    },
+    {
+      "id": "sisaSewa",
+      "pertanyaan": "Berapa sisa masa sewa yang sudah kamu bayar?",
+      "opsi": [
+        "Kurang dari 2 minggu",
+        "2 minggu sampai 1 bulan",
+        "Lebih dari 1 bulan"
+      ]
+    },
+    {
+      "id": "alasanPemilik",
+      "pertanyaan": "Apa alasan pemilik meminta kamu keluar mendadak?",
+      "opsi": [
+        "Bangunan mau direnovasi atau dijual",
+        "Mau dipakai sendiri atau naik harga",
+        "Tuduhan pelanggaran tata tertib kos",
+        "Tidak diberi alasan yang jelas"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "label": "Masalah penggusuran kos terdeteksi",
+      "type": "start",
+      "ringkas": "Titik awal pemetaan posisi sewa",
+      "alasan": "Jangan langsung mengosongkan kamar dalam keadaan panik sebelum seluruh bukti pembayaran dan sisa masa sewa diamankan.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1548",
+          "inti": "Hak menghuni tetap sah selama masa sewa yang telah dibayar belum berakhir."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Tangkapan layar pesan pengusiran pemilik kos"
+      ],
+      "estimasiTahap": "Hari ke-1",
+      "deliverable": null,
+      "next": [
+        "amankan-bukti"
+      ]
+    },
+    {
+      "id": "amankan-bukti",
+      "label": "Kumpulkan bukti bayar & kontrak",
+      "type": "aksi",
+      "ringkas": "Rekap bukti transfer, kuitansi, dan chat",
+      "alasan": "Dalam hukum perdata Indonesia, rangkaian chat WhatsApp ditambah bukti mutasi transfer sewa sudah diakui sebagai bukti elektronik kesepakatan sewa.",
+      "dasarHukum": [
+        {
+          "uu": "UU No. 11 Tahun 2008 jo. UU No. 1 Tahun 2024 (UU ITE)",
+          "pasal": "Pasal 5 ayat (1)",
+          "inti": "Informasi dan dokumen elektronik seperti riwayat chat serta bukti transfer merupakan alat bukti hukum yang sah."
+        },
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1338",
+          "inti": "Kesepakatan yang sah tidak dapat ditarik kembali secara sepihak."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Bukti transfer pembayaran kos atau kuitansi",
+        "Dokumen kontrak sewa atau tangkapan layar chat awal masuk kos",
+        "Foto kondisi kamar saat ini agar tidak dituduh merusak fasilitas"
+      ],
+      "estimasiTahap": "Hari ke-1",
+      "deliverable": null,
+      "next": [
+        "teguran-tertulis"
+      ]
+    },
+    {
+      "id": "teguran-tertulis",
+      "label": "Kirim Surat Teguran atau Somasi",
+      "type": "surat",
+      "ringkas": "Peringatan resmi hak masa sewa atau refund penuh",
+      "alasan": "Surat Somasi memberi tahu pemilik kos secara tenang namun tegas bahwa tindakan pengusiran sepihak melanggar KUHPerdata, sekaligus menuntut pemenuhan sisa masa sewa atau pengembalian uang sewa secara proporsional ditambah biaya pindah.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1238 & Pasal 1243",
+          "inti": "Pihak yang melanggar perjanjian dinyatakan lalai melalui surat peringatan resmi (somasi) dan wajib mengganti kerugian."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Nama lengkap & alamat pemilik kos",
+        "Rincian tanggal bayar dan nilai sisa uang sewa"
+      ],
+      "estimasiTahap": "Hari ke-1 s.d. ke-3",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "somasi",
+        "labelTombol": "Buat Surat Somasi Sewa"
+      },
+      "next": [
+        "tunggu-tanggapan"
+      ]
+    },
+    {
+      "id": "tunggu-tanggapan",
+      "label": "Tunggu tanggapan 3 sampai 7 hari",
+      "type": "keputusan",
+      "ringkas": "Evaluasi itikad baik pemilik kos",
+      "alasan": "Beri tenggat waktu wajar yang tertulis di surat somasi. Mayoritas pemilik kos melunak dan bersedia mengembalikan sisa uang sewa atau memberi waktu pindah setelah menerima surat resmi.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1238",
+          "inti": "Penetapan tenggat waktu tertulis membuktikan Anda telah menempuh cara patut sebelum eskalasi."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Tanda terima pengiriman surat fisik atau bukti kirim PDF"
+      ],
+      "estimasiTahap": "Minggu ke-1",
+      "deliverable": null,
+      "next": [
+        "mediasi-rt-kelurahan",
+        "gugatan-sederhana"
+      ]
+    },
+    {
+      "id": "mediasi-rt-kelurahan",
+      "label": "Mediasi di Ketua RT atau Kelurahan",
+      "type": "surat",
+      "ringkas": "Jalur damai disaksikan pengurus wilayah",
+      "alasan": "Jika pemilik tetap menolak atau mengintimidasi, ajukan permohonan mediasi tertulis melalui Ketua RT/RW atau Lurah setempat agar ada saksi pejabat lingkungan tanpa biaya pengadilan.",
+      "dasarHukum": [
+        {
+          "uu": "Perma No. 1 Tahun 2016 tentang Prosedur Mediasi",
+          "pasal": "Prinsip Penyelesaian Damai",
+          "inti": "Penyelesaian sengketa secara musyawarah dengan penengah netral diutamakan sebelum menempuh jalur pengadilan."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Salinan Surat Somasi sebelumnya",
+        "Fotokopi KTP dan bukti bayar sewa"
+      ],
+      "estimasiTahap": "Minggu ke-2",
+      "deliverable": {
+        "type": "surat",
+        "suratId": "mediasi",
+        "labelTombol": "Buat Surat Permohonan Mediasi"
+      },
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "gugatan-sederhana",
+      "label": "Gugatan Sederhana ke Pengadilan Negeri",
+      "type": "aksi",
+      "ringkas": "Jalur pengadilan cepat untuk kerugian material",
+      "alasan": "Apabila nilai kerugian materiil cukup besar (di bawah Rp 500 juta) dan mediasi gagal, kamu dapat mendaftarkan Gugatan Sederhana tanpa wajib menyewa pengacara dengan target putusan maksimal 25 hari kerja.",
+      "dasarHukum": [
+        {
+          "uu": "Perma No. 4 Tahun 2019 jo. Perma No. 2 Tahun 2015",
+          "pasal": "Pasal 3 & Pasal 5",
+          "inti": "Perkara wanprestasi bernilai sampai Rp 500 juta diperiksa dengan hakim tunggal dalam waktu paling lama 25 hari kerja."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Formulir Gugatan Sederhana di PTSP Pengadilan Negeri",
+        "Bukti kontrak/transfer dan salinan somasi yang diabaikan"
+      ],
+      "estimasiTahap": "Bulan ke-1 s.d. ke-2",
+      "deliverable": null,
+      "next": [
+        "selesai"
+      ]
+    },
+    {
+      "id": "selesai",
+      "label": "Hak masa sewa atau refund terpenuhi",
+      "type": "hasil",
+      "ringkas": "Kesepakatan tertulis pengembalian dana atau perpanjangan waktu",
+      "alasan": "Pastikan setiap kesepakatan pengembalian uang sewa atau jadwal pindah dituangkan dalam tanda terima tertulis agar sengketa dinyatakan selesai tuntas.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1851",
+          "inti": "Perdamaian tertulis mengakhiri sengketa secara mengikat bagi kedua belah pihak."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Berita acara kesepakatan atau bukti transfer refund"
+      ],
+      "estimasiTahap": "Penutupan kasus",
+      "deliverable": null,
+      "next": []
+    }
+  ],
+  "timeline": [
+    {
+      "periode": "Hari 1–3",
+      "judul": "Pengamanan bukti & pengiriman Surat Somasi",
+      "keterangan": "Kirim surat peringatan tertulis agar pemilik memahami konsekuensi wanprestasi sewa."
+    },
+    {
+      "periode": "Minggu 1–2",
+      "judul": "Tenggat respon & mediasi lingkungan (RT/Kelurahan)",
+      "keterangan": "Pertemuan damai untuk menyepakati jadwal pindah wajar atau pengembalian uang sewa."
+    },
+    {
+      "periode": "Bulan 1–2",
+      "judul": "Gugatan Sederhana di Pengadilan Negeri (opsi terakhir)",
+      "keterangan": "Hanya ditempuh jika kerugian signifikan dan pemilik menolak seluruh upaya mediasi."
+    }
+  ],
+  "simulatorHasil": {
+    "totalPreseden": 30,
+    "menang": 19,
+    "kalah": 7,
+    "mediasiBerhasil": 4,
+    "estimasiWaktu": "2 minggu – 3 bulan",
+    "catatan": "Sampel perkara wanprestasi sewa tempat tinggal di arsip SIPP MA 2020–2025 dengan bukti pembayaran tertulis."
+  },
+  "_bootstrapByPIC2": true
+}

@@ -1,0 +1,68 @@
+{
+  "id": "kuasa",
+  "nama": "Surat Kuasa Pendampingan",
+  "perihalResmi": "SURAT KUASA KHUSUS PENDAMPINGAN PENYELESAIAN SENGKETA",
+  "deskripsi": "Surat pemberian kuasa khusus kepada pendamping hukum (LBH/BKBH Kampus, Serikat Pekerja, atau kerabat keluarga dalam mediasi/gugatan sederhana).",
+  "tujuanInstansi": "Penerima Kuasa (Pendamping LBH / Serikat Pekerja / Keluarga)",
+  "fieldsRequired": [
+    {
+      "id": "kotaTanggal",
+      "label": "Kota Penandatanganan",
+      "type": "text",
+      "placeholder": "Contoh: Yogyakarta",
+      "required": true
+    },
+    {
+      "id": "namaPengirim",
+      "label": "Nama Pemberi Kuasa (Kamu)",
+      "type": "text",
+      "placeholder": "Nama lengkap sesuai KTP",
+      "required": true
+    },
+    {
+      "id": "alamatPengirim",
+      "label": "NIK & Alamat Pemberi Kuasa",
+      "type": "textarea",
+      "placeholder": "Alamat lengkap sesuai KTP",
+      "required": true
+    },
+    {
+      "id": "namaPenerima",
+      "label": "Nama Penerima Kuasa (Pendamping)",
+      "type": "text",
+      "placeholder": "Nama pendamping LBH, pengurus serikat pekerja, atau anggota keluarga",
+      "required": true
+    },
+    {
+      "id": "alamatPenerima",
+      "label": "Kedudukan & Alamat Penerima Kuasa",
+      "type": "textarea",
+      "placeholder": "Contoh: Pendamping Hukum pada BKBH / LBH beserta alamat kantor",
+      "required": true
+    },
+    {
+      "id": "tanggalKejadian",
+      "label": "Tanggal Pemberian Kuasa",
+      "type": "date",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "id": "isiMasalah",
+      "label": "Pokok Perkara yang Dikuasakan (KHUSUS)",
+      "type": "textarea",
+      "placeholder": "Contoh: Mendampingi dan mewakili Pemberi Kuasa dalam perundingan mediasi perselisihan PHK terhadap PT ...",
+      "required": true
+    },
+    {
+      "id": "tuntutan",
+      "label": "Rincian Kewenangan Penerima Kuasa",
+      "type": "textarea",
+      "placeholder": "Contoh: Menghadiri pertemuan mediasi, menyampaikan dokumen bukti, melakukan negosiasi penyelesaian damai, dan menyusun draf kesepakatan",
+      "required": true
+    }
+  ],
+  "pembuka": "Yang bertanda tangan di bawah ini selaku Pemberi Kuasa, dengan ini memberikan Kuasa Khusus kepada Penerima Kuasa untuk mendampingi dan mengurus kepentingan hukum Pemberi Kuasa.",
+  "dasarPernyataan": "Pemberian kuasa khusus ini didasarkan pada Pasal 1792 dan Pasal 1795 KUHPerdata untuk bertindak terbatas pada pokok sengketa yang disebutkan secara tegas di bawah ini.",
+  "penutup": "Surat Kuasa Khusus ini diberikan dengan hak retensi sesuai hukum yang berlaku dan berlaku efektif sejak tanggal ditandatangani hingga pokok permasalahan dinyatakan selesai atau kuasa ini dicabut secara tertulis."
+}

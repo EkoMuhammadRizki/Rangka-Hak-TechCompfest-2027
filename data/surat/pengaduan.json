@@ -1,0 +1,68 @@
+{
+  "id": "pengaduan",
+  "nama": "Surat Pengaduan Resmi Instansi (Disnaker / BPSK)",
+  "perihalResmi": "PERMOHONAN PENCATATAN PENGADUAN DAN MEDIASI SENGKETA",
+  "deskripsi": "Surat pengaduan formal kepada Dinas Tenaga Kerja (perselisihan PHK/upah) atau Badan Penyelesaian Sengketa Konsumen (BPSK).",
+  "tujuanInstansi": "Kepala Dinas Tenaga Kerja atau Ketua BPSK Kota/Kabupaten",
+  "fieldsRequired": [
+    {
+      "id": "kotaTanggal",
+      "label": "Kota/Kabupaten Pengajuan",
+      "type": "text",
+      "placeholder": "Contoh: Kota Bandung",
+      "required": true
+    },
+    {
+      "id": "namaPengirim",
+      "label": "Nama Lengkap Pelapor",
+      "type": "text",
+      "placeholder": "Nama lengkap sesuai KTP",
+      "required": true
+    },
+    {
+      "id": "alamatPengirim",
+      "label": "Alamat Sesuai Domisili & Nomor HP",
+      "type": "textarea",
+      "placeholder": "Alamat lengkap pelapor dan nomor WhatsApp aktif",
+      "required": true
+    },
+    {
+      "id": "namaPenerima",
+      "label": "Instansi Tujuan Pengaduan",
+      "type": "text",
+      "placeholder": "Contoh: Kepala Dinas Tenaga Kerja Kota Bandung / Ketua BPSK",
+      "required": true
+    },
+    {
+      "id": "alamatPenerima",
+      "label": "Nama & Alamat Pihak Terlapor (Perusahaan / Pelaku Usaha)",
+      "type": "textarea",
+      "placeholder": "Tulis nama perusahaan/toko terlapor beserta alamat lengkapnya",
+      "required": true
+    },
+    {
+      "id": "tanggalKejadian",
+      "label": "Tanggal Mulai Sengketa",
+      "type": "date",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "id": "isiMasalah",
+      "label": "Kronologi Sengketa & Upaya Awal yang Sudah Ditempuh",
+      "type": "textarea",
+      "placeholder": "Jelaskan kronologi kejadian serta upaya teguran/bipartit yang sudah pernah dikirim namun belum membuahkan kesepakatan",
+      "required": true
+    },
+    {
+      "id": "tuntutan",
+      "label": "Pokok Permohonan kepada Instansi",
+      "type": "textarea",
+      "placeholder": "Contoh: Memohon pemanggilan mediasi resmi serta penerbitan anjuran pemenuhan hak kompensasi sebesar Rp ...",
+      "required": true
+    }
+  ],
+  "pembuka": "Dengan hormat, saya yang bertanda tangan di bawah ini mengajukan permohonan pencatatan pengaduan dan fasilitasi penyelesaian sengketa terhadap pihak Terlapor sebagaimana tercantum dalam surat ini.",
+  "dasarPernyataan": "Sebelum mengajukan pengaduan ini, saya telah berupaya menempuh komunikasi dan menyampaikan teguran tertulis secara langsung kepada pihak Terlapor, namun hingga saat ini belum tercapai penyelesaian yang memenuhi hak hukum saya.",
+  "penutup": "Sehubungan dengan hal tersebut, saya memohon kiranya Bapak/Ibu berkenan memanggil kedua belah pihak untuk dilakukan pemeriksaan dan mediasi sesuai kewenangan peraturan perundang-undangan. Sebagai kelengkapan, turut saya lampirkan salinan identitas, bukti kesepakatan/transaksi, dan surat teguran sebelumnya."
+}

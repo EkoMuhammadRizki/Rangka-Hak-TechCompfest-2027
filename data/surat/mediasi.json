@@ -1,0 +1,68 @@
+{
+  "id": "mediasi",
+  "nama": "Surat Permohonan Mediasi Damai",
+  "perihalResmi": "PERMOHONAN FASILITASI MEDIASI PENYELESAIAN SENGKETA",
+  "deskripsi": "Permohonan resmi untuk mengadakan pertemuan musyawarah damai dengan penengah netral (Ketua RT/RW, Kelurahan, atau forum mediasi).",
+  "tujuanInstansi": "Penengah Netral (Ketua RT/RW / Lurah) atau Pihak Lawan",
+  "fieldsRequired": [
+    {
+      "id": "kotaTanggal",
+      "label": "Kota Pembuatan Surat",
+      "type": "text",
+      "placeholder": "Contoh: Surabaya",
+      "required": true
+    },
+    {
+      "id": "namaPengirim",
+      "label": "Nama Pemohon Mediasi (Kamu)",
+      "type": "text",
+      "placeholder": "Nama lengkap kamu",
+      "required": true
+    },
+    {
+      "id": "alamatPengirim",
+      "label": "Alamat & Nomor Kontak Kamu",
+      "type": "textarea",
+      "placeholder": "Alamat tempat tinggal/kos dan nomor HP aktif",
+      "required": true
+    },
+    {
+      "id": "namaPenerima",
+      "label": "Ditujukan Kepada (Mediator / Pengurus Wilayah)",
+      "type": "text",
+      "placeholder": "Contoh: Bapak/Ibu Lurah ... atau Ketua RW ...",
+      "required": true
+    },
+    {
+      "id": "alamatPenerima",
+      "label": "Identitas & Alamat Pihak Kedua yang Diundang Mediasi",
+      "type": "textarea",
+      "placeholder": "Nama dan alamat pemilik kos / peminjam uang yang ingin dimediasi",
+      "required": true
+    },
+    {
+      "id": "tanggalKejadian",
+      "label": "Usulan Tanggal Pertemuan Mediasi",
+      "type": "date",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "id": "isiMasalah",
+      "label": "Ringkasan Permasalahan",
+      "type": "textarea",
+      "placeholder": "Uraikan secara singkat dan objektif permasalahan sewa atau utang-piutang yang membutuhkan penengah",
+      "required": true
+    },
+    {
+      "id": "tuntutan",
+      "label": "Harapan Kesepakatan Damai",
+      "type": "textarea",
+      "placeholder": "Contoh: Menyepakati pengembalian sisa dana sewa secara tertulis di hadapan saksi pengurus wilayah",
+      "required": true
+    }
+  ],
+  "pembuka": "Dengan hormat, mengutamakan asas musyawarah dan penyelesaian sengketa secara damai, melalui surat ini saya mengajukan permohonan fasilitasi mediasi atas permasalahan perdata yang sedang terjadi.",
+  "dasarPernyataan": "Langkah mediasi ini diajukan dengan itikad baik selaras dengan semangat penyelesaian sengketa alternatif dan Pasal 1851 KUHPerdata agar kedua belah pihak dapat mencapai kesepakatan tertulis yang adil tanpa harus menempuh proses pengadilan.",
+  "penutup": "Besar harapan saya kiranya Bapak/Ibu berkenan memfasilitasi jadwal pertemuan mediasi tersebut. Atas perhatian, waktu, dan kesediaannya menjadi penengah yang objektif, saya ucapkan terima kasih."
+}

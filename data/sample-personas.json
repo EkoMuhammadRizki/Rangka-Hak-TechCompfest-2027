@@ -1,0 +1,23 @@
+[
+  {
+    "id": "bayu-kos",
+    "labelSingkat": "Kos diminta pindah mendadak",
+    "peran": "Bayu, 22 tahun — Mahasiswa rantau",
+    "kasusId": "kos-gusur",
+    "cerita": "Saya mahasiswa rantau. Semalam pemilik kos mengirim pesan WhatsApp bahwa kamar kos saya mau dipakai keluarganya dan saya diminta mengosongkan kamar besok sore, padahal uang sewa sudah saya bayar lunas sampai akhir bulan depan."
+  },
+  {
+    "id": "nadira-phk",
+    "labelSingkat": "PHK sepihak tanpa uang pesangon",
+    "peran": "Nadira, 25 tahun — Staf operasional kontrak",
+    "kasusId": "phk-sepihak",
+    "cerita": "Saya bekerja dengan kontrak PKWT selama 12 bulan. Baru berjalan 7 bulan, HRD memanggil saya hari Jumat dan mengatakan mulai Senin saya tidak perlu masuk lagi karena efisiensi tanpa kompensasi sisa kontrak."
+  },
+  {
+    "id": "dimas-freelance",
+    "labelSingkat": "Proyek selesai tapi klien tidak bayar",
+    "peran": "Dimas, 24 tahun — Desainer lepas",
+    "kasusId": "kerja-tak-dibayar",
+    "cerita": "Saya mengerjakan desain identitas visual dan website untuk sebuah usaha kuliner senilai Rp 4.500.000. Semua file final sudah disetujui dan dipakai di Instagram mereka sejak tiga minggu lalu, tetapi invoice pelunasan tidak dibayar dan pesan saya diabaikan."
+  }
+]

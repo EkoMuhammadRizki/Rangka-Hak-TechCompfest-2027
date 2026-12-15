@@ -1,0 +1,68 @@
+{
+  "id": "somasi",
+  "nama": "Surat Somasi (Peringatan Hukum Resmi)",
+  "perihalResmi": "SOMASI / TEGURAN HUKUM PEMENUHAN KEWAJIBAN",
+  "deskripsi": "Peringatan tertulis resmi yang menetapkan tenggat waktu penyelesaian sebelum menempuh jalur mediasi atau gugatan pengadilan.",
+  "tujuanInstansi": "Pihak Lawan (Pemilik Kos / Klien / Peminjam / Penjual)",
+  "fieldsRequired": [
+    {
+      "id": "kotaTanggal",
+      "label": "Kota Pembuatan Surat",
+      "type": "text",
+      "placeholder": "Contoh: Semarang",
+      "required": true
+    },
+    {
+      "id": "namaPengirim",
+      "label": "Nama Lengkap Kamu",
+      "type": "text",
+      "placeholder": "Contoh: Bayu Pratama",
+      "required": true
+    },
+    {
+      "id": "alamatPengirim",
+      "label": "Alamat & Kontak Kamu",
+      "type": "textarea",
+      "placeholder": "Alamat lengkap beserta nomor telepon/email aktif",
+      "required": true
+    },
+    {
+      "id": "namaPenerima",
+      "label": "Nama Pihak yang Dituju",
+      "type": "text",
+      "placeholder": "Nama pemilik kos, nama perusahaan/klien, atau nama peminjam",
+      "required": true
+    },
+    {
+      "id": "alamatPenerima",
+      "label": "Alamat Pihak yang Dituju",
+      "type": "textarea",
+      "placeholder": "Alamat lengkap tujuan pengiriman surat",
+      "required": true
+    },
+    {
+      "id": "tanggalKejadian",
+      "label": "Tanggal Kejadian atau Jatuh Tempo",
+      "type": "date",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "id": "isiMasalah",
+      "label": "Kronologi Singkat & Bukti Kesepakatan",
+      "type": "textarea",
+      "placeholder": "Jelaskan kapan kesepakatan dibuat, berapa nilai uang/sewa yang sudah dibayar, dan pelanggaran apa yang terjadi",
+      "required": true
+    },
+    {
+      "id": "tuntutan",
+      "label": "Penyelesaian yang Kamu Minta (Tenggat 7 Hari)",
+      "type": "textarea",
+      "placeholder": "Contoh: Mengembalikan sisa uang sewa sebesar Rp 1.500.000 secara penuh atau memberikan hak tinggal sampai masa sewa berakhir",
+      "required": true
+    }
+  ],
+  "pembuka": "Dengan hormat, melalui surat ini saya menyampaikan peringatan hukum resmi (Somasi) sehubungan dengan belum dipenuhinya kewajiban hukum Saudara/i berdasarkan kesepakatan yang telah berjalan.",
+  "dasarPernyataan": "Berdasarkan Pasal 1338 dan Pasal 1238 Kitab Undang-Undang Hukum Perdata (KUHPerdata), setiap kesepakatan yang dibuat secara sah mengikat kedua belah pihak dan kelalaian dalam memenuhi kewajiban tersebut merupakan bentuk wanprestasi.",
+  "penutup": "Oleh karena itu, saya memberikan waktu paling lambat 7 (tujuh) hari kalender sejak tanggal surat ini diterima bagi Saudara/i untuk memenuhi penyelesaian di atas secara kekeluargaan. Apabila hingga batas waktu tersebut tidak ada penyelesaian nyata, maka saya akan menempuh langkah hukum lebih lanjut melalui instansi berwenang maupun Gugatan Sederhana di Pengadilan Negeri."
+}

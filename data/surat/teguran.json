@@ -1,0 +1,68 @@
+{
+  "id": "teguran",
+  "nama": "Surat Teguran & Ajakan Perundingan",
+  "perihalResmi": "KEBERATAN TERTULIS DAN UNDANGAN PERUNDINGAN PENYELESAIAN",
+  "deskripsi": "Surat resmi tahap awal untuk menolak tindakan sepihak (seperti PHK lisan atau keterlambatan pembayaran fee) sekaligus mengundang perundingan.",
+  "tujuanInstansi": "Manajemen Perusahaan / HRD / Klien Pemberi Kerja",
+  "fieldsRequired": [
+    {
+      "id": "kotaTanggal",
+      "label": "Kota Pembuatan Surat",
+      "type": "text",
+      "placeholder": "Contoh: Jakarta Selatan",
+      "required": true
+    },
+    {
+      "id": "namaPengirim",
+      "label": "Nama Lengkap Kamu",
+      "type": "text",
+      "placeholder": "Contoh: Nadira Putri",
+      "required": true
+    },
+    {
+      "id": "alamatPengirim",
+      "label": "Alamat & Kontak Kamu",
+      "type": "textarea",
+      "placeholder": "Alamat domisili dan nomor telepon/email",
+      "required": true
+    },
+    {
+      "id": "namaPenerima",
+      "label": "Nama Pimpinan / HRD / Klien",
+      "type": "text",
+      "placeholder": "Contoh: Pimpinan HRD PT Maju Bersama",
+      "required": true
+    },
+    {
+      "id": "alamatPenerima",
+      "label": "Alamat Perusahaan / Instansi",
+      "type": "textarea",
+      "placeholder": "Alamat kantor penerima surat",
+      "required": true
+    },
+    {
+      "id": "tanggalKejadian",
+      "label": "Tanggal Pemberitahuan / Jatuh Tempo",
+      "type": "date",
+      "placeholder": "",
+      "required": true
+    },
+    {
+      "id": "isiMasalah",
+      "label": "Duduk Perkara & Dasar Kontrak",
+      "type": "textarea",
+      "placeholder": "Uraikan nomor/tanggal kontrak kerja atau invoice proyek serta tindakan sepihak yang terjadi",
+      "required": true
+    },
+    {
+      "id": "tuntutan",
+      "label": "Usulan Penyelesaian & Jadwal Pertemuan",
+      "type": "textarea",
+      "placeholder": "Contoh: Meminta pertemuan perundingan Bipartit dalam 5 hari kerja untuk menyelesaikan hak kompensasi sisa masa kontrak sesuai UU Ketenagakerjaan",
+      "required": true
+    }
+  ],
+  "pembuka": "Dengan hormat, menindaklanjuti permasalahan terkait pelaksanaan hubungan kerja/kontrak jasa yang terjadi, bersama surat ini saya menyampaikan keberatan tertulis sekaligus permohonan klarifikasi dan perundingan resmi.",
+  "dasarPernyataan": "Sesuai ketentuan peraturan perundang-undangan yang berlaku di Indonesia (UU No. 13 Tahun 2003 jo. PP No. 35 Tahun 2021 serta KUHPerdata), pengakhiran kontrak secara sepihak maupun penahanan hak pembayaran tanpa dasar hukum yang sah menimbulkan kewajiban pemenuhan hak kompensasi.",
+  "penutup": "Saya sangat mengharapkan kesediaan Saudara/i untuk memberikan tanggapan tertulis dan menjadwalkan perundingan musyawarah dalam waktu paling lambat 5 (lima) hari kerja sejak surat ini diterima agar permasalahan ini dapat diselesaikan secara baik."
+}
