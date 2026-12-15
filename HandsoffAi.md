@@ -37,7 +37,7 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
   - Bangun 3 API Routes sesuai kontrak di `Jobdesk.md` Bagian 3: `POST /api/diagnose`, `GET /api/kasus/[id]`, dan `POST /api/surat/[id]/generate` (binary `application/pdf`), ditambah middleware rate-limit `10 req/menit/IP`.
 - [ ] **Langkah 4 — File JSON Hukum Statis, Seed SIPP MA & DevOps (`PIC 3 — Ihya` & `PIC 2`):**
   - Ekstrak & perkaya data kurasi ke folder `data/kasus/*.json` (5 kasus), `data/surat/*.json` (5 surat), `data/preseden-sipp.json` (30–50 putusan SIPP MA), `data/darurat.json`, dan `data/sample-personas.json`.
-  - Inisialisasi Git (`git init`), hubungkan ke GitHub & Vercel auto-deploy, rekap hasil survei 30 responden, dan produksi video demo 3.5 menit.
+  - Git dan GitHub sudah siap. Sisanya: hubungkan Vercel auto-deploy, rekap hasil survei 30 responden, dan produksi video demo 3.5 menit.
 
 ---
 
@@ -62,6 +62,24 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 ---
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
+
+### [Selasa, 15 Desember 2026 — 22:14 WIB] — Claude Code (Opus 5.5) — [PIC 1: Eko]
+**Judul Sesi:** Push repo ke GitHub dan serah terima ke PIC 2 dan PIC 3
+
+1. **Konteks & Permintaan User:**
+   - Pekerjaan PIC 1 selesai. Eko meminta kode dan semua dokumen `.md` di-push sebagai pedoman PIC 2 dan PIC 3.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - Remote `origin` diarahkan ke https://github.com/EkoMuhammadRizki/Rangka-Hak-TechCompfest-2027 (branch `main`).
+   - `HandsoffAi.md` — entri ini dan status Git di Langkah 4.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - `.ai/` tetap lokal di mesin Eko. Di hasil clone, `HandsoffAi.md` menjadi catatan serah terima utama.
+4. **Status & Verifikasi:**
+   - Tidak ada perubahan kode. Pencarian pola API key umum di file yang ter-track tidak menemukan apa pun.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - PIC 2 (Aldilah): mulai dari `PANDUAN-PIC-2.md`.
+   - PIC 3 (Ihya): mulai dari `Jobdesk.md` bagian 4.2. Vercel belum dihubungkan; pasal, angka preseden, dan nomor telepon LBH/darurat belum diverifikasi.
+
+---
 
 ### [Selasa, 15 Desember 2026 — 19:48 WIB] — Claude Code (Opus 5.5) — [PIC 1: Eko]
 **Judul Sesi:** Blok warna per kasus, latar denah, splash screen, dan persiapan repo GitHub
