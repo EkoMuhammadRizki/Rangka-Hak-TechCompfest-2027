@@ -283,8 +283,8 @@ export default function TentangPage() {
                     {p.nomorPerkara}
                   </a>
                   <span className="block">
-                    {p.pengadilan}, {p.tahun}. {LABEL_HASIL[p.hasil]}.{" "}
-                    {p.ringkasan}
+                    {p.pengadilan}, {p.tahun}. Warga sebagai {p.posisiWarga}.{" "}
+                    Gugatan {LABEL_HASIL[p.hasil].toLowerCase()}. {p.ringkasan}
                   </span>
                 </li>
               ))}

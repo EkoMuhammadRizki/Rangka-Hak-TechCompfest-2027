@@ -1,5 +1,34 @@
 {
   "catatan": "Sampel putusan yang dikurasi manual oleh tim dari direktori putusan Mahkamah Agung (putusan3.mahkamahagung.go.id) dan SIPP pengadilan negeri. Bukan penarikan data real-time. Setiap entri wajib bisa dibuka ulang lewat urlSumber. Simulator Hasil memakai data ini begitu satu kasus punya entri sebanyak minimalPerKasus; sebelum itu simulator menampilkan angka ilustrasi berlabel jelas. Panduan pengisian ada di docs/pic3/kurasi-preseden.md.",
   "minimalPerKasus": 10,
-  "preseden": []
+  "preseden": [
+    {
+      "nomorPerkara": "1126/Pdt.G/2024/PN Sby",
+      "pengadilan": "PN Surabaya",
+      "tahun": 2024,
+      "kasusId": "kos-gusur",
+      "jenisPerkara": "Gugatan wanprestasi sewa rumah tinggal",
+      "posisiWarga": "penggugat",
+      "hasil": "ditolak",
+      "durasiHari": 233,
+      "urlSumber": "https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf04769b61d5322a82f313534363230.html",
+      "ringkasan": "Penyewa rumah tinggal menggugat pemilik, gugatannya ditolak seluruhnya. Dalam gugatan balik, penyewa dinyatakan wanprestasi, dihukum membayar kekurangan sewa dan PBB, serta mengosongkan rumah.",
+      "dikurasiOleh": "Ihya",
+      "tanggalKurasi": "2026-12-16"
+    },
+    {
+      "nomorPerkara": "91/Pdt.G/2024/PN Yyk",
+      "pengadilan": "PN Yogyakarta",
+      "tahun": 2024,
+      "kasusId": "kos-gusur",
+      "jenisPerkara": "Gugatan wanprestasi sewa rumah tinggal",
+      "posisiWarga": "tergugat",
+      "hasil": "dikabulkan-sebagian",
+      "durasiHari": 112,
+      "urlSumber": "https://putusan3.mahkamahagung.go.id/direktori/putusan/zaefa10b0d4c865a8801323233303331.html",
+      "ringkasan": "Pemilik menggugat penyewa yang pergi diam-diam saat sewa berakhir tanpa mengembalikan kunci dan meninggalkan barang. Dikabulkan sebagian secara verstek: penyewa dinyatakan wanprestasi dan dihukum membayar ganti rugi Rp7.000.000.",
+      "dikurasiOleh": "Ihya",
+      "tanggalKurasi": "2026-12-16"
+    }
+  ]
 }

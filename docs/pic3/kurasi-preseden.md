@@ -21,6 +21,8 @@ Sampai satu kasus punya minimal **10 putusan** (`minimalPerKasus`), Simulator Ha
    | `phk-sepihak` | `PHI pemutusan hubungan kerja PKWT sisa kontrak` | `…/Pdt.Sus-PHI/…` |
    | `kerja-tak-dibayar` | `gugatan sederhana wanprestasi pembayaran jasa` | `…/Pdt.G.S/…` |
 
+   Catatan kurasi 16 Des 2026: dari sekitar 40 perkara "sewa" yang dibuka, hanya 2 yang benar-benar sewa rumah tinggal; sisanya sewa tanah, toko, gudang, atau ternyata utang-piutang. Sengketa kos jarang sampai ke direktori ini. Perkara utang-piutang perorangan (`hutang-teman`) jauh lebih banyak dan lebih realistis untuk mencapai 10.
+
 3. Buka putusannya, baca bagian amar (bagian "MENGADILI"), lalu catat satu entri.
 4. Jalankan `npm run verify:data`. Script menolak nomor perkara yang formatnya salah, tautan di luar `mahkamahagung.go.id`, dan nomor ganda.
 5. Buka `/tentang#preseden` untuk melihat jumlah per kasus.
@@ -34,6 +36,7 @@ Sampai satu kasus punya minimal **10 putusan** (`minimalPerKasus`), Simulator Ha
   "tahun": 2023,
   "kasusId": "hutang-teman",
   "jenisPerkara": "Gugatan sederhana wanprestasi utang-piutang",
+  "posisiWarga": "penggugat",
   "hasil": "dikabulkan",
   "durasiHari": 24,
   "urlSumber": "https://putusan3.mahkamahagung.go.id/direktori/putusan/....html",
@@ -45,15 +48,18 @@ Sampai satu kasus punya minimal **10 putusan** (`minimalPerKasus`), Simulator Ha
 
 Contoh di atas hanya menunjukkan format. Nomor dan tautannya bukan putusan sungguhan, jadi jangan disalin ke data.
 
-- `hasil`: `dikabulkan`, `dikabulkan-sebagian`, `ditolak`, `tidak-dapat-diterima`, atau `damai` (akta perdamaian atau gugatan dicabut karena damai).
+- `posisiWarga`: kedudukan pihak yang diwakili pengguna Rangka Hak (penyewa, pembeli, pekerja, pemberi pinjaman). `penggugat` bila dia yang menggugat, `tergugat` bila dia yang digugat, misalnya pemilik kos menggugat penyewa.
+- `hasil`: amar atas gugatan pokok (bukan gugatan balik): `dikabulkan`, `dikabulkan-sebagian`, `ditolak`, `tidak-dapat-diterima`, atau `damai` (akta perdamaian atau gugatan dicabut karena damai).
 - `durasiHari`: dari tanggal register sampai tanggal putusan. Kalau hanya ada tanggal putusan, kosongkan entri itu dan cari putusan lain.
 - `ringkasan`: maksimal 300 karakter. Jangan menulis nama para pihak; cukup peran ("Penggugat", "Tergugat").
 
 ## Cara simulator menghitung
 
-- Menang = `dikabulkan` + `dikabulkan-sebagian`
+Hasil dibaca dari sisi warga:
+
+- Warga sebagai penggugat: menang = `dikabulkan` + `dikabulkan-sebagian`, kalah = `ditolak` + `tidak-dapat-diterima`
+- Warga sebagai tergugat: kebalikannya
 - Mediasi berhasil = `damai`
-- Kalah = `ditolak` + `tidak-dapat-diterima`
 - Estimasi waktu = rentang persentil 25–75 dari `durasiHari`
 
 Logikanya ada di `lib/preseden.ts`.

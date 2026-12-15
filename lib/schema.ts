@@ -245,6 +245,8 @@ export const presedenItemSchema = z.object({
   tahun: z.number().int().min(2015).max(2030),
   kasusId: kasusSlugEnum,
   jenisPerkara: z.string().min(1),
+  /** Kedudukan pihak warga (penyewa, konsumen, pekerja, pemberi pinjaman) dalam perkara. */
+  posisiWarga: z.enum(["penggugat", "tergugat"]),
   hasil: hasilPresedenEnum,
   durasiHari: z.number().int().positive(),
   urlSumber: z

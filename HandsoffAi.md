@@ -63,6 +63,21 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Rabu, 16 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
+**Judul Sesi:** Survei Google Form, 2 putusan kurasi pertama, posisi warga di simulator
+
+1. **Konteks & Permintaan User:** Ihya membuat survei dan mulai kurasi putusan MA lewat ekstensi browser (dibuka manual di browser Ihya, bukan scraping).
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - `docs/pic3/buat-survei.gs` — Apps Script pembuat Google Form 7 pertanyaan. Form sudah dibuat dan dipegang Ihya.
+   - `docs/pic3/hitung-survei.mjs` — menghitung 3 angka landing dari CSV jawaban form (tanpa Google Sheets).
+   - `data/preseden-sipp.json` — 2 putusan `kos-gusur`: 1126/Pdt.G/2024/PN Sby dan 91/Pdt.G/2024/PN Yyk.
+   - `lib/schema.ts` — field wajib `posisiWarga` (`penggugat`/`tergugat`) di preseden.
+   - `lib/preseden.ts` — `hasilBagiWarga()`: amar dibalik bila warga adalah tergugat, supaya "gugatan pemilik dikabulkan" tidak terhitung sebagai kemenangan penyewa.
+   - `app/tentang/page.tsx` — daftar putusan menampilkan posisi warga.
+   - `docs/pic3/kurasi-preseden.md` — penjelasan `posisiWarga` dan catatan bahwa perkara kos jarang ada di direktori.
+3. **Status & Verifikasi:** typecheck, lint, verify:data, build lulus. kos-gusur 2/10, simulator masih ilustrasi.
+4. **Tugas Lanjutan:** kurasi `hutang-teman` (perkara utang-piutang Pdt.G.S jauh lebih banyak) bila waktu ada; kos-gusur kemungkinan tidak mencapai 10.
+
 ### [Rabu, 16 Desember 2026 — 02:24 WIB] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
 **Judul Sesi:** Konten hukum 3 kasus PIC 3, Mode Darurat ikut KUHAP baru, preseden SIPP jujur (kosong + label ilustrasi), satu sumber data JSON, CI GitHub Actions, dokumen kerja PIC 3
 

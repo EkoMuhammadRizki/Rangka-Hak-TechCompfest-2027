@@ -20,6 +20,19 @@ export function presedenUntuk(kasusId: KasusSlug): PresedenItemData[] {
   return PRESEDEN.preseden.filter((p) => p.kasusId === kasusId);
 }
 
+export type HasilBagiWarga = "menang" | "kalah" | "damai";
+
+/**
+ * Hasil perkara dilihat dari sisi warga. Gugatan pemilik kos yang dikabulkan
+ * berarti penyewa (warga) kalah, jadi amar dibalik bila warga adalah tergugat.
+ */
+export function hasilBagiWarga(p: PresedenItemData): HasilBagiWarga {
+  if (p.hasil === "damai") return "damai";
+  const gugatanBerhasil = p.hasil === "dikabulkan" || p.hasil === "dikabulkan-sebagian";
+  const wargaMenggugat = p.posisiWarga === "penggugat";
+  return gugatanBerhasil === wargaMenggugat ? "menang" : "kalah";
+}
+
 function persentil(urut: number[], p: number): number {
   const i = Math.min(urut.length - 1, Math.max(0, Math.round((urut.length - 1) * p)));
   return urut[i];
@@ -60,17 +73,16 @@ export function ringkasPreseden(
     };
   }
 
-  const hitung = (...hasil: PresedenItemData["hasil"][]) =>
-    daftar.filter((p) => hasil.includes(p.hasil)).length;
+  const hitung = (h: HasilBagiWarga) => daftar.filter((p) => hasilBagiWarga(p) === h).length;
   const tahun = daftar.map((p) => p.tahun);
   const jumlahPengadilan = new Set(daftar.map((p) => p.pengadilan)).size;
 
   return {
     data: {
       totalPreseden: daftar.length,
-      menang: hitung("dikabulkan", "dikabulkan-sebagian"),
+      menang: hitung("menang"),
       mediasiBerhasil: hitung("damai"),
-      kalah: hitung("ditolak", "tidak-dapat-diterima"),
+      kalah: hitung("kalah"),
       estimasiWaktu: rentangDurasi(daftar),
       catatan: `Dihitung dari ${daftar.length} putusan di ${jumlahPengadilan} pengadilan, tahun ${Math.min(...tahun)}–${Math.max(...tahun)}.`,
     },
