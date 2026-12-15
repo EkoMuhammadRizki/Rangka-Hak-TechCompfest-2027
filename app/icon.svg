@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <rect width="36" height="36" rx="8" fill="#0A0A0B"/>
+  <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="7.25" stroke="#2B2B33" stroke-width="1.5"/>
+  <!-- Pilar Rangka Kiri -->
+  <path d="M10 8.5V27.5" stroke="#F5F5F0" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Busur R & Percabangan Peta Keputusan -->
+  <path d="M10 10H19.5C22.5376 10 25 12.4624 25 15.5C25 18.5376 22.5376 21 19.5 21H10" stroke="#F5F5F0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17.5 21L25.5 27.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Titik Simpul Keputusan (Amber Signature Node) -->
+  <circle cx="25.5" cy="27.5" r="2.6" fill="#F59E0B"/>
+  <circle cx="10" cy="10" r="2" fill="#F5F5F0"/>
+</svg>

@@ -1,0 +1,139 @@
+export type KasusSlug =
+  | "kos-gusur"
+  | "phk-sepihak"
+  | "order-online"
+  | "hutang-teman"
+  | "kerja-tak-dibayar";
+
+export type SuratSlug =
+  | "somasi"
+  | "teguran"
+  | "pengaduan"
+  | "kuasa"
+  | "mediasi";
+
+export type NodeType =
+  | "start"
+  | "aksi"
+  | "surat"
+  | "keputusan"
+  | "hasil"
+  | "end";
+
+export interface DasarHukumItem {
+  uu: string;
+  pasal: string;
+  inti: string;
+}
+
+export interface PertanyaanKlarifikasi {
+  id: string;
+  pertanyaan: string;
+  opsi: string[];
+}
+
+export interface NodeDeliverable {
+  type: "surat";
+  suratId: SuratSlug;
+  labelTombol?: string;
+}
+
+export interface PetaHakNodeData {
+  id: string;
+  label: string;
+  type: NodeType;
+  ringkas?: string;
+  alasan?: string;
+  dasarHukum?: DasarHukumItem[];
+  dokumenDibutuhkan?: string[];
+  estimasiTahap?: string;
+  deliverable?: NodeDeliverable | null;
+  next: string[];
+}
+
+export interface TahapTimeline {
+  periode: string;
+  judul: string;
+  keterangan: string;
+}
+
+export interface SimulatorHasilData {
+  totalPreseden: number;
+  menang: number;
+  kalah: number;
+  mediasiBerhasil: number;
+  estimasiWaktu: string;
+  catatan: string;
+}
+
+export interface KasusDetail {
+  id: KasusSlug;
+  nama: string;
+  kategoriLabel: string;
+  contohSingkat: string;
+  ringkasanDefault: string;
+  dasarHukumUtama: DasarHukumItem[];
+  klarifikasi: PertanyaanKlarifikasi[];
+  nodes: PetaHakNodeData[];
+  timeline: TahapTimeline[];
+  simulatorHasil: SimulatorHasilData;
+}
+
+export interface SuratFieldConfig {
+  id: string;
+  label: string;
+  type: "text" | "textarea" | "date";
+  placeholder: string;
+  required: boolean;
+}
+
+export interface SuratTemplateConfig {
+  id: SuratSlug;
+  nama: string;
+  perihalResmi: string;
+  deskripsi: string;
+  tujuanInstansi: string;
+  fieldsRequired: SuratFieldConfig[];
+  pembuka: string;
+  dasarPernyataan: string;
+  penutup: string;
+}
+
+export interface DiagnoseRequestPayload {
+  cerita: string;
+  jawabanKlarifikasi?: Record<string, string>;
+}
+
+export interface DiagnoseResponsePayload {
+  kategori: KasusSlug | "lain";
+  confidence: number;
+  ringkasan: string;
+  klarifikasi: PertanyaanKlarifikasi[];
+  pesanLuarCakupan?: string;
+}
+
+export interface RangkaHakSession {
+  kasusId: KasusSlug;
+  ceritaAsli: string;
+  ringkasan: string;
+  confidence: number;
+  jawabanKlarifikasi: Record<string, string>;
+  updatedAt: string;
+}
+
+export interface SituasiDarurat {
+  id: "ditangkap-polisi" | "kecelakaan-jalan" | "kehilangan-dokumen";
+  judul: string;
+  subjudul: string;
+  batasWaktuBaca: string;
+  langkahCepat: Array<{
+    judul: string;
+    detail: string;
+  }>;
+  hakHukumSingkat: string;
+  kontakDarurat: Array<{
+    nama: string;
+    nomor: string;
+    keterangan: string;
+  }>;
+}

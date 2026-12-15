@@ -1,0 +1,327 @@
+/* Tema blok warna. Setiap kelas mengganti seluruh token, jadi komponen di dalamnya ikut menyesuaikan. */
+:root,
+.tema-krem {
+  color-scheme: light;
+  --base: 247 237 218;
+  --raised: 255 248 234;
+  --overlay: 237 223 196;
+  --line-subtle: 223 207 175;
+  --line: 191 171 133;
+  --ink: 35 26 18;
+  --ink-2: 84 70 58;
+  --ink-3: 103 88 74;
+  --ink-4: 160 143 120;
+  --accent: 166 60 12;
+  --accent-hover: 134 48 10;
+  --on-accent: 255 249 236;
+  --danger: 196 43 28;
+  --danger-hover: 163 33 22;
+  --on-danger: 255 249 236;
+  --danger-teks: 176 36 24;
+  --success: 14 110 72;
+}
+
+.tema-amber {
+  color-scheme: light;
+  --base: 246 178 60;
+  --raised: 251 199 101;
+  --overlay: 255 216 140;
+  --line-subtle: 219 151 37;
+  --line: 184 120 17;
+  --ink: 35 26 18;
+  --ink-2: 63 46 24;
+  --ink-3: 75 55 28;
+  --ink-4: 138 95 20;
+  --accent: 122 36 16;
+  --accent-hover: 94 26 10;
+  --on-accent: 255 244 222;
+  --danger: 163 30 18;
+  --danger-hover: 133 23 13;
+  --on-danger: 255 249 236;
+  --danger-teks: 126 21 11;
+  --success: 14 110 72;
+}
+
+.tema-kos-gusur {
+  color-scheme: dark;
+  --base: 30 91 69;
+  --raised: 23 74 56;
+  --overlay: 19 62 47;
+  --line-subtle: 53 120 95;
+  --line: 94 156 132;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-phk-sepihak {
+  color-scheme: dark;
+  --base: 150 58 37;
+  --raised: 126 47 29;
+  --overlay: 106 39 24;
+  --line-subtle: 174 85 64;
+  --line: 203 128 105;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-order-online {
+  color-scheme: dark;
+  --base: 18 92 97;
+  --raised: 14 75 79;
+  --overlay: 12 63 66;
+  --line-subtle: 44 120 125;
+  --line: 92 160 164;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-hutang-teman {
+  color-scheme: dark;
+  --base: 122 45 72;
+  --raised: 101 35 57;
+  --overlay: 85 29 48;
+  --line-subtle: 150 74 102;
+  --line: 186 122 146;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-kerja-tak-dibayar {
+  color-scheme: dark;
+  --base: 92 91 28;
+  --raised: 75 74 21;
+  --overlay: 63 62 18;
+  --line-subtle: 119 118 56;
+  --line: 161 159 98;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-darurat {
+  color-scheme: dark;
+  --base: 142 32 32;
+  --raised: 118 25 25;
+  --overlay: 99 21 21;
+  --line-subtle: 170 63 63;
+  --line: 204 116 116;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+.tema-malam {
+  color-scheme: dark;
+  --base: 34 56 47;
+  --raised: 27 46 38;
+  --overlay: 23 39 32;
+  --line-subtle: 54 82 70;
+  --line: 95 125 112;
+  --ink: 255 249 236;
+  --ink-2: 243 233 214;
+  --ink-3: 230 218 195;
+  --ink-4: 201 188 163;
+  --accent: 255 200 74;
+  --accent-hover: 255 217 119;
+  --on-accent: 31 23 16;
+  --danger: 255 143 125;
+  --danger-hover: 255 176 163;
+  --on-danger: 31 23 16;
+  --danger-teks: 255 207 198;
+  --success: 110 224 168;
+}
+
+[class*="tema-"] {
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+}
+
+.tema-alih {
+  transition: background-color 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Splash screen */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  animation: splash-selesai 0s linear 2.3s forwards;
+}
+
+html[data-splash="lewati"] .splash {
+  display: none;
+}
+
+.splash-alas {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  animation: splash-selesai 0s linear 1.69s forwards;
+}
+
+.splash-logo {
+  height: clamp(120px, 24vh, 210px);
+  width: auto;
+  overflow: visible;
+}
+
+.splash-garis {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1.1;
+  animation: splash-gambar 620ms cubic-bezier(0.65, 0, 0.35, 1) 80ms forwards;
+}
+
+.splash-kaki {
+  animation-duration: 240ms;
+  animation-delay: 620ms;
+}
+
+.splash-titik {
+  transform: scale(0);
+  transform-origin: 18px 21px;
+  animation: splash-muncul 300ms cubic-bezier(0.22, 1, 0.36, 1) 800ms forwards;
+}
+
+.splash-nama {
+  overflow: hidden;
+  padding-bottom: 0.15em;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(36px, 6vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.splash-nama span {
+  display: block;
+  transform: translateY(120%);
+  animation: splash-naik 480ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+}
+
+.splash-lembar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.splash-lembar > div {
+  flex: 1;
+  margin-right: -1px;
+  transform: translateY(101%);
+  animation: splash-sapu 900ms both;
+}
+
+@keyframes splash-gambar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes splash-muncul {
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-naik {
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes splash-sapu {
+  0% {
+    transform: translateY(101%);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  40%,
+  70% {
+    transform: translateY(0);
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  100% {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes splash-selesai {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash {
+    display: none;
+  }
+
+  .tema-alih {
+    transition: none;
+  }
+}
