@@ -21,7 +21,9 @@ Sampai satu kasus punya minimal **10 putusan** (`minimalPerKasus`), Simulator Ha
    | `phk-sepihak` | `PHI pemutusan hubungan kerja PKWT sisa kontrak` | `…/Pdt.Sus-PHI/…` |
    | `kerja-tak-dibayar` | `gugatan sederhana wanprestasi pembayaran jasa` | `…/Pdt.G.S/…` |
 
-   Catatan kurasi 16 Des 2026: dari sekitar 40 perkara "sewa" yang dibuka, hanya 2 yang benar-benar sewa rumah tinggal; sisanya sewa tanah, toko, gudang, atau ternyata utang-piutang. Sengketa kos jarang sampai ke direktori ini. Perkara utang-piutang perorangan (`hutang-teman`) jauh lebih banyak dan lebih realistis untuk mencapai 10.
+   Catatan kurasi 16 Des 2026: dari sekitar 40 perkara "sewa" yang dibuka, hanya 2 yang benar-benar sewa rumah tinggal; sisanya sewa tanah, toko, gudang, atau ternyata utang-piutang. Sengketa kos jarang sampai ke direktori ini. Perkara utang-piutang perorangan (`hutang-teman`) diduga lebih banyak.
+
+   Catatan kurasi kedua, 16 Des 2026 (`hutang-teman`): dugaan di atas ternyata terlalu optimis. Sekitar 75–90% gugatan sederhana (Pdt.G.S) diajukan bank, BPR, atau pengembang; di PN Bondowoso 2024–2025, 19 dari ~25 dari lembaga, dan 6 sisanya bukan pinjaman uang. Hanya 1 putusan lolos. Pencarian "wanprestasi pinjaman uang perorangan" memberi perkara antar-perorangan, tetapi bernomor Pdt.G (gugatan biasa). Saring dari nama Penggugat di tabel info (orang, bukan "PT Bank …") sebelum membuka PDF.
 
 3. Buka putusannya, baca bagian amar (bagian "MENGADILI"), lalu catat satu entri.
 4. Jalankan `npm run verify:data`. Script menolak nomor perkara yang formatnya salah, tautan di luar `mahkamahagung.go.id`, dan nomor ganda.

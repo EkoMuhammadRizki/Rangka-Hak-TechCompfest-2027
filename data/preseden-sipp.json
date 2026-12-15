@@ -29,6 +29,20 @@
       "ringkasan": "Pemilik menggugat penyewa yang pergi diam-diam saat sewa berakhir tanpa mengembalikan kunci dan meninggalkan barang. Dikabulkan sebagian secara verstek: penyewa dinyatakan wanprestasi dan dihukum membayar ganti rugi Rp7.000.000.",
       "dikurasiOleh": "Ihya",
       "tanggalKurasi": "2026-12-16"
+    },
+    {
+      "nomorPerkara": "9/Pdt.G.S/2024/PN Bdw",
+      "pengadilan": "PN Bondowoso",
+      "tahun": 2024,
+      "kasusId": "hutang-teman",
+      "jenisPerkara": "Gugatan sederhana wanprestasi utang-piutang perorangan",
+      "posisiWarga": "penggugat",
+      "hasil": "dikabulkan-sebagian",
+      "durasiHari": 35,
+      "urlSumber": "https://putusan3.mahkamahagung.go.id/direktori/putusan/zaef4e1c1cdf3db686e8303933333332.html",
+      "ringkasan": "Tergugat dan almarhum suaminya meminjam Rp130 juta dari Penggugat lewat perjanjian lisan sejak 2014 dan baru mencicil Rp11 juta. Tergugat dinyatakan wanprestasi dan dihukum melunasi sisa utang Rp111 juta.",
+      "dikurasiOleh": "Ihya",
+      "tanggalKurasi": "2026-12-16"
     }
   ]
 }
