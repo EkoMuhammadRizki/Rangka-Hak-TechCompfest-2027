@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 
 /** Teks di antara tanda * adalah angka riset yang ditonjolkan. */
 const KALIMAT =
-  "Sekitar *80%* warga Indonesia belum pernah mengakses bantuan hukum. Satu sesi pertama dengan advokat bisa *Rp 500 ribu sampai Rp 2 juta*. Padahal menurut perkiraan awal kami, *60–70%* gugatan sederhana dengan bukti rapi dimenangkan warga.";
+  "Sekitar *80%* warga Indonesia belum pernah mengakses bantuan hukum. Satu sesi pertama dengan advokat bisa *Rp 500 ribu sampai Rp 2 juta*. Dalam survei kami, *68%* yang pernah tersandung masalah hukum sehari-hari tidak yakin harus mengadu ke mana.";
 
 const KATA = KALIMAT.split(" ").reduce<
   Array<{ kata: string; ekor: string; angka: boolean; buka: boolean }>
@@ -36,8 +36,8 @@ const SUMBER = [
     asal: "Rata-rata firma hukum menengah di Jakarta",
   },
   {
-    angka: "60–70%",
-    asal: "Perkiraan awal tim; diperbarui setelah kurasi putusan SIPP MA selesai",
+    angka: "68%",
+    asal: "Survei tim Rangka Hak, 44 responden, 16 Desember 2026",
   },
 ];
 

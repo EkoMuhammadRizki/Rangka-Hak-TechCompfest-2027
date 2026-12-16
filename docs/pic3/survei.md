@@ -25,8 +25,10 @@ Isi tabel ini setelah responden ≥ 30, lalu kirim ke Eko (PIC 1) untuk dipasang
 
 | Statistik | Rumus | Hasil |
 |---|---|---|
-| Pernah mengalami minimal satu dari 5 masalah | responden P1 selain "Tidak pernah" ÷ total | …% |
-| Tidak tahu harus mengadu ke mana | P4 "Tidak" + "Ragu-ragu" ÷ yang pernah mengalami | …% |
-| Masalah tidak selesai | P6 "Tidak selesai" ÷ yang pernah mengalami | …% |
+| Pernah mengalami minimal satu dari 5 masalah | responden P1 selain "Tidak pernah" ÷ total | 91% (40 dari 44) |
+| Tidak tahu harus mengadu ke mana | P4 "Tidak" + "Ragu-ragu" ÷ yang pernah mengalami | 68% (27 dari 40) |
+| Masalah tidak selesai | P6 "Tidak selesai" ÷ yang pernah mengalami | 28% (11 dari 40) |
+
+Rekap 16 Desember 2026: 44 responden. Angka 68% dipasang di landing (`AngkaRiset.tsx`).
 
 Cantumkan jumlah responden dan tanggal survei di sumbernya, misalnya "Survei tim, 34 responden, 14–17 Desember 2026". Simpan ekspor CSV di Drive tim, bukan di repo.
