@@ -48,7 +48,13 @@ function rentangDurasi(daftar: PresedenItemData[]): string {
   const urut = daftar.map((p) => p.durasiHari).sort((a, b) => a - b);
   const bawah = formatDurasi(persentil(urut, 0.25));
   const atas = formatDurasi(persentil(urut, 0.75));
-  return bawah === atas ? `sekitar ${bawah}` : `${bawah} – ${atas}`;
+  if (bawah === atas) return `sekitar ${bawah}`;
+  const [angkaBawah, satuanBawah] = bawah.split(" ");
+  const [angkaAtas, satuanAtas] = atas.split(" ");
+  // "5 minggu – 6 minggu" dibaca lebih wajar sebagai "5–6 minggu".
+  return satuanBawah === satuanAtas
+    ? `${angkaBawah}–${angkaAtas} ${satuanAtas}`
+    : `${bawah} – ${atas}`;
 }
 
 /**

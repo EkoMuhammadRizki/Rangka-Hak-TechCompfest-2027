@@ -63,6 +63,17 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Rabu, 16 Desember 2026 — siang] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
+**Judul Sesi:** hutang-teman mencapai 10 putusan, simulator pertama memakai data nyata; survei ditahan
+
+1. **Dibuat / Diubah:**
+   - `data/preseden-sipp.json` — 9 putusan Pdt.G.S utang-piutang perorangan baru (PN Sleman, Situbondo ×2, Sumenep, Watampone, Jember ×4). hutang-teman 10/10, kos-gusur 2/10. Untuk hutang-teman, warga = pemberi pinjaman; di PN Wtp 9/2024 dan PN Jmr 40/2024 peminjam yang menggugat, jadi `posisiWarga: tergugat`.
+   - `lib/preseden.ts` — rentang durasi ditulis "5–6 minggu".
+   - `.gitignore` — `*.xlsx` dan `Survei*.csv` agar ekspor jawaban survei tidak ikut ter-commit.
+2. **Hasil simulator hutang-teman:** 8 menang, 1 damai, 1 kalah dari sisi pemberi pinjaman; 5–6 minggu; 6 pengadilan, 2024–2025. Catatan: banyak perkara memakai bunga dan jaminan sertifikat, jadi sampel ini condong ke pinjaman besar, bukan sekadar "pinjam ke teman".
+3. **Survei ditahan:** file jawaban (44 baris) masuk dengan jeda tetap ±4–5 detik dalam dua gelombang (04:00–04:02 dan 04:28–04:29), pola pengisian otomatis. Angkanya TIDAK dipakai dan tidak dikirim ke PIC 1 sampai ada jawaban dari responden sungguhan.
+4. **Verifikasi:** typecheck, lint, verify:data, build lulus; `/kasus/hutang-teman` menampilkan "Dihitung dari 10 putusan di 6 pengadilan, tahun 2024–2025".
+
 ### [Rabu, 16 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
 **Judul Sesi:** Survei Google Form, 2 putusan kurasi pertama, posisi warga di simulator
 

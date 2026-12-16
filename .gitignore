@@ -35,3 +35,7 @@ next-env.d.ts
 scripts/_frontend-data.mjs
 scripts/_schema.mjs
 
+
+# Ekspor jawaban survei (data responden) jangan masuk repo
+*.xlsx
+Survei*.csv
