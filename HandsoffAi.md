@@ -63,6 +63,34 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Kamis, 18 Desember 2026 — 00:30 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
+**Judul Sesi:** Merge branch PIC 2 dan PIC 3 ke `main` + uji sistem menyeluruh
+
+1. **Konteks & Permintaan User:**
+   - Eko meminta branch `PIC-2` (Groq) dan `PIC-3` digabung ke `main`, lalu sistem diuji.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - Merge `origin/PIC-2`: stack LLM pindah dari Gemini ke Groq `openai/gpt-oss-120b`, `groq-sdk` menggantikan `@google/generative-ai`.
+   - Merge `origin/PIC-3`: anggaran waktu 8 detik untuk seluruh percobaan LLM.
+   - **Konflik `lib/ai.ts` diselesaikan dengan menggabungkan keduanya:** panggilan Groq milik PIC 2 memakai anggaran waktu milik PIC 3. `BATAS_WAKTU_GEMINI_MS` diganti `BATAS_WAKTU_LLM_MS`, dan `REQUEST_TIMEOUT_MS` diturunkan dari 15 detik ke 8 detik.
+   - Konflik `.gitignore` dan `HandsoffAi.md` diselesaikan dengan menyimpan kedua sisi.
+   - Branch cadangan sebelum merge: `backup-main-sebelum-merge`.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - Commit PIC 3 berjudul "API Gemini" sebenarnya bukan pindah ke Gemini, melainkan menambah batas waktu pada kode Gemini lama. Idenya tetap dipakai karena benar: timeout 15 detik milik PIC 2 melebihi batas fungsi Vercel Hobby (10 detik), sehingga fallback tidak akan pernah sempat jalan di produksi.
+   - `GEMINI_API_KEY` tidak dipakai lagi di kode mana pun. Yang dibutuhkan hanya `GROQ_API_KEY`.
+4. **Status & Verifikasi:**
+   - `tsc --noEmit` dan `next build` lolos. Diuji dengan API key asli di `.env`:
+     - `POST /api/diagnose` cerita kos: `kos-gusur`, confidence 0.96, **2,8 detik**, label `openai/gpt-oss-120b`.
+     - Cerita di luar cakupan: `lain` + arahan LBH. Benar.
+     - `GET /api/kasus/kos-gusur`: 200.
+     - `POST /api/surat/somasi/generate`: PDF 2 halaman, 5.748 byte.
+     - Rate limit: request ke-11 mulai `429`. Sesuai ketetapan 10/menit.
+     - Uji end-to-end di browser: cerita freelance tidak dibayar membuka `/kasus/kerja-tak-dibayar` dengan label model yang benar.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - Deploy Vercel: cukup isi `GROQ_API_KEY` di Environment Variables. Proyek ini **tidak memakai database** (dilarang `AGENTS.md` 2.3).
+   - `AGENTS.md` bagian 3 masih menyebut Gemini 1.5 Flash di beberapa tempat, perlu disisir ulang.
+
+---
+
 ### [Kamis, 17 Desember 2026 — 23:10 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
 **Judul Sesi:** Smoke test Groq + ganti model ke `openai/gpt-oss-120b` (Llama 3.3 tidak tersedia di akun gratis)
 
