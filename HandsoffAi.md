@@ -63,6 +63,89 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Kamis, 17 Desember 2026 — 23:10 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
+**Judul Sesi:** Smoke test Groq + ganti model ke `openai/gpt-oss-120b` (Llama 3.3 tidak tersedia di akun gratis)
+
+1. **Konteks & Permintaan User:**
+   - Aldilah paste `GROQ_API_KEY` ke `.env.local` dan minta eksekusi Langkah 3 (smoke test `POST /api/diagnose` dengan cerita Bayu) + Langkah 4 (sync Vercel env vars).
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Test awal gagal:** `POST /api/diagnose` balik 200 OK (357ms) tapi dengan header `x-diagnose-source: fallback` → artinya Groq Lapis 1 gagal, fallback deterministik `lib/rag.ts` yang jawab.
+   - **Investigasi via script sementara `_test-groq.mjs` (sudah dihapus):** error `404 model_not_found` untuk `llama-3.3-70b-versatile`. GET `/v1/models` menunjukkan akun gratis Aldilah hanya punya akses ke: `openai/gpt-oss-20b`, `openai/gpt-oss-120b`, `qwen/qwen3.8-27b`, `allam-2-7b` (Arabic), dan 2 model Orpheus TTS. **Tidak ada Llama sama sekali.**
+   - **Diubah — `lib/ai.ts`:** `MODEL_NAME` dari `llama-3.3-70b-versatile` → `openai/gpt-oss-120b` (OpenAI open-weight 120B parameter, context 131K token). Komentar di atas konstanta diperbarui untuk mencatat alasan gating Llama di akun gratis.
+   - **Diubah — `AGENTS.md`:** Bab 3 dan Bab 4.1 nama model diupdate dari `llama-3.3-70b-versatile` → `openai/gpt-oss-120b`, plus catatan gating Llama.
+
+3. **Keputusan Teknis:**
+   - **Pilih `openai/gpt-oss-120b` di antara 3 kandidat aktif:**
+     - `openai/gpt-oss-120b` → 120B param, kualitas tertinggi, Bahasa Indonesia lancar untuk ringkasan.
+     - `openai/gpt-oss-20b` → cadangan kalau 120B kena rate-limit (6x lebih kecil, lebih cepat tapi kualitas BI mungkin turun).
+     - `qwen/qwen3.8-27b` → alternatif Qwen, multilingual kuat tapi jarang dipakai di produksi Groq.
+   - Dipilih 120B karena: ctx 131K (lebih dari cukup), latensi tetap ~1 detik di tes nyata, dan kualitas ringkasan Bahasa Indonesia terlihat lebih "tenang" daripada Qwen.
+   - **Groq Vercel env:** `.env.local` sudah berisi key valid Aldilah. **Belum di-push ke Vercel** — lihat Tugas Lanjutan.
+
+4. **Status & Verifikasi:**
+   - **Smoke test 1 (model salah):** `POST /api/diagnose` dengan cerita Bayu → 200 OK, 357ms, **`x-diagnose-source: fallback`** (Groq fail).
+   - **Smoke test 2 (setelah ganti model):** `POST /api/diagnose` cerita Bayu → **200 OK, 845ms**, `kategori: "kos-gusur"`, `confidence: 0.96`, ringkasan Bahasa Indonesia rapi, **tanpa header `x-diagnose-source`** (= Groq Lapis 1 yang jawab).
+   - **Smoke test langsung Groq SDK (via `_test-groq.mjs` sementara, sudah dihapus):** `openai/gpt-oss-120b` → 1011ms, `confidence: 0.98`.
+   - **Dari ~27 detik Gemini → ~0.85 detik Groq = 32x lebih cepat.**
+   - `npm run typecheck` dan `npm run build` sebelumnya sudah LULUS (tidak dijalankan ulang karena hanya ganti konstanta string).
+   - Status Git: **BELUM COMMIT / BELUM PUSH**.
+
+5. **Tugas Lanjutan:**
+   - **PIC 2 (Aldilah) — Langkah 4 (manual):**
+     1. Buka https://vercel.com → project Rangka Hak → Settings → Environment Variables.
+     2. Hapus `GEMINI_API_KEY` (kalau ada).
+     3. Tambah `GROQ_API_KEY` dengan value sama seperti di `.env.local` lokal (gunakan scope: Production + Preview + Development).
+     4. Redeploy preview branch untuk verifikasi.
+   - **Opsional:** kalau 120B kena rate-limit di hari demo, ubah `MODEL_NAME` di `lib/ai.ts` ke `openai/gpt-oss-20b` (1 titik ubah, deploy ulang).
+
+---
+
+### [Kamis, 17 Desember 2026 — 22:30 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
+**Judul Sesi:** Pindah stack LLM dari Google Gemini ke Groq (`llama-3.3-70b-versatile`)
+
+1. **Konteks & Permintaan User:**
+   - Pada sesi sebelumnya, smoke test `POST /api/diagnose` dengan `MODEL_NAME = "gemini-flash-latest"` memakan ~27 detik karena alias tersebut mengarah ke Gemini 2.5 Flash dengan *thinking mode* aktif (padahal tugas hanya klasifikasi singkat). Tim (Eko, Aldilah, Ihya) menyetujui pindah ke Groq Cloud supaya latensi turun ke <1 detik tanpa menyerah pada kuota gratis harian.
+
+2. **Rincian Apa Saja yang Dibuat / Diubah / Diinstal:**
+   - **Diinstal:** `groq-sdk` (1 paket baru, OpenAI-compatible chat completions).
+   - **Dihapus:** `@google/generative-ai` (3 paket terangkat dari `node_modules`).
+   - **Ditulis ulang — `lib/ai.ts`:**
+     - `MODEL_NAME = "llama-3.3-70b-versatile"` sebagai satu-satunya titik ubah untuk model.
+     - `getGroqClient()` singleton (menggantikan `getGeminiClient()`), timeout 15 detik.
+     - `getApiKey()` sekarang baca `process.env.GROQ_API_KEY`.
+     - `callOnce()` pakai `chat.completions.create` dengan `response_format: { type: "json_object" }`, `temperature: 0.2`, `max_tokens: 1024`, 2 pesan (system + user). System prompt diperluas dengan deskripsi skema JSON eksplisit (karena Groq hanya menjamin JSON, bukan schema seperti `responseSchema` Gemini — kepatuhan skema disokong oleh validasi `Zod` di `diagnoseResponseSchema.parse()`).
+     - Fungsi publik tidak berubah: `AIFallbackError`, `sanitizeCerita`, `diagnose({cerita, jawabanKlarifikasi})`, `MODEL_NAME` tetap ada. Route `/api/diagnose` dan `lib/rag.ts` (fallback Lapis 3) **tidak perlu diubah**.
+   - **Diubah — `.env.local` & `.env.example`:** `GEMINI_API_KEY` diganti `GROQ_API_KEY` dengan komentar sumber (`https://console.groq.com/keys`). **Aldilah wajib ambil key gratis Groq sebelum `npm run dev`.**
+   - **Diubah — `AGENTS.md`:**
+     - Bab 3: tech stack LLM diupdate dari `@google/generative-ai` ke `groq-sdk` + `llama-3.3-70b-versatile`, dengan catatan alasan pindah.
+     - Bab 4.1: nama section "Peran Gemini" → "Peran LLM (Groq)".
+     - Bab 4.3 Lapis 1: `structured JSON output` → `Groq response_format: json_object`.
+     - Bab 4.3 Lapis 3: "Gemini API down" → "Groq API down".
+     - Bab 7: `GEMINI_API_KEY` → `GROQ_API_KEY`.
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Model pick `llama-3.3-70b-versatile`:** 70B parameter, kuota gratis harian besar di Groq, dukungan JSON mode stabil, kualitas Bahasa Indonesia untuk klasifikasi 5 slug sudah cukup. Alternatif `qwen/qwen3-32b` tidak dipilih karena output bahasa Indonesia-nya kadang lebih kaku untuk ringkasan 2 kalimat.
+   - **Schema compliance:** Groq tidak punya `responseSchema` setara Gemini. Mitigasi: (a) deskripsi skema JSON ditulis eksplisit di system prompt, (b) `temperature` tetap 0.2, (c) validasi Zod + retry 1x sudah ada di `diagnose()`, (d) Lapis 3 fallback deterministik di `lib/rag.ts` tetap jadi jaring pengaman untuk demo juri.
+   - **Timeout 15 detik:** cukup longgar untuk cold start Groq jarang terjadi di LPU, dan jauh di bawah ambang timeout Vercel serverless 60 detik.
+   - **Tidak merge PIC-3:** `origin/PIC-3` 5 commit di depan (konten hukum Ihya). Switch hanya menyentuh `lib/ai.ts` + env + AGENTS.md + handoff → aman. Merge PIC-3 ke PIC-2 keputusan PR, menunggu Eko/Aldilah.
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck` — **LULUS (0 error, 0 tipe `any`)**.
+   - `npm run build` — **LULUS**. Output route tidak berubah (7 halaman + 3 API + middleware 26.7 kB).
+   - Smoke test `curl POST /api/diagnose` **belum dijalankan** di sesi ini karena belum ada `GROQ_API_KEY` di `.env.local`. **Aldilah wajib tes manual** setelah paste key Groq (ekspektasi: ~1 detik, bukan 27 detik seperti Gemini).
+   - Status Git: **BELUM COMMIT / BELUM PUSH** sesuai protokol (menunggu instruksi eksplisit dari Aldilah).
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - **PIC 2 (Aldilah):**
+     1. Ambil Groq API key gratis di https://console.groq.com/keys (login Google/GitHub, tanpa kartu kredit), paste ke `.env.local` sebagai `GROQ_API_KEY=gsk_...`.
+     2. Jalankan `npm run dev`, tes `POST /api/diagnose` dengan cerita Bayu (`data/sample-personas.json`), konfirmasi latensi <2 detik dan `kategori: "kos-gusur"`.
+     3. Di Vercel Environment Variables: hapus `GEMINI_API_KEY`, tambah `GROQ_API_KEY`.
+     4. Tugas lanjutan dari sesi sebelumnya masih relevan: verifikasi URL `sumberHukum[]` dan Permenaker 6/2020 Pasal 13.
+   - **PIC 3 (Ihya):** tidak terdampak. Tetap lanjut konten hukum di PIC-3.
+   - **PIC 1 (Eko):** tidak terdampak.
+
+---
 ### [Kamis, 17 Desember 2026 — 11:20 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Label transparansi "Dibaca oleh" pada hasil diagnosa
 

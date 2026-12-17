@@ -39,3 +39,6 @@ scripts/_schema.mjs
 # Ekspor jawaban survei (data responden) jangan masuk repo
 *.xlsx
 Survei*.csv
+
+# Local handoff mirror (protokol mesin lokal) — catatan resmi ada di HandsoffAi.md
+.ai/
