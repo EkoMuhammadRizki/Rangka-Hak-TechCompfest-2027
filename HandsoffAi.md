@@ -63,6 +63,34 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Kamis, 18 Desember 2026 — 01:10 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
+**Judul Sesi:** Deploy produksi ke Vercel + perbaikan render PDF di serverless
+
+1. **Konteks & Permintaan User:**
+   - Setelah merge PIC 2 dan PIC 3, Eko menyetujui pemasangan env var dan deploy production ke Vercel.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - Project Vercel `ekomuhammadrizkis-projects/rangka-hak` dibuat dan disambungkan ke repo GitHub. URL: **https://rangka-hak.vercel.app**
+   - `GROQ_API_KEY` dipasang di Environment Variables (Production, Preview, Development).
+   - `next.config.mjs`: `serverComponentsExternalPackages: ["@react-pdf/renderer", "pdfkit"]`.
+   - `lib/pdf.tsx`: memanggil `registerStdFonts()` dengan metrik Times (Roman, Bold, Italic, BoldItalic) **dan Helvetica (Regular, Bold)**.
+   - Baru `types/pdfkit.d.ts`: deklarasi tipe pdfkit tanpa `any`.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Jebakan penting:** render PDF lolos di lokal tetapi gagal 500 di Vercel. pdfkit membaca metrik font standar dari direktori paketnya, yang hilang setelah di-bundle ke fungsi serverless.
+   - Mendaftarkan Times saja tidak cukup. pdfkit memuat **Helvetica** sebagai font bawaan di `new PDFDocument()` sebelum gaya Times dipakai, jadi Helvetica wajib ikut didaftarkan.
+   - **Database tidak dipakai dan tidak boleh dipakai** (`AGENTS.md` 2.3). Data hukum dari JSON statis di `data/`, sesi user di `localStorage`.
+4. **Status & Verifikasi (semua diuji di URL produksi):**
+   - 10 halaman: semua `200`.
+   - 5 template surat: semua PDF `200` (4,3–5,7 KB).
+   - 5 kategori diagnosa: semuanya tepat, confidence 0.96, label `openai/gpt-oss-120b`.
+   - `POST /api/diagnose` ~1,5–1,8 detik di produksi.
+   - Tampilan beranda dicek di browser, normal.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - `AGENTS.md` bagian 3 masih menyebut Gemini 1.5 Flash, perlu diselaraskan dengan Groq.
+   - Lighthouse belum diukur di URL produksi.
+   - Branch `PIC-2` dan `PIC-3` sudah menyatu ke `main` dan boleh dihapus setelah tim sepakat.
+
+---
+
 ### [Kamis, 18 Desember 2026 — 00:30 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Merge branch PIC 2 dan PIC 3 ke `main` + uji sistem menyeluruh
 
