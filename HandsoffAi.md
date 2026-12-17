@@ -63,6 +63,26 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Kamis, 18 Desember 2026 — 02:05 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
+**Judul Sesi:** Perbaikan delay 30 detik pada Groq + klarifikasi dua dugaan anomali
+
+1. **Konteks & Permintaan User:**
+   - Eko melaporkan dua dugaan anomali: panel "Yang terbaca dari ceritamu" kosong, dan "Petakan hakku" tidak mengeluarkan langkah workflow. Minta dicek apakah ada delay di model.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - `lib/ai.ts`: `maxRetries: 0` pada klien Groq, dan fungsi baru `batasiWaktu()` sebagai pagar waktu keras memakai `Promise.race`.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Bug nyata ditemukan:** `groq-sdk` memakai `maxRetries: 2` secara bawaan, sehingga tiap panggilan diam-diam menjadi 3 permintaan HTTP. Dengan 2 percobaan di `diagnose()`, totalnya bisa 6 permintaan dan anggaran 8 detik milik PIC 3 tidak berlaku. Terukur **30,15 detik** di produksi.
+   - Dua laporan lain **bukan bug**: panel Siapa/Kapan/Bukti berasal dari regex lokal `lib/fakta.ts` (bukan model, jalan saat mengetik, offline). Kosong untuk cerita tetangga berisik karena kosakatanya memang hanya mencakup 5 kasus terkunci. Dan "Petakan hakku" untuk kasus di luar cakupan memang tidak menghasilkan workflow, melainkan rujukan LBH sesuai `AGENTS.md` 2.1.
+4. **Status & Verifikasi:**
+   - Latensi produksi sesudah perbaikan: **1,8 / 1,3 / 2,6 / 1,3 / 1,4 detik** (sebelumnya percobaan pertama 30,15 detik).
+   - Uji fallback dengan API key sengaja disalahkan: jatuh ke `kata-kunci` dalam **0,5 detik**, sebelumnya menggantung.
+   - Diverifikasi di browser produksi: cerita tetangga berisik menampilkan "Masalah ini perlu dibantu LBH langsung"; cerita kos menampilkan Siapa/Kapan/Bukti terisi lengkap dan stabilo jalan.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - Bila tim ingin panel Siapa/Kapan/Bukti mengenali kata di luar 5 kasus, tambahkan kosakata di `lib/fakta.ts` (keputusan desain, belum dilakukan).
+   - `GROQ_API_KEY` untuk environment Development di Vercel tersimpan bertipe `Config`, bukan `Secret`. Tidak memengaruhi produksi, tapi sebaiknya dirapikan.
+
+---
+
 ### [Kamis, 18 Desember 2026 — 01:10 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Deploy produksi ke Vercel + perbaikan render PDF di serverless
 
