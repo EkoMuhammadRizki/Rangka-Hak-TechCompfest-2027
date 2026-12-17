@@ -351,6 +351,20 @@
       "ringkasan": "Penjual mengajukan keberatan atas putusan BPSK DKI Jakarta terhadap konsumen. Pengadilan menolak permohonan keberatan untuk seluruhnya dan menguatkan putusan BPSK tersebut.",
       "dikurasiOleh": "Ihya",
       "tanggalKurasi": "2026-12-17"
+    },
+    {
+      "nomorPerkara": "1203/Pdt.Sus-BPSK/2025/PN Mdn",
+      "pengadilan": "PN Medan",
+      "tahun": 2025,
+      "kasusId": "order-online",
+      "jenisPerkara": "Keberatan Putusan BPSK",
+      "posisiWarga": "tergugat",
+      "hasil": "tidak-dapat-diterima",
+      "durasiHari": 23,
+      "urlSumber": "https://putusan3.mahkamahagung.go.id/direktori/putusan/zaf0eb7d0f75011aa77d313035383031.html",
+      "ringkasan": "Penjual mengajukan keberatan atas putusan BPSK Kota Medan terhadap konsumen. Pengadilan menyatakan permohonan keberatan penjual tidak dapat diterima (NO) dan menghukum penjual membayar biaya perkara.",
+      "dikurasiOleh": "Ihya",
+      "tanggalKurasi": "2026-12-17"
     }
   ]
 }
