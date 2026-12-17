@@ -252,7 +252,7 @@ export const presedenItemSchema = z.object({
   nomorPerkara: z
     .string()
     .regex(
-      /^\d+\/Pdt\.(G\.S|G|Sus-PHI|Sus-BPSK)\/\d{4}\/PN\.? [A-Za-z][A-Za-z. ]*$/,
+      /^\d+\/Pdt\.(G\.S|G|Sus-PHI|Sus-BPSK)\/\d{4}\/PN[. ]+[A-Za-z][A-Za-z. ]*$/,
       "Contoh format: 12/Pdt.G.S/2023/PN Smg"
     ),
   pengadilan: z.string().min(1),
@@ -266,8 +266,9 @@ export const presedenItemSchema = z.object({
   urlSumber: z
     .string()
     .url()
-    .refine((u) => /^https:\/\/[a-z0-9.-]*mahkamahagung\.go\.id\//.test(u), {
-      message: "urlSumber wajib dari domain mahkamahagung.go.id",
+    // Direktori putusan MA atau SIPP resmi pengadilan negeri (sipp.pn-<kota>.go.id).
+    .refine((u) => /^https:\/\/([a-z0-9-]+\.)*(mahkamahagung\.go\.id|pn-[a-z0-9-]+\.go\.id)\//.test(u), {
+      message: "urlSumber wajib dari mahkamahagung.go.id atau SIPP pengadilan negeri (pn-<kota>.go.id)",
     }),
   ringkasan: z.string().min(1).max(300),
   dikurasiOleh: z.string().min(1),

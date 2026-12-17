@@ -63,6 +63,43 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Jumat, 18 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya] — IMPOR KURASI CSV (PHK 10/10)
+**Judul Sesi:** 13 putusan baru dari ekstensi browser Ihya, simulator PHK memakai data nyata
+
+1. **Diimpor** lewat `docs/pic3/impor-preseden.mjs`: 10 `phk-sepihak` (PN Jakarta Pusat, PN Bandung, 2021–2023, Pdt.Sus-PHI) dan 3 `order-online` (keberatan BPSK, PN Jakarta Pusat/Selatan). Semua dari direktori putusan MA.
+2. **Penyesuaian:**
+   - `lib/schema.ts` — format nomor perkara kini menerima kode PN tanpa spasi (mis. `PN.Jkt.Pst.`), sesuai penulisan asli pengadilan. Nomor tidak diubah.
+   - Perkara `63/Pdt.Sus-PHI/2023/PN Jkt.Pst`: CSV menulis `dikabulkan-sebagian`, padahal itu amar gugatan balik pekerja; gugatan pokok perusahaan ditolak. Sesuai aturan kurasi (hasil = gugatan pokok) diisi `ditolak`, posisi warga `tergugat`, sehingga terhitung menang bagi pekerja.
+3. **Status kurasi:** hutang-teman 10/10 dan phk-sepihak 10/10 (data nyata); order-online 3/10, kos-gusur 2/10, kerja-tak-dibayar 0/10 (ilustrasi). Total 25 putusan. Simulator PHK: 8 dari 10 berakhir baik, 3–5 bulan, 2 pengadilan.
+   - Catatan: 3 perkara order-online adalah keberatan BPSK atas produk konsumen; ringkasannya tidak menyebut pembelian online secara eksplisit.
+4. **Verifikasi:** verify:data, typecheck, lint, build lulus; `/kasus/phk-sepihak` menampilkan angka dari putusan.
+5. **Berikutnya:** kurasi `kerja-tak-dibayar` (0/10) dan `order-online` (+7) dengan prompt ekstensi yang sama; impor dengan `node docs/pic3/impor-preseden.mjs "file.csv" Ihya`.
+
+### [Jumat, 18 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya] — SERAH TERIMA: KURASI PRESEDEN
+**Judul Sesi:** Alat impor kurasi CSV, sumber SIPP PN diizinkan, status kurasi dan dua pertanyaan terbuka
+
+**MULAI DARI SINI.** Branch kerja `PIC-3`, sudah di-fast-forward ke `main` terbaru (`4bbb5d5`). Ihya sedang coding di branch ini.
+
+1. **Perubahan lokal BELUM di-commit:**
+   - `lib/schema.ts` — `urlSumber` preseden kini menerima `mahkamahagung.go.id` **atau** SIPP pengadilan negeri (`sipp.pn-<kota>.go.id`). Alasan: situs SIPP PN resmi dan memuat tanggal daftar + tanggal putus.
+   - `docs/pic3/preseden-template.csv` — header CSV kurasi + 1 baris contoh (diabaikan skrip karena nomornya diawali `CONTOH`).
+   - `docs/pic3/impor-preseden.mjs` — `node docs/pic3/impor-preseden.mjs "file.csv" [kurator]`: membaca CSV, menghitung `durasiHari`, mengambil `tahun` dari nomor perkara, melewati nomor ganda, menulis ke `data/preseden-sipp.json`. Sudah diuji pada salinan data (data asli dikembalikan). typecheck lulus.
+   - Header CSV: `kasusId,nomorPerkara,pengadilan,tanggalDaftar,tanggalPutus,hasil,posisiWarga,jenisPerkara,urlSumber,ringkasan` (tanggal YYYY-MM-DD; `hasil` salah satu dari dikabulkan, dikabulkan-sebagian, ditolak, tidak-dapat-diterima, damai).
+   - Stash `stash@{0}` "catatan handoff Claude 18 Des (dikesampingkan)" berisi catatan lama yang sudah usang; boleh dibuang setelah Ihya setuju.
+
+2. **Status kurasi (jujur):** 12 putusan. hutang-teman 10/10 (data nyata), kos-gusur 2/10, phk-sepihak 0, order-online 0, kerja-tak-dibayar 0. Target Jobdesk 30–50 belum tercapai; 4 simulator masih berlabel "Ilustrasi".
+
+3. **Kenapa agent tidak bisa mengisi sendiri:** direktori putusan MA menolak akses otomatis (403), dan akses agent ke situs pengadilan diblokir di sesi ini. Jurnal/berita tidak dipakai karena hampir tidak pernah memuat tanggal daftar dan tanggal putus; mengisinya berarti mengarang durasi. **Jangan pernah mengisi preseden yang tidak dibuka manusia.**
+
+4. **Alur yang disepakati:** Ihya menjalankan ekstensi Chrome per kasus (prompt lengkap ada di percakapan; ringkasnya: 10 putusan PN tingkat pertama, wajib tanggal daftar + putus, tanpa nama pihak, output CSV dengan header di atas). Urutan prioritas: `phk-sepihak` (Pdt.Sus-PHI, warga = pekerja) → `kerja-tak-dibayar` (Pdt.G.S/Pdt.G, warga = pekerja/penyedia jasa) → `order-online` (Pdt.Sus-BPSK/Pdt.G.S, warga = konsumen). kos-gusur boleh dilewati.
+   - Setelah CSV diterima: cek acak 2–3 link oleh Ihya → `node docs/pic3/impor-preseden.mjs "file.csv"` → `npm run verify:data` → `npm run typecheck && npm run lint && npm run build` → commit di `PIC-3` → push `origin PIC-3`.
+
+5. **Pertanyaan terbuka dari Ihya (belum diputuskan):**
+   - Cerita di luar 5 kasus (contoh: kekerasan fisik di kampus) langsung berujung layar "Masalah ini perlu dibantu LBH langsung" (`app/mulai/page.tsx` sekitar baris 433) tanpa peta. Sesuai `AGENTS.md` §2.1 (scope freeze). Usulan agent: "peta langkah umum" statis untuk kategori `lain` (amankan diri & bukti, tulis kronologi, lapor ke pihak tepat seperti Satgas PPKS kampus/polisi, hubungi LBH; tanpa pasal; tombol Darurat ditonjolkan bila ada kekerasan). Belum dikerjakan; butuh persetujuan tim karena menyentuh alur `/mulai` milik Eko.
+   - Peran AI di `main` terbaru: Groq (`openai/gpt-oss-120b`) lapis 1 → Gemini (`gemini-3.1-flash-lite`) lapis 2 → pencocokan kata kunci lapis 3. AI hanya mengklasifikasi, meringkas, dan membuat pertanyaan klarifikasi.
+
+6. **Klaim yang masih perlu diverifikasi manusia:** nomor LBH Semarang, "80% data BPHN" dan "Rp 500 ribu–2 juta" di landing, konten hukum `phk-sepihak` & `kerja-tak-dibayar` (belum ditinjau PIC 3).
+
 ### [Jumat, 18 Desember 2026 — 03:20 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Gemini jadi lapis kedua LLM + perluasan deteksi fakta
 
