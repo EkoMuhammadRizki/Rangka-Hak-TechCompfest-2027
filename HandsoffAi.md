@@ -63,6 +63,15 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Jumat, 18 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya] — KURASI PRESEDEN DIHENTIKAN (FINAL)
+**Judul Sesi:** Status akhir kurasi untuk lomba
+
+1. **Keputusan Ihya:** kurasi dihentikan; ekstensi browser tidak menemukan perkara yang cocok lagi di direktori MA maupun SIPP PN.
+2. **Status akhir (27 putusan):** hutang-teman 10/10 dan phk-sepihak 10/10 memakai data nyata; order-online 4/10, kos-gusur 2/10, kerja-tak-dibayar 1/10 tetap berlabel "Ilustrasi". Putusan di bawah minimal tetap tampil di `/tentang#preseden`.
+3. **Untuk video/juri:** sorot simulator `hutang-teman` atau `phk-sepihak`. Jangan menyebut angka simulator tiga kasus lain sebagai data putusan.
+4. **Catatan kualitas:** 4 putusan order-online adalah keberatan BPSK yang tidak menyebut pembelian online; 1 putusan kerja-tak-dibayar adalah tagihan kontraktor proyek jembatan (Rp339 juta), bukan freelance.
+5. **Bila kurasi dilanjutkan kelak:** isi CSV sesuai `docs/pic3/preseden-template.csv`, lalu `node docs/pic3/impor-preseden.mjs "file.csv" Ihya` dan `npm run verify:data`.
+
 ### [Jumat, 18 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya] — IMPOR KURASI CSV (PHK 10/10)
 **Judul Sesi:** 13 putusan baru dari ekstensi browser Ihya, simulator PHK memakai data nyata
 
