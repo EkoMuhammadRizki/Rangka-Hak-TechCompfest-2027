@@ -35,3 +35,6 @@ next-env.d.ts
 scripts/_frontend-data.mjs
 scripts/_schema.mjs
 
+# Local handoff mirror (protokol mesin lokal) — catatan resmi ada di HandsoffAi.md
+.ai/
+
