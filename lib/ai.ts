@@ -16,9 +16,10 @@ import {
 export const MODEL_NAME = "openai/gpt-oss-120b";
 
 const MAX_CERITA_CHARS = 1500;
-// Groq kadang balas lebih lama bila beban tinggi, tapi layak ditahan
-// sebelum pindah ke lapis fallback deterministik.
-const REQUEST_TIMEOUT_MS = 15_000;
+// Dipakai sebagai batas bawaan klien. Batas per panggilan ditentukan
+// anggaran waktu di BATAS_WAKTU_LLM_MS supaya fallback selalu sempat jalan
+// sebelum fungsi Vercel diputus pada detik ke-10.
+const REQUEST_TIMEOUT_MS = 8_000;
 
 /** Raised when every LLM attempt fails. Callers must fall back deterministically. */
 export class AIFallbackError extends Error {
@@ -122,18 +123,33 @@ function buildPrompt(
   ].join("\n");
 }
 
-async function callOnce(prompt: string): Promise<DiagnoseResponse> {
+/**
+ * Batas waktu total untuk LLM (kedua percobaan digabung). Tanpa batas ini,
+ * panggilan yang macet tidak pernah jatuh ke fallback, dan fungsi Vercel
+ * terputus sekitar 10 detik sebelum fallback sempat dijalankan.
+ */
+const BATAS_WAKTU_LLM_MS = 8000;
+/** Sisa waktu minimal agar percobaan ulang masih layak dijalankan. */
+const SISA_MINIMAL_RETRY_MS = 1500;
+
+async function callOnce(
+  prompt: string,
+  timeoutMs: number
+): Promise<DiagnoseResponse> {
   const client = getGroqClient();
-  const completion = await client.chat.completions.create({
-    model: MODEL_NAME,
-    messages: [
-      { role: "system", content: SYSTEM_INSTRUCTION },
-      { role: "user", content: prompt },
-    ],
-    response_format: { type: "json_object" },
-    temperature: 0.2,
-    max_tokens: 1024,
-  });
+  const completion = await client.chat.completions.create(
+    {
+      model: MODEL_NAME,
+      messages: [
+        { role: "system", content: SYSTEM_INSTRUCTION },
+        { role: "user", content: prompt },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.2,
+      max_tokens: 1024,
+    },
+    { timeout: timeoutMs }
+  );
   const text = completion.choices[0]?.message?.content ?? "";
   if (!text) {
     throw new AIFallbackError("Groq mengembalikan konten kosong.");
@@ -154,16 +170,25 @@ export async function diagnose(
   const jawaban = sanitizeKlarifikasi(input.jawabanKlarifikasi);
   const prompt = buildPrompt(cerita, jawaban);
 
+  const tenggat = Date.now() + BATAS_WAKTU_LLM_MS;
+
   let firstError: unknown;
   try {
-    return await callOnce(prompt);
+    return await callOnce(prompt, BATAS_WAKTU_LLM_MS);
   } catch (err) {
     firstError = err;
   }
 
-  // Lapis 2: retry once on parse/validation failure before giving up.
+  // Lapis 2: retry once on parse/validation failure before giving up,
+  // hanya bila sisa waktu dari batas 8 detik masih cukup.
+  const sisa = tenggat - Date.now();
+  if (sisa < SISA_MINIMAL_RETRY_MS) {
+    throw new AIFallbackError("Groq melewati batas waktu 8 detik.", {
+      first: firstError,
+    });
+  }
   try {
-    return await callOnce(prompt);
+    return await callOnce(prompt, sisa);
   } catch (secondErr) {
     throw new AIFallbackError(
       "Gagal mendapat respons valid dari Groq setelah 2 percobaan.",
