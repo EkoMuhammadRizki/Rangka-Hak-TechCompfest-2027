@@ -44,6 +44,11 @@ export function getGroqClient(): Groq {
     cachedClient = new Groq({
       apiKey: getApiKey(),
       timeout: REQUEST_TIMEOUT_MS,
+      // Bawaan groq-sdk adalah 2, sehingga satu panggilan kita diam-diam
+      // menjadi 3 permintaan HTTP dan anggaran waktu di bawah jadi tidak
+      // berlaku (pernah terukur 30 detik di produksi). Percobaan ulang
+      // ditangani sendiri di diagnose() agar tenggatnya tetap terjaga.
+      maxRetries: 0,
     });
   }
   return cachedClient;
@@ -132,6 +137,22 @@ const BATAS_WAKTU_LLM_MS = 8000;
 /** Sisa waktu minimal agar percobaan ulang masih layak dijalankan. */
 const SISA_MINIMAL_RETRY_MS = 1500;
 
+/**
+ * Pagar waktu terakhir. Kalau SDK atau jaringan menggantung melewati
+ * tenggat, janji ini kalah balapan dan pemanggil bisa segera pindah ke
+ * fallback deterministik, bukan menunggu sampai fungsi Vercel diputus.
+ */
+function batasiWaktu<T>(janji: Promise<T>, batasMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const penjaga = new Promise<never>((_, tolak) => {
+    timer = setTimeout(
+      () => tolak(new AIFallbackError(`Groq melewati ${batasMs} ms.`)),
+      batasMs
+    );
+  });
+  return Promise.race([janji, penjaga]).finally(() => clearTimeout(timer));
+}
+
 async function callOnce(
   prompt: string,
   timeoutMs: number
@@ -174,7 +195,10 @@ export async function diagnose(
 
   let firstError: unknown;
   try {
-    return await callOnce(prompt, BATAS_WAKTU_LLM_MS);
+    return await batasiWaktu(
+      callOnce(prompt, BATAS_WAKTU_LLM_MS),
+      BATAS_WAKTU_LLM_MS
+    );
   } catch (err) {
     firstError = err;
   }
@@ -188,7 +212,7 @@ export async function diagnose(
     });
   }
   try {
-    return await callOnce(prompt, sisa);
+    return await batasiWaktu(callOnce(prompt, sisa), sisa);
   } catch (secondErr) {
     throw new AIFallbackError(
       "Gagal mendapat respons valid dari Groq setelah 2 percobaan.",
