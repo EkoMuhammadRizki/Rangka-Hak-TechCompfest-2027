@@ -63,6 +63,32 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Jumat, 18 Desember 2026 — 03:20 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
+**Judul Sesi:** Gemini jadi lapis kedua LLM + perluasan deteksi fakta
+
+1. **Konteks & Permintaan User:**
+   - Eko menyediakan `GEMINI_API_KEY`, meminta model diubah ke Groq Llama 3.3 + Gemini, dan melaporkan panel Siapa/Kapan/Bukti tidak mendeteksi.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - `lib/ai.ts`: fungsi `callGemini()` memakai `fetch` (bukan SDK), `bacaTeksGemini()` tanpa `any`, dan `diagnose()` kini mengembalikan `{ hasil, model }` setelah mencoba Groq lalu Gemini dalam satu anggaran waktu bersama.
+   - `app/api/diagnose/route.ts`: label `mesin.nama` diambil dari penyedia yang benar-benar menjawab.
+   - `lib/fakta.ts`: kosakata `pihak`, `waktu`, dan `bukti` diperluas (tetangga, RT/RW, kurir, leasing; "hampir setiap malam", "pukul dua pagi", "sejak tiga bulan"; struk, resi, tangkapan layar, saksi).
+   - `AGENTS.md` bagian 3 dan 4 diselaraskan; `.env.example` menambah `GEMINI_API_KEY`.
+   - Vercel: `GEMINI_API_KEY` dipasang di Production dan Preview.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Llama 3.3 tidak bisa dipakai.** Diperiksa langsung: `llama-3.3-70b-versatile` dan `llama-3.1-8b-instant` sama-sama `model_not_found`. Daftar model akun hanya gpt-oss, qwen, allam, whisper. Catatan PIC 2 terbukti benar; ini batasan akun Groq, bukan batasan `AGENTS.md`.
+   - Model Gemini dipilih `gemini-3.1-flash-lite` setelah pengukuran: `gemini-flash-lite-latest` 11,3 detik dan `gemini-3.5-flash-lite` 5,7 detik karena mode thinking. Dengan `thinkingConfig.thinkingBudget = 0`, `gemini-3.1-flash-lite` turun ke 1,5–5,7 detik.
+   - Gemini dipanggil lewat `fetch`, bukan SDK, supaya tidak mengulang jebakan `maxRetries` tersembunyi seperti pada `groq-sdk`.
+   - Urutan Groq dulu karena paling konsisten (~1,1 detik), Gemini menyusul sebagai jaring pengaman.
+4. **Status & Verifikasi:**
+   - Tiga lapis diuji lokal: Groq normal 1,6 detik; Groq sengaja dirusak -> **Gemini menjawab 1,98 detik dengan label `gemini-3.1-flash-lite`**; keduanya dirusak -> `kata-kunci` 0,88 detik.
+   - Produksi: 5 kategori tepat, 1,2–2,4 detik.
+   - Panel fakta di produksi untuk cerita tetangga berisik kini membaca Siapa `tetangga`, Kapan `hampir setiap malam, pukul dua pagi`. Bukti tetap kosong karena cerita itu memang tidak menyebut bukti apa pun.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - `GEMINI_API_KEY` pernah ditempel sebagai teks biasa di percakapan. Sebaiknya diputar ulang di Google AI Studio sebelum repo dipublikasikan ke juri.
+   - `GROQ_API_KEY` environment Development di Vercel masih bertipe `Config`, bukan `Secret`.
+
+---
+
 ### [Kamis, 18 Desember 2026 — 02:05 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Perbaikan delay 30 detik pada Groq + klarifikasi dua dugaan anomali
 
