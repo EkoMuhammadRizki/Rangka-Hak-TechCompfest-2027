@@ -166,9 +166,18 @@ function buildPrompt(
   ].join("\n");
 }
 
-async function callOnce(prompt: string): Promise<DiagnoseResponse> {
+/**
+ * Batas waktu total untuk Gemini (kedua percobaan digabung). Tanpa batas ini,
+ * panggilan yang macet tidak pernah jatuh ke fallback, dan fungsi Vercel
+ * terputus sekitar 10 detik sebelum fallback sempat dijalankan.
+ */
+const BATAS_WAKTU_GEMINI_MS = 8000;
+/** Sisa waktu minimal agar percobaan ulang masih layak dijalankan. */
+const SISA_MINIMAL_RETRY_MS = 1500;
+
+async function callOnce(prompt: string, timeoutMs: number): Promise<DiagnoseResponse> {
   const model = getModel();
-  const res = await model.generateContent(prompt);
+  const res = await model.generateContent(prompt, { timeout: timeoutMs });
   const text = res.response.text();
   const parsed: unknown = JSON.parse(text);
   return diagnoseResponseSchema.parse(parsed);
@@ -186,16 +195,25 @@ export async function diagnose(
   const jawaban = sanitizeKlarifikasi(input.jawabanKlarifikasi);
   const prompt = buildPrompt(cerita, jawaban);
 
+  const tenggat = Date.now() + BATAS_WAKTU_GEMINI_MS;
+
   let firstError: unknown;
   try {
-    return await callOnce(prompt);
+    return await callOnce(prompt, BATAS_WAKTU_GEMINI_MS);
   } catch (err) {
     firstError = err;
   }
 
-  // Lapis 2: retry once on parse/validation failure before giving up.
+  // Lapis 2: retry once on parse/validation failure before giving up,
+  // hanya bila sisa waktu dari batas 8 detik masih cukup.
+  const sisa = tenggat - Date.now();
+  if (sisa < SISA_MINIMAL_RETRY_MS) {
+    throw new AIFallbackError("Gemini melewati batas waktu 8 detik.", {
+      first: firstError,
+    });
+  }
   try {
-    return await callOnce(prompt);
+    return await callOnce(prompt, sisa);
   } catch (secondErr) {
     throw new AIFallbackError(
       "Gagal mendapat respons valid dari Gemini setelah 2 percobaan.",
