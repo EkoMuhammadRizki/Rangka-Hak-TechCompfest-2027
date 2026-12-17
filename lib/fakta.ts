@@ -11,17 +11,20 @@ const BILANGAN =
 const POLA: Array<{ jenis: JenisFakta; sumber: string }> = [
   {
     jenis: "pihak",
+    // Daftar ini juga memuat lawan di luar 5 kasus (tetangga, kontraktor,
+    // ojol) supaya panel "Yang terbaca dari ceritamu" tetap menolong
+    // sebelum sistem memutuskan cerita itu di luar cakupan.
     sumber:
-      "(?:pemilik|ibu|bapak) (?:kos|kontrakan)|pemilik|hrd|perusahaan|kantor|penjual(?:nya)?|toko|teman(?:ku|nya)?|saudara(?:ku)?|klien|atasan|bos",
+      "(?:pemilik|ibu|bapak|induk semang) (?:kos|kontrakan)|pemilik|pemilik rumah|hrd|perusahaan|kantor|manajer|supervisor|atasan|bos|penjual(?:nya)?|pembeli|toko(?:nya)?|seller|ekspedisi|kurir|marketplace|teman(?:ku|nya)?|sahabat|saudara(?:ku)?|kerabat|keluarga|rekan(?: kerja)?|klien|kontraktor|vendor|tetangga|warga|ketua rt|ketua rw|pak rt|pak rw|rt|rw|satpam|developer|agen|sopir|driver|ojol|bengkel|leasing|debt collector|koperasi|bank",
   },
   {
     jenis: "waktu",
-    sumber: `besok(?: (?:pagi|siang|sore|malam))?|kemarin|semalam|hari (?:ini|senin|selasa|rabu|kamis|jumat|sabtu|minggu)|mulai senin|(?:akhir )?(?:bulan|minggu|tahun) (?:depan|lalu)|jatuh tempo|tanggal \\d{1,2}(?: [a-z]+)?|(?:${BILANGAN}) (?:hari|minggu|bulan|tahun)(?: lalu)?|mendadak`,
+    sumber: `besok(?: (?:pagi|siang|sore|malam))?|lusa|kemarin|semalam|tadi (?:pagi|siang|sore|malam)|hari (?:ini|senin|selasa|rabu|kamis|jumat|sabtu|minggu)|mulai senin|(?:setiap|tiap) (?:hari|malam|pagi|sore|minggu|bulan)|hampir (?:setiap|tiap) (?:hari|malam)|setiap akhir pekan|(?:akhir )?(?:bulan|minggu|tahun) (?:depan|lalu|ini)|jatuh tempo|tanggal \\d{1,2}(?: [a-z]+)?|pukul (?:\\d{1,2}|${BILANGAN})(?:[.:]\\d{2})?(?: (?:pagi|siang|sore|malam|dini hari))?|jam (?:\\d{1,2}|${BILANGAN})(?:[.:]\\d{2})?(?: (?:pagi|siang|sore|malam))?|(?:${BILANGAN}) (?:hari|minggu|bulan|tahun)(?: (?:lalu|terakhir))?|sejak (?:${BILANGAN}) (?:hari|minggu|bulan|tahun)|berbulan-bulan|berhari-hari|mendadak|sampai sekarang|hingga kini`,
   },
   {
     jenis: "bukti",
     sumber:
-      "bukti (?:mutasi )?(?:transfer|bayar|chat)|riwayat chat(?: whatsapp)?|chat|whatsapp|transfer|kontrak|perjanjian|kuitansi|invoice|slip gaji|foto|video|bukti|spk",
+      "bukti (?:mutasi )?(?:transfer|bayar|chat)|riwayat chat(?: whatsapp)?|chat|whatsapp|wa|sms|email|surel|transfer|mutasi(?: rekening)?|rekening koran|struk|nota|kuitansi|kwitansi|invoice|faktur|slip gaji|payslip|kontrak|perjanjian|surat|spk|screenshot|tangkapan layar|rekaman|foto|video|saksi|resi|nomor resi|log|catatan|bukti",
   },
 ];
 

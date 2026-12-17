@@ -4,7 +4,7 @@ import {
   diagnoseApiResponseSchema,
   diagnoseRequestSchema,
 } from "@/lib/schema";
-import { AIFallbackError, MODEL_NAME, diagnose } from "@/lib/ai";
+import { AIFallbackError, diagnose } from "@/lib/ai";
 import { fallbackDiagnose } from "@/lib/rag";
 
 export const runtime = "nodejs";
@@ -36,10 +36,12 @@ export async function POST(req: Request) {
 
   // Layer 1 + 2: Gemini call (ai.diagnose does prompt + retry 1x internally).
   try {
-    const result = await diagnose({ cerita, jawabanKlarifikasi });
+    const { hasil, model } = await diagnose({ cerita, jawabanKlarifikasi });
     const validated = diagnoseApiResponseSchema.parse({
-      ...result,
-      mesin: { jenis: "model-ai", nama: MODEL_NAME },
+      ...hasil,
+      // Nama model diambil dari penyedia yang benar-benar menjawab, supaya
+      // label di layar tetap jujur saat Groq gagal dan Gemini yang menolong.
+      mesin: { jenis: "model-ai", nama: model },
     });
     return NextResponse.json(validated, { status: 200 });
   } catch (err) {

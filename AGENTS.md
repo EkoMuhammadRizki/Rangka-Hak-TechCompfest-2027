@@ -56,7 +56,12 @@ Gunakan stack yang telah dikunci berikut tanpa mengganti library inti kecuali at
 - **Styling:** Tailwind CSS 3 + `class-variance-authority` (CVA). Jangan gunakan komponen UI kit berat yang memaksakan tema biru/putih bawaan.
 - **Flowchart Engine:** `reactflow` (React Flow 11) + auto-layout `@dagrejs/dagre`.
 - **Animasi:** `framer-motion` (Framer Motion 11).
-- **AI / LLM:** Groq Cloud + model `openai/gpt-oss-120b` (`groq-sdk`) — **hanya dipanggil dari Server Route (`app/api/...`)**. (Keputusan tim 17 Des 2026: pindah dari Gemini karena alias `gemini-flash-latest` menyentuh *thinking mode* dan latensi naik ~27 detik; Groq LPU merespons ~1 detik untuk tugas klasifikasi singkat. Akun gratis Aldilah tidak dapat akses Llama 3.3, jadi dipakai `openai/gpt-oss-120b` yang kualitas Bahasa Indonesianya setara/lebih baik.)
+- **AI / LLM:** Dua penyedia berurutan, **hanya dipanggil dari Server Route (`app/api/...`)**. Keputusan Eko 18 Des 2026:
+  1. **Groq Cloud** `openai/gpt-oss-120b` (`groq-sdk`) sebagai model utama — paling konsisten, terukur ~1,1 detik.
+  2. **Google Gemini** `gemini-3.1-flash-lite` (dipanggil lewat `fetch`, tanpa SDK) sebagai lapis kedua bila Groq gagal atau kuota habis — terukur 1,5–5,7 detik.
+  - **Llama 3.3 tidak dapat dipakai.** Diperiksa langsung ke API Groq pada 18 Des 2026: `llama-3.3-70b-versatile` menjawab `model_not_found`, dan daftar model akun hanya memuat keluarga gpt-oss, qwen, allam, dan whisper. Ini batasan akun, bukan pilihan desain. Ganti `MODEL_NAME` di `lib/ai.ts` bila suatu saat aksesnya terbuka.
+  - Gemini wajib dipanggil dengan `thinkingConfig: { thinkingBudget: 0 }`. Tanpa itu latensinya menembus 11 detik.
+  - `groq-sdk` wajib disetel `maxRetries: 0`. Bawaannya 2, sehingga satu panggilan diam-diam menjadi 3 permintaan HTTP dan pernah membuat latensi produksi mencapai 30 detik.
 - **Validasi Schema:** `zod` untuk seluruh request API, output JSON dari LLM, dan struktur file JSON di `data/`.
 - **PDF Generator:** `@react-pdf/renderer` atau `pdf-lib` (server-side rendering ke format A4 standar surat hukum Indonesia: Times New Roman 12pt, spasi 1.5, margin 2.5 cm).
 - **Icons:** `lucide-react` (ikon garis konsisten, ringan).
@@ -78,15 +83,17 @@ Gunakan stack yang telah dikunci berikut tanpa mengganti library inti kecuali at
 
 ## 4. Batasan AI, Anti-Halusinasi & Kepatuhan Hukum
 
-1. **Peran LLM (Groq) Dibatasi Ketat:**
-   - Model `openai/gpt-oss-120b` di Groq **HANYA** bertugas mengklasifikasikan cerita user ke salah satu dari 5 slug kasus (atau `"lain"`), menghasilkan ringkasan 1–2 kalimat, dan membangkitkan 3–5 pertanyaan klarifikasi jika `confidence < 0.8`.
+1. **Peran LLM (Groq & Gemini) Dibatasi Ketat:**
+   - Kedua model **HANYA** bertugas mengklasifikasikan cerita user ke salah satu dari 5 slug kasus (atau `"lain"`), menghasilkan ringkasan 1–2 kalimat, dan membangkitkan 3–5 pertanyaan klarifikasi jika `confidence < 0.8`.
    - **DILARANG** membiarkan LLM mengarang nomor pasal, ayat, nama UU, atau isi nasihat hukum secara bebas.
 2. **Sumber Hukum Hardcoded & Terverifikasi:**
    - Seluruh referensi UU, Pasal, alasan langkah, pohon keputusan (`nodes` & `edges`), dan template surat **WAJIB** berasal dari file JSON kurasi manual di `data/` yang merujuk pada `peraturan.go.id`.
 3. **3 Lapis Ketahanan API (`/api/diagnose`):**
-   - Lapis 1: System prompt tegas + Groq `response_format: json_object` + sanitasi input (strip HTML tags, maks 1.500 karakter, anti-prompt-injection).
+   - Lapis 1: System prompt tegas + keluaran JSON terstruktur (Groq `response_format: json_object`, Gemini `responseMimeType: application/json`) + sanitasi input (strip HTML tags, maks 1.500 karakter, anti-prompt-injection).
    - Lapis 2: Validasi `Zod`. Jika output LLM gagal validasi, lakukan **retry maksimal 1 kali**.
-   - Lapis 3: **Fallback Pre-cached Persona** (`sample.json` / fallback deterministik) agar demo ke juri **100% tetap berjalan** meskipun Groq API down atau kuota habis.
+   - Lapis 2b: bila Groq gagal, **Gemini** dicoba dalam anggaran waktu yang sama (total 8 detik untuk seluruh percobaan, agar fallback tetap sempat jalan sebelum fungsi Vercel diputus).
+   - Lapis 3: **Fallback Pre-cached Persona** (`sample.json` / fallback deterministik) agar demo ke juri **100% tetap berjalan** meskipun kedua penyedia down atau kuota habis.
+   - **Transparansi wajib:** respons `/api/diagnose` menyertakan field `mesin` berisi nama penyedia yang benar-benar menjawab, dan ditampilkan ke pengguna lewat `components/LabelMesin.tsx`.
 4. **Disclaimer Wajib:**
    - Komponen `<Disclaimer />` wajib tampil secara eksplisit di setiap halaman aplikasi (`/mulai`, `/kasus/[id]`, `/surat/...`, `/darurat`, `/tentang`, serta section khusus di `/`):
      > *"Rangka Hak adalah tool literasi hukum untuk membantu Anda memahami hak dan langkah awal. Rangka Hak bukan pengganti nasihat hukum dari pengacara. Untuk kasus dengan risiko tinggi (ancaman fisik, penjara, kerugian > Rp 10 juta), konsultasikan dengan LBH terdekat atau pengacara berlisensi."*
@@ -135,7 +142,7 @@ Dokumen PDF PRD asli memiliki beberapa perbedaan angka antar-bab. Seluruh AI age
 
 ## 7. Keamanan & Kontrak Kualitas Kode
 
-- **Rahasia & Env:** `GROQ_API_KEY` hanya boleh dibaca lewat `process.env.GROQ_API_KEY` di server. Pastikan `.env.local` terdaftar di `.gitignore`. Jangan pernah menaruh API key di kode client (`NEXT_PUBLIC_*` dilarang untuk key rahasia).
+- **Rahasia & Env:** `GROQ_API_KEY` dan `GEMINI_API_KEY` hanya boleh dibaca lewat `process.env` di server. Pastikan `.env.local` terdaftar di `.gitignore`. Jangan pernah menaruh API key di kode client (`NEXT_PUBLIC_*` dilarang untuk key rahasia).
 - **Privasi Data:** Dilarang mencatat (*log*) isi cerita masalah atau nama/alamat surat user ke console produksi maupun layanan eksternal (tanpa PII di log).
 - **Kebersihan Kode Sebelum Selesai Tugas:**
   - Nol `lorem ipsum` atau teks dummy asal.

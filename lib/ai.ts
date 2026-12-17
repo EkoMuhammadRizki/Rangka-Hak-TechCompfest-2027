@@ -4,16 +4,21 @@ import {
   type DiagnoseResponse,
 } from "@/lib/schema";
 
-// Single place to swap the Groq model id. Keputusan tim 17 Des 2026:
-// pindah dari Gemini ke Groq karena alias "gemini-flash-latest"
-// menyentuh mode thinking dan latensinya naik ~27 detik — Groq LPU
-// jauh lebih cepat (~1 detik) dan cocok untuk tugas klasifikasi
-// singkat 5 slug + ringkasan tenang.
-// Catatan: akun Groq gratis Aldilah tidak punya akses ke Llama 3.3;
-// model aktif terbaik yang tersedia adalah openai/gpt-oss-120b (OpenAI
-// open-weight 120B parameter, ctx 131K) yang terbukti ~1 detik untuk
-// klasifikasi + ringkasan Bahasa Indonesia yang rapi.
+// Dua penyedia LLM, dipakai berurutan. Keputusan Eko 18 Des 2026.
+//
+// Groq jalan lebih dulu karena paling konsisten (~1,1 detik). Llama 3.3
+// yang diminta tim diperiksa langsung ke API dan TIDAK tersedia untuk
+// kunci ini (`model_not_found`); daftar model akun hanya memuat keluarga
+// gpt-oss, qwen, allam, dan whisper. Ganti nilai di bawah bila suatu saat
+// akunnya sudah punya akses Llama.
 export const MODEL_NAME = "openai/gpt-oss-120b";
+
+// Gemini jadi lapis kedua bila Groq gagal atau kehabisan kuota, sebelum
+// sistem menyerah ke pencocokan kata kunci. Varian "lite" generasi 3.1
+// dipilih karena terukur 1,5-5,7 detik, sedangkan "gemini-flash-latest"
+// yang dipakai PIC 2 dulu menyentuh mode thinking dan tembus 11 detik.
+export const MODEL_GEMINI = "gemini-3.1-flash-lite";
+const GEMINI_ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models";
 
 const MAX_CERITA_CHARS = 1500;
 // Dipakai sebagai batas bawaan klien. Batas per panggilan ditentukan
@@ -179,44 +184,107 @@ async function callOnce(
   return diagnoseResponseSchema.parse(parsed);
 }
 
+/**
+ * Memanggil Gemini lewat fetch biasa, bukan SDK. Disengaja: SDK Groq
+ * ternyata menyimpan `maxRetries: 2` yang diam-diam melipattigakan jumlah
+ * permintaan dan membuat anggaran waktu meleset sampai 30 detik di
+ * produksi. Dengan fetch, tenggatnya sepenuhnya di tangan kita.
+ */
+async function callGemini(
+  prompt: string,
+  timeoutMs: number
+): Promise<DiagnoseResponse> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key || key.trim().length === 0) {
+    throw new AIFallbackError("GEMINI_API_KEY tidak terkonfigurasi.");
+  }
+
+  const res = await fetch(`${GEMINI_ENDPOINT}/${MODEL_GEMINI}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    signal: AbortSignal.timeout(timeoutMs),
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        responseMimeType: "application/json",
+        temperature: 0.2,
+        maxOutputTokens: 1024,
+        // Tanpa ini Gemini masuk mode thinking dan latensinya berlipat.
+        thinkingConfig: { thinkingBudget: 0 },
+      },
+    }),
+  });
+
+  if (!res.ok) {
+    throw new AIFallbackError(`Gemini menjawab HTTP ${res.status}.`);
+  }
+
+  const data: unknown = await res.json();
+  const teks = bacaTeksGemini(data);
+  if (!teks) {
+    throw new AIFallbackError("Gemini mengembalikan konten kosong.");
+  }
+  const parsed: unknown = JSON.parse(teks);
+  return diagnoseResponseSchema.parse(parsed);
+}
+
+/** Menarik teks jawaban dari bentuk respons Gemini tanpa memakai `any`. */
+function bacaTeksGemini(data: unknown): string | null {
+  if (typeof data !== "object" || data === null) return null;
+  const { candidates } = data as { candidates?: unknown };
+  if (!Array.isArray(candidates) || candidates.length === 0) return null;
+  const isi = (candidates[0] as { content?: unknown }).content;
+  if (typeof isi !== "object" || isi === null) return null;
+  const { parts } = isi as { parts?: unknown };
+  if (!Array.isArray(parts) || parts.length === 0) return null;
+  const teks = (parts[0] as { text?: unknown }).text;
+  return typeof teks === "string" && teks.length > 0 ? teks : null;
+}
+
 export interface DiagnoseInput {
   cerita: string;
   jawabanKlarifikasi?: Record<string, string>;
 }
 
-export async function diagnose(
-  input: DiagnoseInput
-): Promise<DiagnoseResponse> {
+/** Hasil diagnosa beserta nama model yang benar-benar menjawabnya. */
+export interface DiagnoseHasil {
+  hasil: DiagnoseResponse;
+  model: string;
+}
+
+export async function diagnose(input: DiagnoseInput): Promise<DiagnoseHasil> {
   const cerita = sanitizeCerita(input.cerita);
   const jawaban = sanitizeKlarifikasi(input.jawabanKlarifikasi);
   const prompt = buildPrompt(cerita, jawaban);
 
   const tenggat = Date.now() + BATAS_WAKTU_LLM_MS;
+  const sisaWaktu = () => tenggat - Date.now();
 
-  let firstError: unknown;
-  try {
-    return await batasiWaktu(
-      callOnce(prompt, BATAS_WAKTU_LLM_MS),
-      BATAS_WAKTU_LLM_MS
-    );
-  } catch (err) {
-    firstError = err;
+  const penyedia: Array<{
+    model: string;
+    panggil: (p: string, ms: number) => Promise<DiagnoseResponse>;
+  }> = [
+    { model: MODEL_NAME, panggil: callOnce },
+    { model: MODEL_GEMINI, panggil: callGemini },
+  ];
+
+  const galat: unknown[] = [];
+  for (const { model, panggil } of penyedia) {
+    const sisa = sisaWaktu();
+    // Tenggat dibagi bersama, jadi penyedia kedua hanya dicoba kalau masih
+    // ada waktu yang masuk akal sebelum fungsi Vercel diputus.
+    if (sisa < SISA_MINIMAL_RETRY_MS) break;
+    try {
+      const hasil = await batasiWaktu(panggil(prompt, sisa), sisa);
+      return { hasil, model };
+    } catch (err) {
+      galat.push(err);
+    }
   }
 
-  // Lapis 2: retry once on parse/validation failure before giving up,
-  // hanya bila sisa waktu dari batas 8 detik masih cukup.
-  const sisa = tenggat - Date.now();
-  if (sisa < SISA_MINIMAL_RETRY_MS) {
-    throw new AIFallbackError("Groq melewati batas waktu 8 detik.", {
-      first: firstError,
-    });
-  }
-  try {
-    return await batasiWaktu(callOnce(prompt, sisa), sisa);
-  } catch (secondErr) {
-    throw new AIFallbackError(
-      "Gagal mendapat respons valid dari Groq setelah 2 percobaan.",
-      { first: firstError, second: secondErr }
-    );
-  }
+  throw new AIFallbackError(
+    "Groq dan Gemini sama-sama gagal memberi respons valid.",
+    { galat }
+  );
 }
