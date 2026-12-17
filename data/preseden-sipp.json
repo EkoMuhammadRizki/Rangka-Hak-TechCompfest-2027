@@ -365,6 +365,20 @@
       "ringkasan": "Penjual mengajukan keberatan atas putusan BPSK Kota Medan terhadap konsumen. Pengadilan menyatakan permohonan keberatan penjual tidak dapat diterima (NO) dan menghukum penjual membayar biaya perkara.",
       "dikurasiOleh": "Ihya",
       "tanggalKurasi": "2026-12-17"
+    },
+    {
+      "nomorPerkara": "3/Pdt.G/2021/PN Sgi",
+      "pengadilan": "PN Sigli",
+      "tahun": 2021,
+      "kasusId": "kerja-tak-dibayar",
+      "jenisPerkara": "Wanprestasi pembayaran jasa konstruksi",
+      "posisiWarga": "penggugat",
+      "hasil": "dikabulkan-sebagian",
+      "durasiHari": 142,
+      "urlSumber": "https://sipp.pn-sigli.go.id/show_detil/cEdmZTduNGphQ1VnbjVleTNuTTZUc3dUNGQrZU5hNDdVWDVNZnFqZkV1Y1pIMXdML0JFcHk1U013eERPVTc3bXAvRUU4TWE5Um81YnhBRmF2V2cwRWc9PQ==",
+      "ringkasan": "Penggugat menggugat Tergugat atas wanprestasi karena belum membayar sisa hasil pekerjaan konstruksi jembatan. Pengadilan mengabulkan sebagian gugatan dan menghukum Tergugat membayar sisa hasil pekerjaan sebesar Rp339.086.320,00.",
+      "dikurasiOleh": "Ihya",
+      "tanggalKurasi": "2026-12-17"
     }
   ]
 }
