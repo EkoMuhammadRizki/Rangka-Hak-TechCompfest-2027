@@ -253,6 +253,7 @@ export function HeroBerkas() {
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
             <Link
               href="/mulai"
+              data-tour="hero-mulai"
               className="group inline-flex h-12 items-center gap-2.5 rounded-md bg-accent px-6 font-sans text-base font-medium text-accent-on transition-[background-color,transform] duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas-base active:scale-[0.98]"
             >
               Ceritakan masalahku

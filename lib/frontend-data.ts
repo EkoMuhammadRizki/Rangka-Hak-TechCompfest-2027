@@ -601,6 +601,7 @@ export function fallbackDiagnoseClient(
       ringkasan:
         "Cerita yang kamu sampaikan belum mengarah spesifik pada satu dari 5 cakupan kasus harian Rangka Hak.",
       klarifikasi: [],
+      mesin: { jenis: "kata-kunci" },
       pesanLuarCakupan:
         "Saat ini Rangka Hak difokuskan secara ketat pada 5 masalah harian (sewa kos digusur, PHK sepihak, belanja online bermasalah, utang pribadi, dan kerja/freelance tak dibayar). Untuk masalah hukum di luar kelima topik tersebut atau kasus pidana berat, kami menyarankan kamu menghubungi LBH terdekat.",
     };
@@ -625,5 +626,6 @@ export function fallbackDiagnoseClient(
     confidence: computedConfidence,
     ringkasan: `${kasus.ringkasanDefault}${detailKlarifikasi}`,
     klarifikasi: computedConfidence >= 0.8 ? [] : kasus.klarifikasi,
+    mesin: { jenis: "kata-kunci" },
   };
 }

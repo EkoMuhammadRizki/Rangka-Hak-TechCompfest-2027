@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import {
+  diagnoseApiResponseSchema,
   diagnoseRequestSchema,
-  diagnoseResponseSchema,
 } from "@/lib/schema";
-import { AIFallbackError, diagnose } from "@/lib/ai";
+import { AIFallbackError, MODEL_NAME, diagnose } from "@/lib/ai";
 import { fallbackDiagnose } from "@/lib/rag";
 
 export const runtime = "nodejs";
@@ -37,7 +37,10 @@ export async function POST(req: Request) {
   // Layer 1 + 2: Gemini call (ai.diagnose does prompt + retry 1x internally).
   try {
     const result = await diagnose({ cerita, jawabanKlarifikasi });
-    const validated = diagnoseResponseSchema.parse(result);
+    const validated = diagnoseApiResponseSchema.parse({
+      ...result,
+      mesin: { jenis: "model-ai", nama: MODEL_NAME },
+    });
     return NextResponse.json(validated, { status: 200 });
   } catch (err) {
     if (!(err instanceof AIFallbackError)) {
@@ -52,7 +55,10 @@ export async function POST(req: Request) {
   // Layer 3: deterministic keyword-match fallback, so demo always runs.
   try {
     const fallback = await fallbackDiagnose(cerita, jawabanKlarifikasi);
-    const validated = diagnoseResponseSchema.parse(fallback);
+    const validated = diagnoseApiResponseSchema.parse({
+      ...fallback,
+      mesin: { jenis: "kata-kunci" },
+    });
     return NextResponse.json(validated, {
       status: 200,
       headers: { "X-Diagnose-Source": "fallback" },

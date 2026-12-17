@@ -154,6 +154,20 @@ export const diagnoseResponseSchema = z.object({
   pesanLuarCakupan: z.string().optional(),
 });
 
+/**
+ * Dilampirkan route, bukan dihasilkan model, supaya UI bisa menyebut apa yang
+ * sebenarnya membaca cerita pengguna.
+ */
+export const mesinDiagnosaSchema = z.object({
+  jenis: z.enum(["model-ai", "kata-kunci", "tidak-diketahui"]),
+  nama: z.string().min(1).optional(),
+});
+
+/** Bentuk yang dikirim ke browser: hasil diagnosa plus asal jawabannya. */
+export const diagnoseApiResponseSchema = diagnoseResponseSchema.extend({
+  mesin: mesinDiagnosaSchema,
+});
+
 export const suratGenerateRequestSchema = z.object({
   kasusId: kasusSlugEnum,
   suratId: suratSlugEnum,
@@ -284,6 +298,7 @@ export type KasusDetailData = z.infer<typeof kasusDetailSchema>;
 export type SuratTemplateData = z.infer<typeof suratTemplateConfigSchema>;
 export type DiagnoseRequest = z.infer<typeof diagnoseRequestSchema>;
 export type DiagnoseResponse = z.infer<typeof diagnoseResponseSchema>;
+export type DiagnoseApiResponse = z.infer<typeof diagnoseApiResponseSchema>;
 export type SuratGenerateRequest = z.infer<typeof suratGenerateRequestSchema>;
 export type PersonaContohData = z.infer<typeof personaContohSchema>;
 export type DaruratFileData = z.infer<typeof daruratFileSchema>;

@@ -269,7 +269,10 @@ export function FormSurat({ kasus, template }: FormSuratProps) {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div
+        data-tour="surat-studio"
+        className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14"
+      >
         <form
           onSubmit={handleDownloadPdf}
           noValidate

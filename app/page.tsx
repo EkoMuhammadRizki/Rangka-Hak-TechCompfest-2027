@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { HeroBerkas } from "@/components/landing/HeroBerkas";
-import { AngkaRiset } from "@/components/landing/AngkaRiset";
+import { HeroThemis } from "@/components/landing/HeroThemis";
+import { TujuanMasalah } from "@/components/landing/TujuanMasalah";
+import { FiturUtama } from "@/components/landing/FiturUtama";
 import { IndeksKasus } from "@/components/landing/IndeksKasus";
 import { AlurSurat } from "@/components/landing/AlurSurat";
 import { LatarPeta } from "@/components/LatarPeta";
@@ -10,8 +11,9 @@ import { Disclaimer } from "@/components/Disclaimer";
 export default function LandingPage() {
   return (
     <>
-      <HeroBerkas />
-      <AngkaRiset />
+      <HeroThemis />
+      <TujuanMasalah />
+      <FiturUtama />
       <IndeksKasus />
       <AlurSurat />
 

@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MotionProvider } from "@/components/MotionProvider";
 import { SplashScreen } from "@/components/SplashScreen";
+import { TourProvider } from "@/components/TourProvider";
 import "./tema.css";
 import "./globals.css";
 
@@ -24,9 +25,11 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col bg-canvas-base font-sans text-ink-primary antialiased">
         <SplashScreen />
         <MotionProvider>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
+          <TourProvider>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </TourProvider>
         </MotionProvider>
       </body>
     </html>

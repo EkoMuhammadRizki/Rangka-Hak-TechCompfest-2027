@@ -8,6 +8,7 @@ import { KASUS_DATA, KASUS_LIST, SURAT_TEMPLATES } from "@/lib/frontend-data";
 import { jalurMenuju } from "@/lib/rute";
 import { ringkasPreseden } from "@/lib/preseden";
 import { loadSession } from "@/lib/session";
+import { LabelMesin } from "@/components/LabelMesin";
 import type {
   DasarHukumItem,
   KasusDetail,
@@ -242,6 +243,9 @@ export default function KasusDetailPage() {
               <p className="max-w-[52ch] font-sans text-base leading-relaxed text-ink-secondary">
                 {sesiUser ? sesiUser.ringkasan : kasus.ringkasanDefault}
               </p>
+              {sesiUser?.mesin && (
+                <LabelMesin mesin={sesiUser.mesin} className="mt-3" />
+              )}
               {jawaban.length > 0 && (
                 <p className="mt-2 font-sans text-sm leading-relaxed text-ink-muted">
                   Jawabanmu: {jawaban.join(". ")}
@@ -260,6 +264,7 @@ export default function KasusDetailPage() {
 
       <section
         aria-label="Peta hak"
+        data-tour="peta-kanvas"
         className={cn(
           "border-t border-line-subtle lg:grid lg:h-[min(720px,calc(100svh-64px))] lg:min-h-[560px] lg:grid-cols-[minmax(0,1fr)_420px]",
           `tema-${activeSlug}`

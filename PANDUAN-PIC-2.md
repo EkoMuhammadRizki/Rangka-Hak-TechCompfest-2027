@@ -29,7 +29,9 @@ Semua tipe ada di `lib/types.ts`.
 ### `POST /api/diagnose`
 
 - Request: `{ cerita, jawabanKlarifikasi? }`
-- Response: `DiagnoseResponsePayload`, yaitu `{ kategori, confidence, ringkasan, klarifikasi, pesanLuarCakupan? }`
+- Response: `DiagnoseResponsePayload`, yaitu `{ kategori, confidence, ringkasan, klarifikasi, mesin, pesanLuarCakupan? }`
+- **`mesin` wajib diisi dan harus jujur.** Nilainya `"gemini-1.5-flash"` hanya kalau model benar-benar yang memutuskan kategori, dan `"kata-kunci"` kalau route jatuh ke fallback deterministik (kuota habis, API down, atau output gagal validasi Zod). UI menampilkannya ke pengguna lewat `components/LabelMesin.tsx`. Kalau field ini tidak ada, UI menulis "Sumber tidak tercatat".
+- Kalau model yang dipakai bukan Gemini 1.5 Flash, tambahkan nilainya di `MesinDiagnosa` (`lib/types.ts`) dan teksnya di `lib/mesin.ts`, jangan memakai label yang salah.
 - UI langsung membuka peta bila `kategori` bukan `"lain"`, `confidence >= 0.8`, dan `klarifikasi` kosong. Selain itu, UI menampilkan pertanyaan atau rujukan LBH.
 - UI memanggil endpoint ini lagi dengan `jawabanKlarifikasi` setelah pertanyaan dijawab.
 

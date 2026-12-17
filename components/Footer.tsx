@@ -36,6 +36,11 @@ export function Footer() {
             <p className="font-sans text-sm text-ink-muted">Rujukan</p>
             <ul className="mt-3 space-y-2.5 font-sans text-sm text-ink-secondary">
               <li>
+                <Link href="/panduan" className={linkClass}>
+                  Panduan &amp; Tour
+                </Link>
+              </li>
+              <li>
                 <Link href="/tentang" className={linkClass}>
                   Metodologi dan sumber
                 </Link>

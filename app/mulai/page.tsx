@@ -13,11 +13,17 @@ import {
 } from "@/lib/frontend-data";
 import { ringkasFakta, tandaiFakta, type JenisFakta } from "@/lib/fakta";
 import { saveSession } from "@/lib/session";
-import type { DiagnoseResponsePayload, KasusSlug } from "@/lib/types";
+import { bacaMesin } from "@/lib/mesin";
+import type {
+  DiagnoseResponsePayload,
+  KasusSlug,
+  MesinDiagnosa,
+} from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LatarPeta } from "@/components/LatarPeta";
 import { Disclaimer } from "@/components/Disclaimer";
+import { LabelMesin } from "@/components/LabelMesin";
 
 const MIN_CHARS = 10;
 const MAX_CHARS = 1500;
@@ -81,6 +87,8 @@ async function requestDiagnose(
             ? typed.klarifikasi
             : [],
           pesanLuarCakupan: typed.pesanLuarCakupan,
+          // Server yang menentukan. Kalau tidak disebut, jangan menebak Gemini.
+          mesin: bacaMesin(typed.mesin) ?? { jenis: "tidak-diketahui" },
         };
       }
     }
@@ -164,7 +172,8 @@ function MulaiIntakeStudio() {
     kasusId: KasusSlug,
     ringkasan: string,
     confidence: number,
-    jawabanFinal: Record<string, string>
+    jawabanFinal: Record<string, string>,
+    mesin: MesinDiagnosa
   ) => {
     saveSession({
       kasusId,
@@ -173,6 +182,7 @@ function MulaiIntakeStudio() {
       confidence,
       jawabanKlarifikasi: jawabanFinal,
       updatedAt: new Date().toISOString(),
+      mesin,
     });
     router.push(`/kasus/${kasusId}`);
   };
@@ -202,7 +212,13 @@ function MulaiIntakeStudio() {
       hasil.confidence >= 0.8 &&
       hasil.klarifikasi.length === 0
     ) {
-      lanjutkanKePeta(hasil.kategori, hasil.ringkasan, hasil.confidence, {});
+      lanjutkanKePeta(
+        hasil.kategori,
+        hasil.ringkasan,
+        hasil.confidence,
+        {},
+        hasil.mesin
+      );
       return;
     }
 
@@ -232,7 +248,8 @@ function MulaiIntakeStudio() {
       targetSlug,
       diperkaya.ringkasan || hasilDiagnosa.ringkasan,
       Math.max(diperkaya.confidence, 0.88),
-      jawaban
+      jawaban,
+      diperkaya.mesin
     );
   };
 
@@ -287,7 +304,10 @@ function MulaiIntakeStudio() {
                 Kronologi masalahmu
               </label>
               {/* Lapisan stabilo menentukan tinggi kertas, textarea menumpang di atasnya. */}
-              <div className="kertas relative min-h-[340px] rounded-sm border border-paper-line focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4 focus-within:outline-accent sm:min-h-[400px]">
+              <div
+                data-tour="mulai-cerita"
+                className="kertas relative min-h-[340px] rounded-sm border border-paper-line focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-4 focus-within:outline-accent sm:min-h-[400px]"
+              >
                 <div
                   aria-hidden="true"
                   className={cn(metrikTeks, "text-transparent")}
@@ -363,6 +383,7 @@ function MulaiIntakeStudio() {
                 <Button
                   type="submit"
                   size="lg"
+                  data-tour="mulai-submit"
                   disabled={isLoading}
                   className="group"
                 >
@@ -404,6 +425,11 @@ function MulaiIntakeStudio() {
                   transition={{ duration: 0.34, ease: EASE_OUT }}
                   className="mt-14 scroll-mt-20 border-t border-line pt-10"
                 >
+                  <LabelMesin
+                    mesin={hasilDiagnosa.mesin}
+                    varian="penuh"
+                    className="mb-8"
+                  />
                   {hasilDiagnosa.kategori === "lain" ? (
                     <>
                       <h2 className="max-w-[22ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-4xl">
@@ -501,7 +527,8 @@ function MulaiIntakeStudio() {
                               hasilDiagnosa.kategori as KasusSlug,
                               hasilDiagnosa.ringkasan,
                               hasilDiagnosa.confidence,
-                              jawaban
+                              jawaban,
+                              hasilDiagnosa.mesin
                             )
                           }
                           className="min-h-[44px] font-sans text-[15px] text-ink-secondary underline decoration-line underline-offset-4 hover:text-ink-primary"

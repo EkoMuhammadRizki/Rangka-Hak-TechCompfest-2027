@@ -104,12 +104,26 @@ export interface DiagnoseRequestPayload {
   jawabanKlarifikasi?: Record<string, string>;
 }
 
+/**
+ * Asal jawaban yang ditampilkan ke pengguna, supaya kami jujur soal apa yang
+ * membaca ceritanya. Ditampilkan di `/mulai` dan `/kasus/[id]`.
+ *
+ * `nama` diisi server dengan id model yang benar-benar dipakai (misal
+ * "gemini-flash-latest"), bukan nilai yang ditebak UI.
+ */
+export interface MesinDiagnosa {
+  jenis: "model-ai" | "kata-kunci" | "tidak-diketahui";
+  nama?: string;
+}
+
 export interface DiagnoseResponsePayload {
   kategori: KasusSlug | "lain";
   confidence: number;
   ringkasan: string;
   klarifikasi: PertanyaanKlarifikasi[];
   pesanLuarCakupan?: string;
+  /** Wajib diisi server. Kalau endpoint belum ada, UI mengisinya "kata-kunci". */
+  mesin: MesinDiagnosa;
 }
 
 export interface RangkaHakSession {
@@ -119,6 +133,7 @@ export interface RangkaHakSession {
   confidence: number;
   jawabanKlarifikasi: Record<string, string>;
   updatedAt: string;
+  mesin?: MesinDiagnosa;
 }
 
 export interface SituasiDarurat {

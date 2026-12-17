@@ -31,11 +31,11 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 - [x] **Langkah 1 — Pasang `DESIGN.md` (`PIC 1`):** Selesai dipasang & dikustomisasi di `DESIGN.md`.
 - [x] **Langkah 2 — Scaffold Next.js 14 & Seluruh Halaman UI (`PIC 1`):** Selesai (`next@14.2.35`, Tailwind tokens, React Flow `PetaHak`, `NodeDetail`, `FormSurat` Live Preview A4, `EmergencyButton`, `Disclaimer`, lulus `21st check` + `unslop` + `next build`).
-- [x] **Langkah 3 — Backend AI, RAG & PDF Server Engine (`PIC 2 — Aldilah`):** Selesai di branch `PIC-2` (16 Des 2026).
+- [x] **Langkah 3 — Backend AI, RAG & PDF Server Engine (`PIC 2 — Aldilah`):** Selesai & sudah ter-merge ke `main` (17 Des 2026).
   - Instal `@google/generative-ai`, `zod`, dan `@react-pdf/renderer` (atau `pdf-lib`).
   - Bangun `lib/schema.ts`, `lib/ai.ts`, `lib/rag.ts`, `lib/decision-tree.ts`, dan `lib/pdf.ts`.
   - Bangun 3 API Routes sesuai kontrak di `Jobdesk.md` Bagian 3: `POST /api/diagnose`, `GET /api/kasus/[id]`, dan `POST /api/surat/[id]/generate` (binary `application/pdf`), ditambah middleware rate-limit `10 req/menit/IP`.
-- [~] **Langkah 4 — File JSON Hukum Statis, Seed SIPP MA & DevOps (`PIC 3 — Ihya` & `PIC 2`):** Selesai di branch `PIC-3` (16 Des 2026): 3 kasus PIC 3, `darurat.json`, 12 putusan kurasi (hutang-teman 10/10), CI, survei 44 responden. Sisa: Vercel (Eko), video, submit. Lihat entri log teratas.
+- [~] **Langkah 4 — File JSON Hukum Statis, Seed SIPP MA & DevOps (`PIC 3 — Ihya` & `PIC 2`):** Selesai & sudah ter-merge ke `main` lokal (17 Des 2026): 3 kasus PIC 3, `darurat.json`, 12 putusan kurasi (hutang-teman 10/10), CI, survei 44 responden. Sisa: push `main` ke GitHub, deploy Vercel (Eko), video, submit. Lihat entri log teratas.
   - Ekstrak & perkaya data kurasi ke folder `data/kasus/*.json` (5 kasus), `data/surat/*.json` (5 surat), `data/preseden-sipp.json` (30–50 putusan SIPP MA), `data/darurat.json`, dan `data/sample-personas.json`.
   - Git dan GitHub sudah siap. Sisanya: hubungkan Vercel auto-deploy, rekap hasil survei 30 responden, dan produksi video demo 3.5 menit.
 
@@ -62,6 +62,149 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 ---
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
+
+### [Kamis, 17 Desember 2026 — 11:20 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
+**Judul Sesi:** Label transparansi "Dibaca oleh" pada hasil diagnosa
+
+1. **Konteks & Permintaan User:**
+   - Eko menanyakan apa sebenarnya yang bekerja saat pengguna menekan "Petakan hakku", lalu meminta agar sumber jawaban itu ditampilkan terbuka kepada pengguna.
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Dibuat:** `lib/mesin.ts` (teks label dan validasi nilai dari server), `components/LabelMesin.tsx` (varian `ringkas` dan `penuh`).
+   - **Diubah:** `lib/types.ts` (tipe `MesinDiagnosa`, field `mesin` di `DiagnoseResponsePayload` dan `RangkaHakSession`), `lib/schema.ts` (`mesinDiagnosaSchema` dan `diagnoseApiResponseSchema`), `app/api/diagnose/route.ts` (melampirkan `mesin` di jalur Gemini dan jalur fallback), `lib/frontend-data.ts`, `app/mulai/page.tsx`, `app/kasus/[id]/page.tsx`, `PANDUAN-PIC-2.md`.
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - `mesin` berbentuk `{ jenis, nama }`, bukan daftar id model tetap, supaya nama model datang dari server. Alasannya `lib/ai.ts` memakai `gemini-flash-latest`, bukan `gemini-1.5-flash` seperti di `AGENTS.md`.
+   - UI tidak pernah menebak. Kalau server menjawab tanpa field `mesin`, label berbunyi "Sumber tidak tercatat".
+   - Skema lama `diagnoseResponseSchema` tidak diubah supaya validasi output LLM di `lib/ai.ts` tidak ikut terpengaruh.
+4. **Status & Verifikasi:**
+   - `tsc --noEmit` dan `next build` lolos. Dicek di browser: tanpa `GEMINI_API_KEY`, API menjawab `"mesin":{"jenis":"kata-kunci"}` dan label berbunyi "Dibaca oleh Pencocokan kata kunci" di `/mulai` dan `/kasus/[id]`.
+   - **Jalur Gemini belum diuji** karena tidak ada `GEMINI_API_KEY` di mesin ini. PIC 2 perlu memastikan labelnya menyebut nama model yang benar.
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - PIC 2: uji jalur Gemini, dan samakan `AGENTS.md` bagian 3 dengan model yang benar-benar dipakai.
+
+---
+
+### [Kamis, 17 Desember 2026 — 21:10 WIB] — Google Antigravity (Gemini 4 Carbon) — [PIC 1: Eko]
+**Judul Sesi:** Perbaikan Badge Pin `03 Surat resmi A4` Lurus Satu Baris & Penyelarasan Rute Masuk Tab `Beranda` (`/`)
+
+1. **Konteks & Permintaan User:**
+   - Memperbaiki teks badge `03 Surat resmi A4` pada patung Themis yang terlipat vertikal karena posisi `left: 91%` dekat tepi kanan kanvas, serta memastikan saat masuk sistem dan selesai tour pengguna berada langsung di tab `Beranda` (`/`).
+
+2. **Rincian Apa Saja yang Diubah:**
+   - `components/landing/HeroThemis.tsx` — menambahkan `w-max whitespace-nowrap leading-none` pada seluruh badge pin `01–03` dan anchor masuk `-translate-x-[88%]` pada Pin `03 Surat resmi A4` sehingga teks rata lurus 1 baris di dalam panggung.
+   - `components/Navbar.tsx` — memperjelas tampilan tab aktif `Beranda` pada root `/`.
+   - `components/TourProvider.tsx` — mengarahkan rute kembali ke `/` (`Beranda`) ketika pengguna menekan tombol `Selesai` di akhir tour agar tidak tertinggal di `/mulai` atau `/surat/...`.
+   - `next.config.mjs` — menambahkan redirect `/beranda` → `/`.
+
+3. **Status & Verifikasi:**
+   - `npm run typecheck` & `npm run lint` — **LULUS (0 error, 0 warning)**. Belum di-commit / belum di-push sesuai protokol.
+
+4. **Tugas Lanjutan:**
+   - Uji di `http://localhost:3000/`, lalu commit & `git push origin main` serta deploy Vercel.
+
+### [Kamis, 17 Desember 2026 — 21:04 WIB] — Google Antigravity (Gemini 4 Carbon) — [PIC 1: Eko]
+**Judul Sesi:** Penambahan Tab `Beranda`, Hero Interaktif & Animatif `Lady_Justice.png` (Themis), serta Section Tujuan, Masalah & 5 Fitur Utama
+
+1. **Konteks & Permintaan User:**
+   - Menambahkan tab **`Beranda`** (`/`) di posisi paling kiri Navbar agar saat pengguna pertama kali masuk tidak langsung mengarah ke tab `Ceritakan masalah`.
+   - Menyusun halaman `Beranda` agar menyampaikan secara utuh: (a) apa sistem Rangka Hak yang dibuat, (b) tujuan dan masalah akses hukum yang diselesaikan, serta (c) fitur-fitur utama yang ditawarkan.
+   - Menggunakan aset `app/Lady_Justice.png` (patung pualam & timbangan emas berlatar transparan hasil generate Google Flow) pada Hero section dengan interaksi dan animasi yang hidup, tidak kaku, dan selaras dengan `DESIGN.md` v3 + `unslop`.
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Diubah — `components/Navbar.tsx`:** Menambahkan item `Beranda` (`href: "/"`) di urutan pertama `NAV_LINKS` dengan pencocokan aktif eksak `pathname === "/"`.
+   - **Dibuat — `components/landing/HeroThemis.tsx`:**
+     - Menampilkan penjelasan identitas sistem Rangka Hak, headline dinamis (*vertical mask roll*), tombol `Ceritakan masalahku` (`data-tour="hero-mulai"`), `Mulai tour`, dan `Mode Darurat`.
+     - Pemilih 5 kasus interaktif yang mengubah blok warna latar Hero (`tema-alih`) secara mulus di belakang patung transparan `app/Lady_Justice.png` (dimuat lewat `next/image` `priority`).
+     - Panggung Themis interaktif: *pointer parallax* berlapis (`useMotionValue` + `useSpring`), busur kompas navigasi hukum SVG yang berotasi halus, **3 titik pin interaktif** terkunci presisi pada kanvas 3:4 patung (**01 Timbangan pasal**, **02 Akses setara**, **03 Surat resmi A4**), serta **Kartu Berkas Kertas Hidup (`kertas`)** berstabilo amber yang merespons `5 kasus × 3 pin`.
+   - **Dibuat — `components/landing/TujuanMasalah.tsx`:** Menggabungkan scroll-reveal statistik riset (80% BPHN, Rp 500rb–2jt biaya advokat, 68% survei 44 responden tim) dengan penjelasan misi SDG 16.3 dan akordeon interaktif 4 masalah akses keadilan beserta solusi Rangka Hak.
+   - **Dibuat — `components/landing/FiturUtama.tsx`:** Showcase interaktif 5 fitur inti (Diagnosis Cerita Berstabilo, Peta Hak Visual & Pasal, Generator 5 Surat PDF A4, Simulator Hasil Arsip SIPP MA, Mode Darurat 60 Detik) dengan pratinjau langsung yang bisa diklik (sorot kolom surat A4, centang langkah darurat, dll.).
+   - **Diubah — `app/page.tsx`:** Merangkai `HeroThemis`, `TujuanMasalah`, `FiturUtama`, `IndeksKasus`, `AlurSurat`, dan CTA penutup + `<Disclaimer />`.
+
+3. **Status & Verifikasi:**
+   - `npm run typecheck` (`tsc --noEmit`), `npm run lint`, `npm run verify:data`, dan `npm run build` — **LULUS (9/9 route, 0 error, 0 warning)**.
+   - Status Git: Belum di-commit / belum di-push sesuai protokol.
+
+4. **Tugas Lanjutan:**
+   - Tinjau interaksi panggung Themis dan 5 fitur di browser (`http://localhost:3000`), lalu commit & `git push origin main` serta sambungkan ke Vercel.
+
+### [Kamis, 17 Desember 2026 — 20:23 WIB] — Google Antigravity (Gemini 4 Neon) — [PIC 1: Eko]
+**Judul Sesi:** Perbaikan Auto-Trigger Pop-up Panduan Singkat saat Masuk Website & Penghapusan Tombol "Lihat pop-up ringkas"
+
+1. **Konteks & Permintaan User:**
+   - Eko menegaskan pop-up panduan singkat tidak perlu tombol khusus di halaman `/panduan`, melainkan muncul otomatis saat pengguna memasuki website.
+
+2. **Rincian Apa Saja yang Diubah:**
+   - `app/panduan/page.tsx` & `components/TourProvider.tsx`:
+     - Menghapus tombol `"Lihat pop-up ringkas"` (`TombolPopupRingkas`) sehingga header `/panduan` hanya menampilkan 1 tombol aksi utama (`Mulai tour interaktif`).
+     - Memperbaiki bug *React 18 Strict Mode* pada `useEffect` di `TourProvider.tsx` (sebelumnya `autoCheckedRef` di-set sebelum `setTimeout` sehingga cleanup Strict Mode di `npm run dev` membatalkan pop-up otomatis).
+     - Memindahkan status keterbacaan pop-up ke `sessionStorage['rangka-hak:tour-v1']` (selaras dengan `SplashScreen`) agar pop-up panduan singkat selalu tampil otomatis setiap kali pengguna baru masuk di sesi/tab baru pasca-splash, tanpa mengganggu navigasi di dalam sesi yang sama dan tetap melewati `/darurat`.
+
+3. **Status & Verifikasi:**
+   - `npm run typecheck`, `npm run lint`, dan `npm run build` — **LULUS (0 error, 0 warning)**.
+   - Status Git: Belum di-commit / belum di-push sesuai protokol.
+
+4. **Tugas Lanjutan:**
+   - Buka website di tab baru saat `npm run dev` untuk melihat pop-up masuk + jalankan tur 6 langkah, lalu commit & `git push origin main`.
+
+### [Kamis, 17 Desember 2026 — 20:11 WIB] — Google Antigravity (Gemini 4 Neon) — [PIC 1: Eko]
+**Judul Sesi:** Implementasi Tab & Halaman `Panduan & Tour` (`/panduan`), Pop-up Panduan Singkat saat Masuk, dan Spotlight Guided Tour Lintas Halaman (6 Langkah)
+
+1. **Konteks & Permintaan User:**
+   - Eko meminta tambahan tab **Panduan Penggunaan & Tour** yang menjelaskan cara kerja sistem Rangka Hak secara jelas, pop-up panduan singkat ketika memasuki sistem lengkap dengan tombol **Mulai tour**, serta arahan spotlight langkah demi langkah lintas halaman hingga proses selesai (mengadaptasi pola referensi spotlight popover ke sistem desain `DESIGN.md` v3).
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Dibuat — `lib/tour.ts`:** Definisi 6 pemberhentian tur end-to-end (`Beranda` → `Lembar Cerita /mulai` → `Tombol Analisis /mulai` → `Kanvas Peta Hak /kasus/kos-gusur` → `Studio Surat A4 /surat/kos-gusur/somasi` → `Mode Darurat di Navbar`) beserta key `localStorage['rangka-hak:tour-v1']`.
+   - **Dibuat — `components/TourProvider.tsx`:**
+     - **Pop-up Panduan Singkat:** Muncul otomatis sekali saat kunjungan pertama setelah `SplashScreen` selesai (melewati `/darurat` dan `/panduan`), memuat ringkasan 3 tahap serta tombol **Mulai tour**, **Baca panduan**, dan **Nanti saja**.
+     - **Spotlight Guided Tour:** Menggunakan SVG `<mask>` untuk menyorot tepat elemen target, bingkai aksen amber, kartu popover `tema-krem` dengan panah penunjuk terarah, pita konteks warna kasus + `LatarPeta`, indikator `1 dari 6` (`tabular-nums`), tombol `Kembali`/`Lanjut`/`Selesai`/`Lewati`, auto-scroll + clamp aman di layar desktop maupun `375px`, serta navigasi keyboard (`ArrowLeft`, `ArrowRight`, `Escape`).
+     - Mengekspor `useTour`, `TombolMulaiTour`, dan `TombolPopupRingkas`.
+   - **Dibuat — `components/PanduanTabs.tsx` & `app/panduan/page.tsx`:** Halaman `/panduan` dengan header `tema-krem` + `LatarPeta`, dua tab bergaris bawah aksen (**Panduan penggunaan** 4 tahap lengkap + prinsip sistem, dan **Tour interaktif** 6 langkah dengan tombol mulai dari langkah mana pun), serta `<Disclaimer />`.
+   - **Diubah — `app/layout.tsx`, `components/Navbar.tsx`, `components/Footer.tsx`:** Memasang `<TourProvider>` di root layout, menambahkan tab **`Panduan & Tour`** (`/panduan`) di Navbar (breakpoint desktop diubah ke `lg` agar 5 link tetap lega di tablet) dan Footer, serta menandai `data-tour="nav-darurat"`.
+   - **Diubah — `components/landing/HeroBerkas.tsx`, `app/mulai/page.tsx`, `app/kasus/[id]/page.tsx`, `components/FormSurat.tsx`:** Menambahkan atribut `data-tour` non-intrusif untuk target spotlight tiap langkah.
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - Pola spotlight popover dari referensi user diadaptasi penuh ke token `DESIGN.md` v3 (`tema-krem`, blok warna kasus, `Playfair Display` + `Inter`, hairline border `1px`) tanpa warna hex mentah, tanpa biru/ungu generik, tanpa glow/gradient, tanpa emoji, dan tanpa animasi properti layout (audit `unslop`).
+   - Pop-up masuk tidak pernah mengganggu halaman `/darurat` agar pertolongan pertama 60 detik tetap langsung terbaca.
+   - Menggunakan `localStorage['rangka-hak:tour-v1']` di sisi client saja (tetap patuh *Scope Freeze* tanpa backend auth/DB).
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck` (`tsc --noEmit`) — **LULUS (0 error, 0 tipe `any`)**.
+   - `npm run lint` (`next lint`) — **LULUS (0 warning/error)**.
+   - `npm run verify:data` — **LULUS (seluruh 13 file JSON valid)**.
+   - `npm run build` (`next build`) — **LULUS (9/9 halaman termasuk `/panduan` berhasil terbangun)**.
+   - Status Git: Belum di-commit / belum di-push sesuai protokol.
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - Tes interaktif pop-up masuk, tur 6 langkah, dan halaman `/panduan` secara langsung lewat `npm run dev` (untuk memicu ulang pop-up masuk cukup klik *"Lihat pop-up ringkas"* di `/panduan` atau hapus key `rangka-hak:tour-v1` di DevTools).
+   - Commit perubahan & `git push origin main` atas instruksi Eko, lalu lanjut deploy Vercel + `GEMINI_API_KEY`.
+
+### [Kamis, 17 Desember 2026 — 18:14 WIB] — Google Antigravity (Gemini 4 Carbon) — [PIC 1: Eko]
+**Judul Sesi:** Review Lintas Branch & Integrasi Merge `origin/PIC-2` + `origin/PIC-3` ke Branch `main`
+
+1. **Konteks & Permintaan User:**
+   - Eko meminta review lengkap perubahan dari branch `origin/PIC-2` (Aldilah) dan `origin/PIC-3` (Ihya) sebelum digabung, lalu mengeksekusi merge ketiga branch (`main`, `PIC-2`, dan `PIC-3`) ke dalam branch `main`.
+
+2. **Rincian Apa Saja yang Digabung / Diperbarui:**
+   - **Fast-Forward Merge ke `main` (`2deb817` → `45c5fc8` → `5c02acd`, total +6 commit tanpa konflik):**
+     - Dari `origin/PIC-2` (`45c5fc8`): `app/api/diagnose/route.ts`, `app/api/kasus/[id]/route.ts`, `app/api/surat/[suratId]/generate/route.ts`, `middleware.ts` (rate-limit 10 req/menit/IP), `lib/ai.ts` (`gemini-flash-latest`), `lib/rag.ts`, `lib/pdf.tsx`, `lib/schema.ts`, `lib/data-fs.ts`, ekstraksi `data/kasus/*.json`, `data/surat/*.json`, `data/sample-personas.json`, serta script bootstrap & verifikasi data.
+     - Dari `origin/PIC-3` (`5200883`..`5c02acd`): peninjauan hukum `data/kasus/{kos-gusur,order-online,hutang-teman}.json`, `data/darurat.json` (KUHAP baru UU 20/2025), `data/preseden-sipp.json` (12 putusan kurasi MA: `hutang-teman` 10/10 aktif di simulator, `kos-gusur` 2/10), `lib/preseden.ts`, penyatuan sumber data di `lib/frontend-data.ts`, pembaruan angka survei 44 responden di `components/landing/AngkaRiset.tsx`, penulisan ulang `app/tentang/page.tsx`, `.github/workflows/ci.yml`, dan dokumen kerja di `docs/pic3/*`.
+   - **Diperbarui — `HandsoffAi.md` & `.ai/HANDOFF.md`:** Mencatat log integrasi merge 3 branch beserta status verifikasi build terpadu.
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - Melakukan *fast-forward merge* berurutan (`git merge origin/PIC-2` lalu `git merge origin/PIC-3`) sehingga riwayat commit PIC 1, PIC 2, dan PIC 3 tetap bersih dan linear di `main`.
+   - Menjalankan `npm ci` agar instalasi dependency baru (`zod`, `@google/generative-ai`, `@react-pdf/renderer`) sinkron persis dengan `package-lock.json` tanpa mengubah lockfile.
+   - Sesuai protokol proyek, **tidak melakukan `git commit` atas log handoff maupun `git push` ke `origin/main`** sebelum diminta eksplisit oleh Eko.
+
+4. **Status & Verifikasi:**
+   - `npm ci` — **LULUS** (501 packages teraudit).
+   - `npm run typecheck` (`tsc --noEmit`) — **LULUS (0 error, 0 tipe `any`)**.
+   - `npm run verify:data` — **LULUS** (seluruh 13 file JSON kasus, surat, persona, darurat, dan preseden valid).
+   - `npm run build` (`next build` Next.js 14.2.35) — **LULUS** (seluruh halaman statis/dinamis + 3 API routes + Middleware 26.7 kB terbangun bersih).
+   - Status Git: Branch lokal `main` berada di `5c02acd` (`ahead 6` dari `origin/main`), dengan perubahan log belum di-commit di `HandsoffAi.md`.
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - Commit pembaruan `HandsoffAi.md` (opsional) dan `git push origin main` atas instruksi Eko.
+   - Hubungkan repo `main` ke Vercel + tambahkan environment variable `GEMINI_API_KEY` (lihat panduan di `docs/pic3/deploy-vercel.md`).
+   - Lakukan QA akhir lintas perangkat di URL Vercel, rekam video demo 3.5 menit (`docs/pic3/naskah-video.md`), dan submit karya (`docs/pic3/checklist-submit.md`).
 
 ### [Rabu, 16 Desember 2026] — Claude Code (Opus 5.5) — [PIC 3: Ihya]
 **Judul Sesi:** Rekap seluruh pekerjaan PIC 3 + angka survei dipasang di landing
