@@ -42,3 +42,5 @@ Survei*.csv
 
 # Local handoff mirror (protokol mesin lokal) — catatan resmi ada di HandsoffAi.md
 .ai/
+.vercel
+.env*

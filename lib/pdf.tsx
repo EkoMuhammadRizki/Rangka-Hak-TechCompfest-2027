@@ -8,6 +8,11 @@ import {
   View,
   renderToBuffer,
 } from "@react-pdf/renderer";
+import { registerStdFonts } from "pdfkit";
+import TimesRoman from "pdfkit/standard-fonts/TimesRoman";
+import TimesBold from "pdfkit/standard-fonts/TimesBold";
+import TimesItalic from "pdfkit/standard-fonts/TimesItalic";
+import TimesBoldItalic from "pdfkit/standard-fonts/TimesBoldItalic";
 import type { KasusDetailData, SuratTemplateData } from "@/lib/schema";
 
 // @react-pdf/renderer ships four PostScript standard fonts out of the box.
@@ -123,9 +128,12 @@ const styles = StyleSheet.create({
   },
 });
 
-// Try to pre-register fonts defensively. @react-pdf/renderer has the
-// PostScript built-ins registered by default, so this is a no-op; it
-// stays here as a hook if the team wants to embed a TTF later.
+// pdfkit biasanya membaca metrik font standar dari direktori paketnya
+// sendiri. Di fungsi serverless Vercel direktori itu tidak ikut terkirim,
+// sehingga render gagal dengan "Cannot load the standard font". Mendaftarkan
+// metriknya secara eksplisit membuat PDF tetap jadi di lokal maupun produksi.
+registerStdFonts(TimesRoman, TimesBold, TimesItalic, TimesBoldItalic);
+
 try {
   Font.registerHyphenationCallback((word: string) => [word]);
 } catch {
