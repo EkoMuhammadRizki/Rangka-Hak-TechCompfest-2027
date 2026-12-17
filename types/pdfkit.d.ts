@@ -36,3 +36,15 @@ declare module "pdfkit/standard-fonts/TimesBoldItalic" {
   const font: StandardFontData;
   export default font;
 }
+
+declare module "pdfkit/standard-fonts/Helvetica" {
+  import type { StandardFontData } from "pdfkit";
+  const font: StandardFontData;
+  export default font;
+}
+
+declare module "pdfkit/standard-fonts/HelveticaBold" {
+  import type { StandardFontData } from "pdfkit";
+  const font: StandardFontData;
+  export default font;
+}

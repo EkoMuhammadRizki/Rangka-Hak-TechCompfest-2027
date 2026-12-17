@@ -13,6 +13,8 @@ import TimesRoman from "pdfkit/standard-fonts/TimesRoman";
 import TimesBold from "pdfkit/standard-fonts/TimesBold";
 import TimesItalic from "pdfkit/standard-fonts/TimesItalic";
 import TimesBoldItalic from "pdfkit/standard-fonts/TimesBoldItalic";
+import Helvetica from "pdfkit/standard-fonts/Helvetica";
+import HelveticaBold from "pdfkit/standard-fonts/HelveticaBold";
 import type { KasusDetailData, SuratTemplateData } from "@/lib/schema";
 
 // @react-pdf/renderer ships four PostScript standard fonts out of the box.
@@ -132,7 +134,16 @@ const styles = StyleSheet.create({
 // sendiri. Di fungsi serverless Vercel direktori itu tidak ikut terkirim,
 // sehingga render gagal dengan "Cannot load the standard font". Mendaftarkan
 // metriknya secara eksplisit membuat PDF tetap jadi di lokal maupun produksi.
-registerStdFonts(TimesRoman, TimesBold, TimesItalic, TimesBoldItalic);
+// Helvetica ikut didaftarkan karena pdfkit memuatnya sebagai font bawaan
+// saat `new PDFDocument()`, sebelum gaya Times milik surat dipakai.
+registerStdFonts(
+  TimesRoman,
+  TimesBold,
+  TimesItalic,
+  TimesBoldItalic,
+  Helvetica,
+  HelveticaBold
+);
 
 try {
   Font.registerHyphenationCallback((word: string) => [word]);
