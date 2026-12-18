@@ -63,6 +63,42 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Jumat, 18 Desember 2026 — 07:05 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
+**Judul Sesi:** Integrasi 15 preseden baru dari PIC-3 (Ihya) + badge "Data nyata" / "Angka ilustrasi" di Simulator Hasil.
+
+1. **Konteks & Permintaan User:**
+   - Aldilah minta untuk tarik kerjaan Ihya (PIC-3) ke PIC-2, lanjutkan apa yang tersisa, push ke PIC-2, dan tinggalkan catatan handoff. Ihya pada sesi sebelumnya sudah: (a) membuat importer CSV `docs/pic3/impor-preseden.mjs`, (b) menambahkan 13 putusan baru lewat ekstensi browser (10 phk-sepihak + 3 order-online), (c) menambah 1 putusan kerja-tak-dibayar dari PN Sigli, (d) menulis status akhir "KURASI DIHENTIKAN (FINAL)".
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Cherry-pick 4 commit dari origin/PIC-3 → PIC-2:**
+     - `f188296 feat(preseden): 13 putusan baru, simulator PHK memakai data nyata`
+     - `eef23e7 feat(preseden): tambah 1 putusan order-online (PN Medan)`
+     - `add60be feat(preseden): putusan kerja-tak-dibayar pertama (PN Sigli, dari SIPP)`
+     - `574235b docs: status akhir kurasi preseden (27 putusan)` (hasil dari resolve konflik HandsoffAi.md dengan commit asli `3d4b875`).
+   - **Konflik yang di-resolve** — `HandsoffAi.md`: dua entri (entri 05:30 WIB Panduan Berjenjang milik Aldilah + entri "KURASI DIHENTIKAN (FINAL)" milik Ihya) dibiarkan berdampingan, tanpa menghapus log milik siapapun. `lib/schema.ts` auto-merge rapi: `sifatMasalahEnum` + `langkahDinamisSchema` dari PIC-2 koeksis dengan regex `urlSumber` yang lebih longgar (`pn-<kota>.go.id`) dari PIC-3.
+   - **Diubah — `components/SimulatorHasilCard.tsx`:** komponen baru `BadgeSumber` di atas heading simulator. Varian `kurasi` → `bg-accent text-accent-on` solid dengan ikon `BadgeCheck` + teks "Data nyata · N putusan SIPP". Varian `ilustrasi` → outlined `border-line bg-canvas-raised` dengan ikon `Info` + teks "Angka ilustrasi tim". Teks prefix "Ilustrasi: " di heading tetap dipertahankan sebagai cadangan verbal.
+   - **Tidak disentuh:** `lib/preseden.ts` (sumber + jumlahKurasi sudah mengalir ke SimulatorHasilCard via spread `{...simulasi}` di `app/kasus/[id]/page.tsx`).
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Badge pakai ikon lucide-react yang sudah di-import di komponen lain** (`BadgeCheck`, `Info`) — tidak nambah dependency, tidak perlu emoji. Sesuai aturan "no emoji di headline/label" di AGENTS.md Bab 5.
+   - **Teks badge pakai `tracking-wide uppercase` + font-xs** supaya sinyal kategori jelas di layar video (judul juri lihat dari kejauhan) tapi tidak mengambil hierarki visual dari heading serif utama.
+   - **Jumlah putusan dicetak di badge kurasi** (`N putusan SIPP`) — supaya penonton langsung bisa verify angka 10 bukan sekadar klaim "nyata". Untuk ilustrasi disengaja tidak menampilkan jumlah supaya tidak membuat "1/10" atau "4/10" terkesan proporsi kemenangan.
+   - **Konflik git di-resolve manual dengan `Edit`** (bukan `--theirs` / `--ours`) supaya kedua riwayat tersimpan utuh — sesuai Bab 8 AGENTS.md "Jangan menghapus riwayat log milik sesi/agent sebelumnya".
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck` LULUS; `npm run build` LULUS. Ukuran bundle `/kasus/[id]` tetap 73.5 kB, `/mulai` tetap 10.6 kB.
+   - `npm run verify:data` LULUS: total 27 putusan terkurasi. Simulator dipakai di hutang-teman (10/10) dan phk-sepihak (10/10). Simulator ilustrasi di order-online (4/10), kos-gusur (2/10), kerja-tak-dibayar (1/10).
+   - Zero `any` di `components/SimulatorHasilCard.tsx` (verified via regex grep).
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - **PIC 2 (Aldilah):**
+     1. Deploy ke Vercel preview, verifikasi `BadgeSumber` render rapi di 375 px dan 1440 px untuk kedua varian.
+     2. Untuk video/juri: sorot simulator `hutang-teman` atau `phk-sepihak` (sesuai catatan Ihya). Dua kasus lain tetap aman tampil karena badge "Angka ilustrasi tim" cukup eksplisit.
+   - **PIC 1 (Eko):** `BadgeSumber` sengaja dibuat ringkas. Boleh di-polish lebih lanjut kalau perlu (misal tooltip "berasal dari SIPP MA, diverifikasi tim"), tapi jangan hilangkan ikon + teks utama; itu signaling untuk video.
+   - **PIC 3 (Ihya):** kurasi sudah dihentikan (FINAL). Kalau sewaktu-waktu lanjut, template + importer tersedia di `docs/pic3/`.
+
+---
+
 ### [Jumat, 18 Desember 2026 — 05:30 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
 **Judul Sesi:** Panduan berjenjang dinamis untuk kategori "lain" + node `ajak-bicara` di hutang-teman
 

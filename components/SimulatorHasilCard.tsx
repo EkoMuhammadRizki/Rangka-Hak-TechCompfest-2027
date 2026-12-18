@@ -3,6 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { BadgeCheck, Info } from "lucide-react";
 import type { SimulatorHasilData } from "@/lib/types";
 import type { SumberSimulasi } from "@/lib/preseden";
 import { cn } from "@/lib/utils";
@@ -14,6 +15,29 @@ const GAYA: Record<Hasil, { label: string; warna: string }> = {
   mediasi: { label: "selesai lewat mediasi", warna: "bg-success" },
   kalah: { label: "ditolak", warna: "bg-ink-faint" },
 };
+
+function BadgeSumber({
+  sumber,
+  jumlahKurasi,
+}: {
+  sumber: SumberSimulasi;
+  jumlahKurasi: number;
+}) {
+  if (sumber === "kurasi") {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 font-sans text-xs font-medium uppercase tracking-wide text-accent-on">
+        <BadgeCheck className="h-3.5 w-3.5" strokeWidth={2} />
+        Data nyata · {jumlahKurasi} putusan SIPP
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-canvas-raised px-3 py-1 font-sans text-xs font-medium uppercase tracking-wide text-ink-muted">
+      <Info className="h-3.5 w-3.5" strokeWidth={2} />
+      Angka ilustrasi tim
+    </span>
+  );
+}
 
 /** Satu titik sama dengan satu perkara, supaya persentase terasa nyata. */
 export function SimulatorHasilCard({
@@ -42,7 +66,8 @@ export function SimulatorHasilCard({
   return (
     <section className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
       <div>
-        <h2 className="max-w-[18ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-[40px]">
+        <BadgeSumber sumber={sumber} jumlahKurasi={jumlahKurasi} />
+        <h2 className="mt-4 max-w-[18ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-[40px]">
           {ilustrasi ? "Ilustrasi: " : ""}
           {data.menang + data.mediasiBerhasil} dari {data.totalPreseden} perkara
           serupa berakhir baik
