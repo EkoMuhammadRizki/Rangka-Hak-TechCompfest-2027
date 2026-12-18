@@ -3,12 +3,39 @@ import { ZodError } from "zod";
 import {
   diagnoseApiResponseSchema,
   diagnoseRequestSchema,
+  type DiagnoseResponse,
 } from "@/lib/schema";
 import { AIFallbackError, diagnose } from "@/lib/ai";
-import { fallbackDiagnose } from "@/lib/rag";
+import { fallbackDiagnose, lengkapiLangkahUntukLain } from "@/lib/rag";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
+
+/**
+ * Memastikan jawaban kategori="lain" selalu punya sifatMasalah + langkahDinamis.
+ * LLM diminta mengisinya di SYSTEM_INSTRUCTION, tapi model kadang lupa; kalau
+ * langkahDinamis kosong atau tidak ada, lengkapi dengan hasil deteksi kata
+ * kunci di lib/rag.ts supaya UI /mulai tidak pernah tampil tanpa panduan.
+ */
+function lengkapiJikaKategoriLain(
+  hasil: DiagnoseResponse,
+  cerita: string
+): DiagnoseResponse {
+  if (hasil.kategori !== "lain") return hasil;
+  const sudahAda =
+    Array.isArray(hasil.langkahDinamis) && hasil.langkahDinamis.length > 0;
+  if (sudahAda && hasil.sifatMasalah) return hasil;
+  const lengkap = lengkapiLangkahUntukLain(cerita, hasil.sifatMasalah);
+  const langkah1 = lengkap.langkahDinamis[0];
+  return {
+    ...hasil,
+    sifatMasalah: lengkap.sifatMasalah,
+    langkahDinamis: sudahAda ? hasil.langkahDinamis : lengkap.langkahDinamis,
+    pesanLuarCakupan:
+      hasil.pesanLuarCakupan ??
+      `Langkah pertama: ${langkah1.deskripsi.replace(/\.$/, "")} (${langkah1.pihakPenanganan}).`,
+  };
+}
 
 export async function POST(req: Request) {
   let body: unknown;
@@ -34,11 +61,12 @@ export async function POST(req: Request) {
 
   const { cerita, jawabanKlarifikasi } = parsed.data;
 
-  // Layer 1 + 2: Gemini call (ai.diagnose does prompt + retry 1x internally).
+  // Layer 1 + 2: Groq lalu Gemini (ai.diagnose menanganinya internal).
   try {
     const { hasil, model } = await diagnose({ cerita, jawabanKlarifikasi });
+    const dilengkapi = lengkapiJikaKategoriLain(hasil, cerita);
     const validated = diagnoseApiResponseSchema.parse({
-      ...hasil,
+      ...dilengkapi,
       // Nama model diambil dari penyedia yang benar-benar menjawab, supaya
       // label di layar tetap jujur saat Groq gagal dan Gemini yang menolong.
       mesin: { jenis: "model-ai", nama: model },

@@ -17,13 +17,16 @@ import { bacaMesin } from "@/lib/mesin";
 import type {
   DiagnoseResponsePayload,
   KasusSlug,
+  LangkahDinamis,
   MesinDiagnosa,
+  SifatMasalah,
 } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Button, buttonVariants } from "@/components/ui/Button";
 import { LatarPeta } from "@/components/LatarPeta";
 import { Disclaimer } from "@/components/Disclaimer";
 import { LabelMesin } from "@/components/LabelMesin";
+import { PanduanBerjenjang } from "@/components/PanduanBerjenjang";
 
 const MIN_CHARS = 10;
 const MAX_CHARS = 1500;
@@ -89,6 +92,10 @@ async function requestDiagnose(
           pesanLuarCakupan: typed.pesanLuarCakupan,
           // Server yang menentukan. Kalau tidak disebut, jangan menebak Gemini.
           mesin: bacaMesin(typed.mesin) ?? { jenis: "tidak-diketahui" },
+          sifatMasalah: typed.sifatMasalah as SifatMasalah | undefined,
+          langkahDinamis: Array.isArray(typed.langkahDinamis)
+            ? (typed.langkahDinamis as LangkahDinamis[])
+            : undefined,
         };
       }
     }
@@ -431,29 +438,43 @@ function MulaiIntakeStudio() {
                     className="mb-8"
                   />
                   {hasilDiagnosa.kategori === "lain" ? (
-                    <>
-                      <h2 className="max-w-[22ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-4xl">
-                        Masalah ini perlu dibantu LBH langsung
-                      </h2>
-                      <p className="mt-4 max-w-[58ch] font-sans text-base leading-relaxed text-ink-secondary">
-                        {hasilDiagnosa.pesanLuarCakupan ??
-                          "Ceritamu berada di luar lima masalah yang kami petakan. Agar tidak salah langkah, hubungi Lembaga Bantuan Hukum terdekat."}
-                      </p>
-                      <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                        <Link
-                          href="/tentang#rujukan-lbh"
-                          className={buttonVariants()}
-                        >
-                          Lihat kontak LBH
-                        </Link>
-                        <Link
-                          href="/darurat"
-                          className="inline-flex min-h-[44px] items-center font-sans text-base font-medium text-ink-primary underline decoration-danger decoration-2 underline-offset-[6px]"
-                        >
-                          Ini darurat
-                        </Link>
-                      </div>
-                    </>
+                    hasilDiagnosa.langkahDinamis &&
+                    hasilDiagnosa.langkahDinamis.length > 0 ? (
+                      // Alur baru: panduan berjenjang dinamis dari AI atau
+                      // fallback kata kunci (lihat lib/rag.ts).
+                      <PanduanBerjenjang
+                        langkah={hasilDiagnosa.langkahDinamis}
+                        sifat={hasilDiagnosa.sifatMasalah}
+                        pesanLuarCakupan={hasilDiagnosa.pesanLuarCakupan}
+                      />
+                    ) : (
+                      // Jaring pengaman terakhir: server dan fallback dua-duanya
+                      // tidak mengisi langkahDinamis. Jatuh ke pesan generik
+                      // supaya UI tetap berguna.
+                      <>
+                        <h2 className="max-w-[22ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-4xl">
+                          Panduan langkah umum
+                        </h2>
+                        <p className="mt-4 max-w-[58ch] font-sans text-base leading-relaxed text-ink-secondary">
+                          {hasilDiagnosa.pesanLuarCakupan ??
+                            "Mulai dari mengumpulkan bukti dan catat kronologi kejadian. Lalu konsultasi gratis di Posbakum Pengadilan Negeri terdekat atau LBH untuk arahan langkah selanjutnya."}
+                        </p>
+                        <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                          <Link
+                            href="/tentang#rujukan-lbh"
+                            className={buttonVariants()}
+                          >
+                            Lihat kontak LBH
+                          </Link>
+                          <Link
+                            href="/darurat"
+                            className="inline-flex min-h-[44px] items-center font-sans text-base font-medium text-ink-primary underline decoration-danger decoration-2 underline-offset-[6px]"
+                          >
+                            Ini darurat
+                          </Link>
+                        </div>
+                      </>
+                    )
                   ) : (
                     <>
                       <h2 className="max-w-[22ch] font-serif text-3xl font-medium leading-[1.12] tracking-[-0.015em] text-ink-primary sm:text-4xl">

@@ -116,6 +116,30 @@ export interface MesinDiagnosa {
   nama?: string;
 }
 
+/**
+ * Sifat masalah hukum. Dipakai ketika `kategori === "lain"` untuk mengarahkan
+ * user ke jalur birokrasi yang tepat (Polisi vs Pengadilan Agama vs Ombudsman
+ * vs BPN vs P2TP2A), bukan generik "hubungi LBH".
+ */
+export type SifatMasalah =
+  | "pidana"
+  | "perdata"
+  | "campuran"
+  | "administrasi"
+  | "tidak-teridentifikasi";
+
+/** Satu langkah berjenjang dalam `langkahDinamis` (lihat `/mulai`). */
+export interface LangkahDinamis {
+  /** 1 = paling dasar; angka naik = birokrasi makin tinggi. */
+  level: number;
+  judul: string;
+  deskripsi: string;
+  /** Instansi/pihak spesifik: "Polsek/Polres", "BPN", "Ombudsman", bukan generik. */
+  pihakPenanganan: string;
+  estimasiWaktu: string;
+  dokumenDibutuhkan?: string[];
+}
+
 export interface DiagnoseResponsePayload {
   kategori: KasusSlug | "lain";
   confidence: number;
@@ -124,6 +148,10 @@ export interface DiagnoseResponsePayload {
   pesanLuarCakupan?: string;
   /** Wajib diisi server. Kalau endpoint belum ada, UI mengisinya "kata-kunci". */
   mesin: MesinDiagnosa;
+  /** Aktif ketika `kategori === "lain"`. */
+  sifatMasalah?: SifatMasalah;
+  /** Aktif ketika `kategori === "lain"`. UI render sebagai timeline. */
+  langkahDinamis?: LangkahDinamis[];
 }
 
 export interface RangkaHakSession {

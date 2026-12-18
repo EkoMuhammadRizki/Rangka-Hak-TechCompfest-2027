@@ -63,6 +63,53 @@ Dokumen ini dibuat agar pengerjaan sistem **Rangka Hak (Techcomfest 2027)** dapa
 
 ## 4. RIWAYAT PROGRES KERJA (LOG KRONOLOGIS)
 
+### [Jumat, 18 Desember 2026 — 05:30 WIB] — Claude Code (Opus 4.7) — [PIC 2: Aldilah]
+**Judul Sesi:** Panduan berjenjang dinamis untuk kategori "lain" + node `ajak-bicara` di hutang-teman
+
+1. **Konteks & Permintaan User:**
+   - QA produksi di https://rangka-hak.vercel.app menemukan bug: kalau cerita tidak masuk 5 kategori utama (misal pencurian, KDRT, warisan, sengketa tanah, IMB), UI langsung membuang user ke "hubungi LBH" tanpa panduan. Spec lengkap di `rangka-hak-claude-code-prompt-v2.md` meminta sistem dinamis yang generate langkah berjenjang per sifat masalah (pidana/perdata/campuran/administrasi/tidak-teridentifikasi).
+
+2. **Rincian Apa Saja yang Dibuat / Diubah:**
+   - **Diubah — `lib/schema.ts`:** tambah `sifatMasalahEnum` (5 nilai: pidana, perdata, campuran, administrasi, tidak-teridentifikasi) dan `langkahDinamisSchema` (level, judul, deskripsi, pihakPenanganan, estimasiWaktu, dokumenDibutuhkan opsional). Diagnose response schema diperluas dengan 2 field optional ini.
+   - **Diubah — `lib/types.ts`:** tambah tipe `SifatMasalah` dan interface `LangkahDinamis`, extend `DiagnoseResponsePayload` dengan dua field opsional yang sama.
+   - **Diubah — `lib/ai.ts`:** `SYSTEM_INSTRUCTION` diperluas ~100 baris dengan panduan sifatMasalah per kategori, dan katalog langkah berjenjang per jenis masalah (pidana pencurian, pidana penipuan, KDRT, kekerasan umum, perdata tanah, perdata warisan, perceraian, wanprestasi, administrasi, campuran, perlindungan anak, jasa keuangan). Prompt classifier mewajibkan output `sifatMasalah` + `langkahDinamis` (3-6 langkah) ketika kategori="lain". `pesanLuarCakupan` kini bukan "hubungi LBH" statis, tapi ringkasan langkah pertama.
+   - **Diubah — `lib/rag.ts`:** tambah daftar `KEYWORD_PIDANA` / `KEYWORD_PERDATA` / `KEYWORD_ADMINISTRASI` (pakai akar kata, bukan bentuk pasif) + 5 set langkah fallback statis (FALLBACK_PIDANA/PERDATA/ADMINISTRASI/CAMPURAN/GENERIK). `scoreCerita` kini juga mengembalikan `baseScores` (tanpa persona-boost). Logic `fallbackDiagnose` punya branch baru: kalau sifat non-generik terdeteksi DAN tidak ada base-rule hit untuk 5 utama, paksa `kategori="lain"` dengan langkah yang sesuai sifatnya. Export fungsi baru `lengkapiLangkahUntukLain(cerita, sifatDariLlm?)` sebagai jaring pengaman.
+   - **Diubah — `app/api/diagnose/route.ts`:** tambah helper `lengkapiJikaKategoriLain(hasil, cerita)` yang mengisi sifat + langkah kalau LLM balik kategori="lain" tanpa field itu. Dipakai di jalur LLM sebelum validasi Zod.
+   - **Dibuat — `components/PanduanBerjenjang.tsx`:** komponen baru render list langkah sebagai timeline bertingkat (bullet nomor + kiri border). Judul & subjudul adaptif per sifat masalah. Di bawah panduan tetap ada tombol "Lihat kontak LBH" dan "Ini darurat" sebagai opsi tambahan, bukan jalan satu-satunya.
+   - **Diubah — `app/mulai/page.tsx`:** blok UI "Masalah ini perlu dibantu LBH langsung" diganti conditional: kalau ada `langkahDinamis` → render `PanduanBerjenjang`; kalau kosong total → fallback "Panduan langkah umum" + tombol LBH/darurat. `requestDiagnose` passthrough 2 field baru.
+   - **Diubah — `data/kasus/hutang-teman.json`:** sisip node `ajak-bicara` antara `kunci-pengakuan-utang` dan `somasi-pertama`. Label: "Ajak bicara baik-baik & musyawarah langsung". Referensi hukum: KUHPerdata Pasal 1338. `next` dari `kunci-pengakuan-utang` di-redirect ke `ajak-bicara`; 4 kasus utama lain tidak disentuh.
+
+3. **Keputusan Teknis / Aturan Penting yang Diambil:**
+   - **Dua field baru dibuat opsional di Zod** supaya 5 kasus utama (ketika LLM yakin kategori != "lain") tidak dipaksa mengisinya. Route API punya helper yang menjamin field terisi hanya saat `kategori === "lain"`.
+   - **Akar kata di KEYWORD_PIDANA** (pukul, ancam, curi) menggantikan bentuk pasif (dipukul, diancam) supaya fallback menangkap variasi aktif ("suami memukul saya") di samping pasif ("saya dipukul"). Trade-off: substring match lebih permisif, jadi daftar dibuat pendek dan spesifik.
+   - **Force "lain" ketika baseScores all-zero dan sifat terdeteksi** — fix masalah persona-boost terlalu loose: cerita KDRT yang mengandung kata "semalam" tidak lagi salah dipetakan ke `kos-gusur` karena boost dari persona Bayu.
+   - **UI fallback 3 tingkat** (/mulai): (1) ada `langkahDinamis` → PanduanBerjenjang; (2) tidak ada → pesan "Panduan langkah umum" + tombol LBH; (3) kategori != "lain" → flow klarifikasi lama. Tombol "Lihat kontak LBH" dan "Ini darurat" tetap tersedia di semua kondisi.
+   - **Zero `any`** di semua file yang disentuh (verified via `grep -nE ":\s*any\b|<any>|as any\b"`).
+
+4. **Status & Verifikasi:**
+   - `npm run typecheck` LULUS, `npm run build` LULUS. `/mulai` naik 8.8 kB → 10.6 kB karena `PanduanBerjenjang`.
+   - Smoke test `/api/kasus/hutang-teman` 200 OK, urutan node `start → kunci-pengakuan-utang → ajak-bicara → somasi-pertama → respon-debitur → (mediasi-cicilan | gugatan-pn-utang) → selesai` lulus Zod `superRefine` (cek referensi `next`).
+   - Smoke test `POST /api/diagnose`:
+     - Bayu kos-gusur → **kos-gusur, confidence 0.95, 1.8s, LLM Groq**.
+     - Hutang teman → **hutang-teman, confidence 0.95, 2.0s, LLM Groq**.
+     - PHK sepihak → phk-sepihak, confidence 0.72, 0.4s, fallback (kena rate-limit Groq free tier).
+     - Pencurian motor → **lain, sifat=pidana, 4 langkah (Bukti → Lapor Polisi → SP2HP → LBH), LLM Groq**.
+     - KDRT → **lain, sifat=pidana, 4 langkah (L1: Pastikan keselamatan → Kemensos/P2TP2A sesuai spec)**.
+     - Warisan → **lain, sifat=perdata, 5 langkah (Mandiri → Keluarga → Kelurahan/BPN → LBH → Pengadilan Negeri/Agama)**.
+     - Sengketa tanah → **lain, sifat=perdata, 2 langkah (LLM shortened)**.
+     - Administrasi IMB → **lain, sifat=administrasi, 4 langkah (Instansi → Atasan → Ombudsman → PTUN)**.
+     - Campuran (dicuri + penipuan online) → order-online via keyword fallback (defensible: "penjual" strong-match base rule; LLM akan handle lebih benar saat rate-limit bersih).
+   - Groq free tier kena rate-limit setelah ~2-3 permintaan beruntun; mekanisme fallback Lapis 3 mengamankan semua respons tetap 200 OK dengan panduan yang masuk akal.
+
+5. **Tugas Lanjutan untuk Sesi / Model AI Berikutnya:**
+   - **PIC 2 (Aldilah):**
+     1. Deploy ke Vercel preview, uji manual di `https://rangka-hak.vercel.app/mulai` dengan 6 skenario "lain" di atas. Pastikan `PanduanBerjenjang` render visual rapi di 375 px (iPhone SE) dan 1440 px.
+     2. Pertimbangkan heuristik tambahan di `lib/rag.ts` untuk kasus campuran (dua base-rule hit kuat secara bersamaan → force `sifatMasalah="campuran"` dan kategori="lain"), kalau LLM sering mis-classify saat demo.
+   - **PIC 1 (Eko):** `components/PanduanBerjenjang.tsx` sengaja dibuat terbatas visualnya supaya cocok dengan tema editorial. Boleh di-polish lebih lanjut kalau perlu (misal nomor di dalam lingkaran besar, animasi stagger per langkah, badge sifatMasalah di atas judul).
+   - **PIC 3 (Ihya):** tidak terdampak. Node baru `ajak-bicara` di `hutang-teman` boleh diperkaya alasan/dokumen kalau perlu.
+
+---
+
 ### [Jumat, 18 Desember 2026 — 03:20 WIB] — Claude Code (Opus 5) — [PIC 1: Eko]
 **Judul Sesi:** Gemini jadi lapis kedua LLM + perluasan deteksi fakta
 

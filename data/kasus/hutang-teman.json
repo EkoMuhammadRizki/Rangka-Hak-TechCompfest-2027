@@ -108,6 +108,29 @@
       "estimasiTahap": "Hari ke-1 s.d. ke-3",
       "deliverable": null,
       "next": [
+        "ajak-bicara"
+      ]
+    },
+    {
+      "id": "ajak-bicara",
+      "label": "Ajak bicara baik-baik & musyawarah langsung",
+      "type": "aksi",
+      "ringkas": "Hubungi peminjam untuk musyawarah pengembalian utang secara kekeluargaan",
+      "alasan": "Untuk utang antar teman atau kerabat, langkah pertama yang paling tepat adalah komunikasi langsung. Undang bicara empat mata atau lewat pesan tertulis yang sopan tapi tegas. Jika perlu, libatkan pihak ketiga yang dipercaya bersama (tokoh agama, tetua keluarga, atau ketua RT/RW) sebagai mediator informal.",
+      "dasarHukum": [
+        {
+          "uu": "KUHPerdata",
+          "pasal": "Pasal 1338",
+          "inti": "Kesepakatan yang dibuat secara sah berlaku sebagai undang-undang bagi para pihak."
+        }
+      ],
+      "dokumenDibutuhkan": [
+        "Bukti chat pengakuan utang",
+        "Bukti transfer"
+      ],
+      "estimasiTahap": "Hari ke-1 s.d. ke-7",
+      "deliverable": null,
+      "next": [
         "somasi-pertama"
       ]
     },

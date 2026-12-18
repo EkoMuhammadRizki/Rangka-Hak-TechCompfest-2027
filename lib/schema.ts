@@ -146,12 +146,46 @@ export const diagnoseRequestSchema = z.object({
   jawabanKlarifikasi: z.record(z.string(), z.string()).optional(),
 });
 
+/**
+ * Sifat masalah hukum. Dipakai ketika `kategori === "lain"` untuk mengarahkan
+ * user ke jalur birokrasi yang tepat (Polisi vs Pengadilan Agama vs Ombudsman
+ * vs BPN vs P2TP2A), bukan generik "hubungi LBH".
+ */
+export const sifatMasalahEnum = z.enum([
+  "pidana",
+  "perdata",
+  "campuran",
+  "administrasi",
+  "tidak-teridentifikasi",
+]);
+
+/**
+ * Satu langkah berjenjang dalam `langkahDinamis`. `level` adalah urutan
+ * eskalasi (1 = paling dasar, angka naik = birokrasi makin tinggi). AI atau
+ * fallback wajib menyebut `pihakPenanganan` secara spesifik (Polsek/Polres,
+ * Disnaker, BPSK, Kelurahan, Ombudsman, Pengadilan Negeri), bukan "pihak
+ * berwenang" yang generik.
+ */
+export const langkahDinamisSchema = z.object({
+  level: z.number().int().positive(),
+  judul: z.string().min(1),
+  deskripsi: z.string().min(1),
+  pihakPenanganan: z.string().min(1),
+  estimasiWaktu: z.string().min(1),
+  dokumenDibutuhkan: z.array(z.string().min(1)).optional(),
+});
+
 export const diagnoseResponseSchema = z.object({
   kategori: kategoriKasusEnum,
   confidence: z.number().min(0).max(1),
   ringkasan: z.string().min(1),
   klarifikasi: z.array(pertanyaanKlarifikasiSchema),
   pesanLuarCakupan: z.string().optional(),
+  // Dua field berikut aktif ketika kategori = "lain" — dipakai UI
+  // `/mulai` untuk merender PanduanBerjenjang, bukan teks statis "hubungi
+  // LBH". Optional supaya 5 slug utama tidak dipaksa mengisinya.
+  sifatMasalah: sifatMasalahEnum.optional(),
+  langkahDinamis: z.array(langkahDinamisSchema).optional(),
 });
 
 /**
